@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | Mentor Profile</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  min-height: 100vh;
+}
+body::before {
+  content: '';
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(124,58,237,.25), transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(0,229,255,.25), transparent 40%);
+  z-index: -2;
+}
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 270px;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 30px;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 10;
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  transition: .4s;
+  background: rgba(255, 255, 255, .03);
+}
+.menu a:hover {
+  background: rgba(124, 58, 237, .25);
+  transform: translateX(5px);
+}
+.main-content {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 40px;
+}
+.profile-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+.card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 35px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 25px;
+}
+.large-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #00e5ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+.mentor-title h2 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+.mentor-title p {
+  color: #00e5ff;
+  font-size: 16px;
+}
+.badge {
+  display: inline-block;
+  padding: 6px 15px;
+  background: rgba(124,58,237,0.2);
+  border: 1px solid #7c3aed;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.rating-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+.stars {
+  color: #ffb703;
+}
+.section-title {
+  font-size: 22px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  padding-bottom: 10px;
+}
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+.skill-tag {
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, .05);
+  border-radius: 12px;
+  font-size: 14px;
+}
+.teach-tag {
+  border: 1px solid #7c3aed;
+}
+.learn-tag {
+  border: 1px solid #00e5ff;
+}
+.action-box {
+  text-align: center;
+}
+.primary-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+  box-shadow: 0 0 20px rgba(124,58,237,.3);
+  margin-bottom: 15px;
+}
+.primary-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(124,58,237,.5);
+}
+.secondary-btn {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  background: rgba(255,255,255,.05);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+.secondary-btn:hover {
+  background: rgba(255,255,255,.12);
+}
+.review-item {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding: 20px 0;
+}
+.review-item:last-child {
+  border-bottom: none;
+}
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.review-header h4 {
+  color: #00e5ff;
+}
+.review-header span {
+  font-size: 12px;
+  color: #888;
+}
+.review-text {
+  font-size: 14px;
+  color: #d7d7d7;
+  line-height: 1.5;
+}
+.document-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: white;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+  margin-top: 10px;
+  transition: .3s;
+}
+.document-link:hover {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.05);
+}
+/* Modal details */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .8);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #0b0e1a;
+  border: 1px solid rgba(255, 255, 255, .1);
+  padding: 40px;
+  border-radius: 30px;
+  width: 480px;
+  max-width: 90%;
+  box-shadow: 0 0 40px rgba(124, 58, 237, .4);
+}
+.modal-content h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.modal-content input, .modal-content textarea {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  margin-bottom: 15px;
+}
+.modal-content label {
+  display: block;
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 5px;
+}
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+.modal-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.send-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+}
+.cancel-btn {
+  background: rgba(255,255,255,.08);
+  color: white;
+}
+</style>
+<script src="/navbar-loader.js"></script>
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Skillora</div>
+    <div class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="ai-matches.html">🤖 AI Matches</a>
+      <a href="search.html">🌍 Community Search</a>
+      <a href="messages.html">💬 Messages</a>
+      <a href="sessions.html">📅 Sessions</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙ Settings</a>
+      <a href="#" onclick="openLogoutModal()">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="profile-grid">
+      <!-- Left Column -->
+      <div>
+        <!-- Profile info -->
+        <div class="card">
+          <div class="profile-header">
+            <div class="large-avatar" id="avatarBox">--</div>
+            <div class="mentor-title">
+              <h2 id="mentorName">Loading Profile...</h2>
+              <p id="mentorEmail">...</p>
+              <div class="badge" id="aiScoreBadge">AI Profile Score: --%</div>
+            </div>
+          </div>
+
+          <div class="rating-section">
+            <span class="stars" id="ratingStars">★★★★★</span>
+            <span id="ratingVal">0.0</span>
+            <span style="color:#888; font-size:14px;" id="reviewsCount">(0 Reviews)</span>
+          </div>
+
+          <h3 class="section-title">About Me</h3>
+          <p style="line-height:1.7; color:#c7c7c7; margin-bottom:25px;" id="mentorBio">Loading biography details...</p>
+
+          <h3 class="section-title">Skills I Teach</h3>
+          <div class="skills-list" id="skillsTeachContainer">
+            <!-- Teach skills tags -->
+          </div>
+
+          <h3 class="section-title">Skills I Want to Learn</h3>
+          <div class="skills-list" id="skillsLearnContainer">
+            <!-- Learn skills tags -->
+          </div>
+        </div>
+
+        <!-- Reviews list -->
+        <div class="card">
+          <h3 class="section-title">Reviews & Ratings</h3>
+          <div id="reviewsContainer">
+            <p style="color:#888; text-align:center;">No reviews submitted yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (Sticky Actions & Info) -->
+      <div>
+        <div class="card">
+          <h3 class="section-title">Interactions</h3>
+          <div class="action-box">
+            <button class="primary-btn" onclick="openBookingModal()">📅 Book Skill Exchange</button>
+            <button class="secondary-btn" id="chatBtn">💬 Start Chat</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="section-title">Credentials</h3>
+          <div id="portfolioContainer">
+            <p style="color:#888; font-size:14px;">No resume or certificates uploaded.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <h3>Book a Session with <span class="gradient" id="bookingPartnerName">Mentor</span></h3>
+    <label>Session Topic</label>
+    <input type="text" id="sessionTopic" placeholder="e.g. Intro to Node.js & REST APIs">
+    
+    <label>Date</label>
+    <input type="date" id="sessionDate">
+    
+    <label>Time</label>
+    <input type="time" id="sessionTime">
+    
+    <div class="modal-buttons">
+      <button class="modal-btn cancel-btn" onclick="closeBookingModal()">Cancel</button>
+      <button class="modal-btn send-btn" onclick="bookSession()">Book Session</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let mentorId = null;
+let mentorProfile = null;
+
+function getQueryParam(param) {
+  const urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}
+
+async function loadProfile() {
+  mentorId = getQueryParam('id');
+  if (!mentorId) {
+    alert('Invalid Profile request.');
+    window.location.href = 'dashboard.html';
+    return;
+  }
+
+  try {
+    // 1. Fetch core details
+    const res = await fetch(`/api/profile/${mentorId}`);
+    const data = await res.json();
+    if (!res.ok) {
+      alert('Failed to load profile details.');
+      window.location.href = 'dashboard.html';
+      return;
+    }
+    mentorProfile = data.profile;
+    renderProfile(mentorProfile);
+    
+    // 2. Fetch reviews
+    const reviewsRes = await fetch(`/api/reviews/user/${mentorId}`);
+    const reviewsData = await reviewsRes.json();
+    if (reviewsRes.ok) {
+      renderReviews(reviewsData.reviews);
+    }
+  } catch (err) {
+    console.error('Error loading profile:', err);
+  }
+}
+
+function renderProfile(profile) {
+  document.getElementById('mentorName').textContent = profile.name;
+  document.getElementById('mentorEmail').textContent = profile.email;
+  document.getElementById('mentorBio').textContent = profile.bio || 'This user has not written a bio yet.';
+  document.getElementById('avatarBox').textContent = profile.name.charAt(0).toUpperCase();
+  document.getElementById('aiScoreBadge').textContent = `AI Profile Score: ${profile.ai_score || 20}%`;
+  document.getElementById('ratingVal').textContent = parseFloat(profile.rating || 0).toFixed(1);
+  
+  // Set rating stars
+  const score = Math.round(profile.rating || 0);
+  document.getElementById('ratingStars').textContent = '★'.repeat(score) + '☆'.repeat(5 - score);
+
+  // Teach skills
+  const teachContainer = document.getElementById('skillsTeachContainer');
+  teachContainer.innerHTML = '';
+  if (profile.skills_teach) {
+    profile.skills_teach.split(',').forEach(skill => {
+      const tag = document.createElement('span');
+      tag.className = 'skill-tag teach-tag';
+      tag.textContent = skill.trim();
+      teachContainer.appendChild(tag);
+    });
+  } else {
+    teachContainer.innerHTML = `<span style="color:#888; font-size:14px;">No skills added yet.</span>`;
+  }
+
+  // Learn skills
+  const learnContainer = document.getElementById('skillsLearnContainer');
+  learnContainer.innerHTML = '';
+  if (profile.skills_learn) {
+    profile.skills_learn.split(',').forEach(skill => {
+      const tag = document.createElement('span');
+      tag.className = 'skill-tag learn-tag';
+      tag.textContent = skill.trim();
+      learnContainer.appendChild(tag);
+    });
+  } else {
+    learnContainer.innerHTML = `<span style="color:#888; font-size:14px;">No skills added yet.</span>`;
+  }
+
+  // Setup credentials links
+  const portfolioContainer = document.getElementById('portfolioContainer');
+  portfolioContainer.innerHTML = '';
+  
+  if (profile.resume_url || profile.certificate_url || profile.portfolio_url) {
+    if (profile.resume_url) {
+      portfolioContainer.innerHTML += `<a href="${profile.resume_url}" target="_blank" class="document-link">📄 View Resume</a>`;
+    }
+    if (profile.certificate_url) {
+      portfolioContainer.innerHTML += `<a href="${profile.certificate_url}" target="_blank" class="document-link">📜 View Certificates</a>`;
+    }
+    if (profile.portfolio_url) {
+      portfolioContainer.innerHTML += `<a href="${profile.portfolio_url}" target="_blank" class="document-link">🌐 Personal Website</a>`;
+    }
+  } else {
+    portfolioContainer.innerHTML = `<p style="color:#888; font-size:14px;">No resume or certificates uploaded.</p>`;
+  }
+
+  // Setup Chat Redirect
+  document.getElementById('chatBtn').addEventListener('click', () => {
+    window.location.href = `messages.html?chat_with=${profile.id}`;
+  });
+
+  document.getElementById('bookingPartnerName').textContent = profile.name;
+}
+
+function renderReviews(reviews) {
+  const container = document.getElementById('reviewsContainer');
+  document.getElementById('reviewsCount').textContent = `(${reviews.length} Reviews)`;
+  
+  if (!reviews || reviews.length === 0) {
+    container.innerHTML = `<p style="color:#888; text-align:center; padding: 20px 0;">No reviews submitted yet.</p>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  reviews.forEach(r => {
+    const stars = '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating);
+    const date = new Date(r.created_at).toLocaleDateString();
+    container.innerHTML += `
+      <div class="review-item">
+        <div class="review-header">
+          <h4>${r.reviewer_name}</h4>
+          <span>${date}</span>
+        </div>
+        <div style="color:#ffb703; margin-bottom:5px;">${stars}</div>
+        <p class="review-text">${r.review_text}</p>
+      </div>
+    `;
+  });
+}
+
+function openBookingModal() {
+  document.getElementById('bookingModal').style.display = 'flex';
+}
+
+function closeBookingModal() {
+  document.getElementById('bookingModal').style.display = 'none';
+}
+
+async function bookSession() {
+  const topic = document.getElementById('sessionTopic').value;
+  const session_date = document.getElementById('sessionDate').value;
+  const session_time = document.getElementById('sessionTime').value;
+
+  if (!topic || !session_date || !session_time) {
+    alert('All session parameters are required.');
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/sessions/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ partner_id: mentorId, session_date, session_time, topic }),
+      credentials: 'include'
+    });
+
+    const data = await response.json();
+    closeBookingModal();
+    if (response.ok) {
+      alert('Session scheduled successfully! Participant has been notified.');
+      window.location.href = 'sessions.html';
+    } else {
+      alert(data.message || data.error || 'Failed to schedule session.');
+    }
+  } catch (err) {
+    console.error('Session booking error:', err);
+    alert('Failed to book session due to network issue.');
+  }
+}
+
+function openLogoutModal() {
+  if (confirm('Are you sure you want to logout?')) {
+    fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          sessionStorage.removeItem('currentUser');
+          window.location.href = 'index.html';
+        }
+      });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+</body>
+</html>

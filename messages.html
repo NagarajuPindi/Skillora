@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillSwap Messages</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow:hidden;
+height:100vh;
+}
+
+/* Animated Background */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(124,58,237,.25),transparent 35%),
+radial-gradient(circle at 80% 30%,rgba(0,229,255,.25),transparent 35%),
+radial-gradient(circle at 50% 80%,rgba(255,0,255,.15),transparent 40%);
+z-index:-2;
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+0%{transform:scale(1);}
+100%{transform:scale(1.1);}
+}
+
+/* Layout */
+
+.chat-layout{
+display:flex;
+height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:340px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-right:1px solid rgba(255,255,255,.08);
+display:flex;
+flex-direction:column;
+}
+
+.logo{
+padding:25px;
+font-size:32px;
+font-weight:700;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* Search */
+
+.search-wrapper{
+padding:0 20px 20px;
+}
+
+.search-box{
+width:100%;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.06);
+color:white;
+}
+
+.search-box::placeholder{
+color:#999;
+}
+
+/* Online Users */
+
+.online-users{
+padding:0 20px 20px;
+}
+
+.online-users h3{
+margin-bottom:15px;
+color:#00e5ff;
+}
+
+.user-list{
+display:flex;
+gap:12px;
+overflow-x:auto;
+}
+
+.user-list::-webkit-scrollbar{
+display:none;
+}
+
+.online-avatar{
+width:55px;
+height:55px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+position:relative;
+flex-shrink:0;
+}
+
+.online-avatar::after{
+content:"";
+position:absolute;
+bottom:2px;
+right:2px;
+width:12px;
+height:12px;
+background:#00ff88;
+border-radius:50%;
+border:2px solid #050816;
+}
+
+/* Conversation List */
+
+.conversation-list{
+flex:1;
+overflow-y:auto;
+padding:0 15px 20px;
+}
+
+.conversation-item{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px;
+margin-bottom:10px;
+border-radius:15px;
+cursor:pointer;
+transition:.4s;
+}
+
+.conversation-item:hover{
+background:rgba(124,58,237,.2);
+}
+
+.active-chat{
+background:linear-gradient(90deg,
+rgba(124,58,237,.25),
+rgba(0,229,255,.15));
+}
+
+.avatar{
+width:55px;
+height:55px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+.user-info{
+flex:1;
+}
+
+.user-info h4{
+margin-bottom:5px;
+}
+
+.user-info p{
+font-size:13px;
+color:#bdbdbd;
+}
+
+.chat-time{
+font-size:12px;
+color:#00e5ff;
+}
+
+/* Main Chat */
+
+.chat-main{
+flex:1;
+display:flex;
+flex-direction:column;
+}
+
+/* Header */
+
+.chat-header{
+height:90px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 30px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+.chat-user{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.chat-user-info h3{
+margin-bottom:4px;
+}
+
+.status{
+font-size:13px;
+color:#00ff88;
+}
+
+.header-actions{
+display:flex;
+gap:15px;
+}
+
+.action-btn{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:18px;
+background:rgba(255,255,255,.06);
+color:white;
+transition:.4s;
+}
+
+.action-btn:hover{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+/* Mobile */
+
+.mobile-menu{
+display:none;
+font-size:28px;
+cursor:pointer;
+}
+
+@media(max-width:991px){
+
+.sidebar{
+position:fixed;
+left:-100%;
+top:0;
+height:100%;
+z-index:9999;
+transition:.4s;
+}
+
+.sidebar.show{
+left:0;
+}
+
+.mobile-menu{
+display:block;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+  <link rel="stylesheet" href="/navbar.css">
+    <script src="/navbar-loader.js"></script>
+
+    
+<div class="chat-layout">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="logo">
+SkillSwap
+</div>
+
+<div class="search-wrapper">
+
+<input
+type="text"
+class="search-box"
+placeholder="Search conversations...">
+
+</div>
+
+<div class="online-users">
+
+<h3>
+🟢 Online Now
+</h3>
+
+<div class="user-list">
+
+<div class="online-avatar">RS</div>
+<div class="online-avatar">PS</div>
+<div class="online-avatar">AJ</div>
+<div class="online-avatar">RK</div>
+<div class="online-avatar">JD</div>
+
+</div>
+
+</div>
+
+<div class="conversation-list">
+
+<div class="conversation-item active-chat">
+
+<div class="avatar">
+RS
+</div>
+
+<div class="user-info">
+
+<h4>
+Rahul Sharma
+</h4>
+
+<p>
+Let's schedule tomorrow...
+</p>
+
+</div>
+
+<div class="chat-time">
+2m
+</div>
+
+</div>
+
+<div class="conversation-item">
+
+<div class="avatar">
+PS
+</div>
+
+<div class="user-info">
+
+<h4>
+Priya Singh
+</h4>
+
+<p>
+Thank you for today's session
+</p>
+
+</div>
+
+<div class="chat-time">
+10m
+</div>
+
+</div>
+
+<div class="conversation-item">
+
+<div class="avatar">
+AJ
+</div>
+
+<div class="user-info">
+
+<h4>
+Alex Johnson
+</h4>
+
+<p>
+Can we connect this weekend?
+</p>
+
+</div>
+
+<div class="chat-time">
+1h
+</div>
+
+</div>
+
+<div class="conversation-item">
+
+<div class="avatar">
+RK
+</div>
+
+<div class="user-info">
+
+<h4>
+Ravi Kumar
+</h4>
+
+<p>
+Azure learning resources...
+</p>
+
+</div>
+
+<div class="chat-time">
+3h
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CHAT MAIN -->
+
+<div class="chat-main">
+
+<div class="chat-header">
+
+<div style="
+display:flex;
+align-items:center;
+gap:15px;">
+
+<div
+class="mobile-menu"
+onclick="toggleSidebar()">
+
+☰
+
+</div>
+
+<div class="avatar">
+RS
+</div>
+
+<div class="chat-user-info">
+
+<h3>
+Rahul Sharma
+</h3>
+
+<div class="status">
+● Online
+</div>
+
+</div>
+
+</div>
+
+<div class="header-actions">
+
+<button class="action-btn">
+📞
+</button>
+
+<button class="action-btn">
+🎥
+</button>
+
+<button class="action-btn">
+👤
+</button>
+
+</div>
+
+</div>
+
+<!-- CHAT AREA STARTS IN PART 2 -->
+
+<!-- ========================= -->
+<!-- CHAT MESSAGES AREA -->
+<!-- ========================= -->
+
+<div id="chatArea" style="
+flex:1;
+overflow-y:auto;
+padding:30px;
+display:flex;
+flex-direction:column;
+gap:20px;">
+
+<!-- Date -->
+
+<div style="
+text-align:center;
+margin:10px 0;">
+
+<span style="
+padding:8px 18px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+font-size:13px;
+color:#bdbdbd;">
+
+Today
+
+</span>
+
+</div>
+
+<!-- Received -->
+
+<div style="
+display:flex;
+align-items:flex-end;
+gap:12px;">
+
+<div class="avatar"
+style="
+width:45px;
+height:45px;
+font-size:14px;">
+
+RS
+
+</div>
+
+<div style="
+max-width:450px;
+padding:15px 20px;
+border-radius:20px 20px 20px 5px;
+background:rgba(255,255,255,.06);
+backdrop-filter:blur(15px);">
+
+Hi Nagaraju 👋
+
+<br><br>
+
+I saw that you teach SQL.
+I'm interested in learning SQL from you.
+
+<div style="
+font-size:12px;
+margin-top:10px;
+color:#999;">
+
+09:30 AM
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Sent -->
+
+<div style="
+display:flex;
+justify-content:flex-end;">
+
+<div style="
+max-width:450px;
+padding:15px 20px;
+border-radius:20px 20px 5px 20px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;">
+
+Hello Rahul 👋
+
+<br><br>
+
+Sure, I'd be happy to help.
+Can you teach Spoken English in return?
+
+<div style="
+font-size:12px;
+margin-top:10px;
+opacity:.8;">
+
+09:35 AM ✓✓
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Received -->
+
+<div style="
+display:flex;
+align-items:flex-end;
+gap:12px;">
+
+<div class="avatar"
+style="
+width:45px;
+height:45px;
+font-size:14px;">
+
+RS
+
+</div>
+
+<div style="
+max-width:450px;
+padding:15px 20px;
+border-radius:20px 20px 20px 5px;
+background:rgba(255,255,255,.06);">
+
+Absolutely!
+
+<br><br>
+
+I can help you improve spoken English,
+communication skills and interviews.
+
+<div style="
+font-size:12px;
+margin-top:10px;
+color:#999;">
+
+09:37 AM
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Sent -->
+
+<div style="
+display:flex;
+justify-content:flex-end;">
+
+<div style="
+max-width:450px;
+padding:15px 20px;
+border-radius:20px 20px 5px 20px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);">
+
+Perfect 🚀
+
+<br><br>
+
+Let's schedule our first session this weekend.
+
+<div style="
+font-size:12px;
+margin-top:10px;
+opacity:.8;">
+
+09:40 AM ✓✓
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Received -->
+
+<div style="
+display:flex;
+align-items:flex-end;
+gap:12px;">
+
+<div class="avatar"
+style="
+width:45px;
+height:45px;
+font-size:14px;">
+
+RS
+
+</div>
+
+<div style="
+max-width:450px;
+padding:15px 20px;
+border-radius:20px 20px 20px 5px;
+background:rgba(255,255,255,.06);">
+
+Sounds great 👍
+
+<div style="
+font-size:12px;
+margin-top:10px;
+color:#999;">
+
+09:41 AM
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Typing Indicator -->
+
+<div style="
+display:flex;
+align-items:center;
+gap:12px;">
+
+<div class="avatar"
+style="
+width:45px;
+height:45px;
+font-size:14px;">
+
+RS
+
+</div>
+
+<div style="
+padding:15px 20px;
+border-radius:20px;
+background:rgba(255,255,255,.06);
+display:flex;
+gap:5px;">
+
+<span class="typing-dot"></span>
+<span class="typing-dot"></span>
+<span class="typing-dot"></span>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+#chatArea::-webkit-scrollbar{
+width:6px;
+}
+
+#chatArea::-webkit-scrollbar-thumb{
+background:#7c3aed;
+border-radius:20px;
+}
+
+.typing-dot{
+width:8px;
+height:8px;
+border-radius:50%;
+background:#00e5ff;
+animation:typing 1s infinite;
+}
+
+.typing-dot:nth-child(2){
+animation-delay:.2s;
+}
+
+.typing-dot:nth-child(3){
+animation-delay:.4s;
+}
+
+@keyframes typing{
+
+0%{
+transform:translateY(0);
+opacity:.5;
+}
+
+50%{
+transform:translateY(-5px);
+opacity:1;
+}
+
+100%{
+transform:translateY(0);
+opacity:.5;
+}
+
+}
+
+</style>
+
+<!-- MESSAGE INPUT AREA STARTS IN PART 3 -->
+
+<!-- ========================= -->
+<!-- MESSAGE INPUT AREA -->
+<!-- ========================= -->
+
+<div style="
+padding:20px 25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-top:1px solid rgba(255,255,255,.08);">
+
+<div style="
+display:flex;
+align-items:center;
+gap:12px;">
+
+<!-- Emoji -->
+
+<button class="bottom-btn">
+😊
+</button>
+
+<!-- Attachment -->
+
+<button class="bottom-btn">
+📎
+</button>
+
+<!-- Voice -->
+
+<button class="bottom-btn">
+🎤
+</button>
+
+<!-- Input -->
+
+<input
+type="text"
+id="messageInput"
+placeholder="Type your message..."
+style="
+flex:1;
+padding:16px;
+border:none;
+outline:none;
+border-radius:30px;
+background:rgba(255,255,255,.06);
+color:white;
+font-size:15px;">
+
+<!-- Send -->
+
+<button
+id="sendBtn"
+style="
+padding:15px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 0 20px rgba(124,58,237,.5);">
+
+➤ Send
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- NOTIFICATION POPUP -->
+<!-- ========================= -->
+
+<div id="notificationPopup" style="
+display:none;
+position:fixed;
+top:25px;
+right:25px;
+padding:15px 25px;
+border-radius:15px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+font-weight:600;
+z-index:99999;
+box-shadow:0 0 25px rgba(124,58,237,.5);">
+
+✅ Message Sent Successfully
+
+</div>
+
+<style>
+
+.bottom-btn{
+width:50px;
+height:50px;
+border:none;
+border-radius:50%;
+background:rgba(255,255,255,.06);
+color:white;
+font-size:20px;
+cursor:pointer;
+transition:.4s;
+}
+
+.bottom-btn:hover{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+transform:translateY(-3px);
+}
+
+@media(max-width:768px){
+
+#sendBtn{
+padding:14px 18px;
+font-size:14px;
+}
+
+.bottom-btn{
+width:45px;
+height:45px;
+}
+
+}
+
+</style>
+
+<script>
+
+/* Mobile Sidebar */
+
+function toggleSidebar(){
+
+document
+.getElementById("sidebar")
+.classList.toggle("show");
+
+}
+
+/* Send Message */
+
+document
+.getElementById("sendBtn")
+.addEventListener("click",sendMessage);
+
+document
+.getElementById("messageInput")
+.addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+sendMessage();
+}
+
+});
+
+function sendMessage(){
+
+let input =
+document.getElementById("messageInput");
+
+let message =
+input.value.trim();
+
+if(message===""){
+return;
+}
+
+let chatArea =
+document.getElementById("chatArea");
+
+let newMessage =
+document.createElement("div");
+
+newMessage.style.display="flex";
+newMessage.style.justifyContent="flex-end";
+
+newMessage.innerHTML=`
+
+<div style="
+max-width:450px;
+padding:15px 20px;
+border-radius:20px 20px 5px 20px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;">
+
+${message}
+
+<div style="
+font-size:12px;
+margin-top:10px;
+opacity:.8;">
+
+Just Now ✓
+
+</div>
+
+</div>
+
+`;
+
+chatArea.appendChild(newMessage);
+
+chatArea.scrollTop =
+chatArea.scrollHeight;
+
+input.value="";
+
+/* Notification */
+
+let popup =
+document.getElementById("notificationPopup");
+
+popup.style.display="block";
+
+setTimeout(()=>{
+
+popup.style.display="none";
+
+},2500);
+
+}
+
+</script>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

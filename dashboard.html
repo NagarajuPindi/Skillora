@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillSwap Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Background */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(124,58,237,.25),transparent 35%),
+radial-gradient(circle at 80% 30%,rgba(0,229,255,.25),transparent 35%),
+radial-gradient(circle at 50% 80%,rgba(255,0,255,.15),transparent 40%);
+z-index:-2;
+}
+
+/* Layout */
+
+.dashboard{
+display:flex;
+min-height:100vh;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:270px;
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(20px);
+border-right:1px solid rgba(255,255,255,.08);
+padding:30px;
+position:fixed;
+height:100%;
+overflow:auto;
+}
+
+.logo{
+font-size:32px;
+font-weight:700;
+margin-bottom:40px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.menu{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+padding:15px;
+border-radius:15px;
+transition:.4s;
+background:rgba(255,255,255,.03);
+}
+
+.menu a:hover{
+background:rgba(124,58,237,.25);
+transform:translateX(5px);
+}
+
+.active-menu{
+background:linear-gradient(90deg,#7c3aed,#00e5ff)!important;
+}
+
+/* Main */
+
+.main-content{
+margin-left:270px;
+width:100%;
+padding:30px;
+}
+
+/* Top Navbar */
+
+.top-navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.search-box{
+width:350px;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+color:white;
+}
+
+.user-section{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.avatar{
+width:50px;
+height:50px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+/* Welcome Banner */
+
+.welcome-banner{
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:30px;
+}
+
+.welcome-banner h1{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.gradient{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.welcome-banner p{
+color:#c7c7c7;
+line-height:1.8;
+}
+
+/* Grid */
+
+.grid{
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+margin-bottom:30px;
+}
+
+/* Profile Completion */
+
+.profile-card{
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+}
+
+.profile-card h3{
+margin-bottom:20px;
+}
+
+.progress{
+height:12px;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+overflow:hidden;
+margin-bottom:15px;
+}
+
+.progress-bar{
+width:80%;
+height:100%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+.complete-btn{
+padding:12px 20px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+}
+
+/* Stats */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+.stat-card{
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+text-align:center;
+transition:.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+}
+
+.stat-card h2{
+font-size:38px;
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.stat-card p{
+color:#c7c7c7;
+}
+
+/* Mobile */
+
+.mobile-menu{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+@media(max-width:991px){
+
+.sidebar{
+left:-100%;
+transition:.4s;
+z-index:999;
+}
+
+.sidebar.show{
+left:0;
+}
+
+.main-content{
+margin-left:0;
+}
+
+.stats-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.search-box{
+width:100%;
+}
+
+.mobile-menu{
+display:block;
+}
+
+.top-navbar{
+flex-wrap:wrap;
+gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<!-- Sidebar -->
+
+<div class="sidebar" id="sidebar">
+
+<div class="logo">
+SkillSwap
+</div>
+
+<div class="menu">
+
+<a href="#" class="active-menu">
+🏠 Dashboard
+</a>
+
+<a href="#">
+🤖 AI Matches
+</a>
+
+<a href="#">
+📚 My Skills
+</a>
+
+<a href="#">
+💬 Messages
+</a>
+
+<a href="#">
+📅 Sessions
+</a>
+
+<a href="#">
+🌍 Community
+</a>
+
+<a href="#">
+👤 Profile
+</a>
+
+<a href="#">
+⚙ Settings
+</a>
+
+<a href="#">
+🚪 Logout
+</a>
+
+</div>
+
+</div>
+
+<!-- Main -->
+
+<div class="main-content">
+
+<div class="top-navbar">
+
+<div class="mobile-menu"
+onclick="toggleMenu()">
+☰
+</div>
+
+<input
+type="text"
+class="search-box"
+placeholder="Search Skills, Users, Sessions...">
+
+<div class="user-section">
+
+🔔
+
+<div class="avatar" id="dashboardAvatar">
+--
+</div>
+
+</div>
+
+</div>
+
+<!-- Welcome -->
+
+<div class="welcome-banner">
+
+<h1>
+
+Welcome Back,
+
+<span class="gradient" id="welcomeUserName">
+Guest 👋
+</span>
+
+</h1>
+
+<p>
+
+Continue your learning journey. Discover new skill matches, attend upcoming sessions, and connect with professionals across India.
+
+</p>
+
+</div>
+
+<!-- Profile Completion -->
+
+<div class="grid">
+
+<div class="profile-card">
+
+<h3>
+Profile Completion
+</h3>
+
+<div class="progress">
+
+<div class="progress-bar">
+</div>
+
+</div>
+
+<p style="margin-bottom:15px;">
+80% Complete
+</p>
+
+<button class="complete-btn">
+Complete Profile
+</button>
+
+</div>
+
+<div class="profile-card">
+
+<h3>
+Next Session
+</h3>
+
+<p style="color:#00e5ff;">
+SQL ↔ Spoken English
+</p>
+
+<p style="margin-top:15px;">
+Tomorrow • 7:00 PM
+</p>
+
+</div>
+
+</div>
+
+<!-- Stats -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h2>
+12
+</h2>
+
+<p>
+Active Matches
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+45
+</h2>
+
+<p>
+Sessions Completed
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+4.8★
+</h2>
+
+<p>
+Rating
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+8
+</h2>
+
+<p>
+Skills Shared
+</p>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- AI MATCHES + QUICK ACTIONS -->
+<!-- ========================= -->
+
+<div style="
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+margin-top:30px;
+margin-bottom:30px;">
+
+<!-- AI MATCHES -->
+
+<div class="glass-card">
+
+<h2 style="
+margin-bottom:25px;">
+🤖 AI Match Suggestions
+</h2>
+
+<div class="match-grid">
+
+<div class="match-card">
+
+<div class="match-top">
+
+<div class="match-avatar">
+RS
+</div>
+
+<div>
+
+<h3>
+Rahul Sharma
+</h3>
+
+<p>
+Data Engineer
+</p>
+
+</div>
+
+</div>
+
+<div class="skill-box">
+
+<span>Teaches: SQL</span>
+
+<span>Wants: Spoken English</span>
+
+</div>
+
+<div class="match-footer">
+
+<span class="match-score">
+98% Match
+</span>
+
+<button class="connect-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+<div class="match-card">
+
+<div class="match-top">
+
+<div class="match-avatar">
+PS
+</div>
+
+<div>
+
+<h3>
+Priya Singh
+</h3>
+
+<p>
+Communication Coach
+</p>
+
+</div>
+
+</div>
+
+<div class="skill-box">
+
+<span>Teaches: English</span>
+
+<span>Wants: Power BI</span>
+
+</div>
+
+<div class="match-footer">
+
+<span class="match-score">
+95% Match
+</span>
+
+<button class="connect-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+
+<div class="glass-card">
+
+<h2 style="
+margin-bottom:25px;">
+⚡ Quick Actions
+</h2>
+
+<button class="action-btn">
++ Add New Skill
+</button>
+
+<button class="action-btn">
+📅 Schedule Session
+</button>
+
+<button class="action-btn">
+🤖 Find Matches
+</button>
+
+<button class="action-btn">
+🌍 Join Community
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- MY SKILLS -->
+<!-- ========================= -->
+
+<div class="glass-card"
+style="margin-bottom:30px;">
+
+<h2 style="
+margin-bottom:25px;">
+📚 My Skills
+</h2>
+
+<div class="skills-grid">
+
+<div class="skill-card">
+Python
+</div>
+
+<div class="skill-card">
+SQL
+</div>
+
+<div class="skill-card">
+Azure
+</div>
+
+<div class="skill-card">
+Java
+</div>
+
+<div class="skill-card">
+Power BI
+</div>
+
+<div class="skill-card">
+Data Engineering
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- SKILL PROGRESS -->
+<!-- ========================= -->
+
+<div class="glass-card">
+
+<h2 style="
+margin-bottom:25px;">
+📈 Learning Progress
+</h2>
+
+<div class="progress-item">
+
+<div class="progress-header">
+
+<span>
+Spoken English
+</span>
+
+<span>
+75%
+</span>
+
+</div>
+
+<div class="skill-progress">
+
+<div class="skill-progress-fill"
+style="width:75%;">
+</div>
+
+</div>
+
+</div>
+
+<div class="progress-item">
+
+<div class="progress-header">
+
+<span>
+Communication Skills
+</span>
+
+<span>
+60%
+</span>
+
+</div>
+
+<div class="skill-progress">
+
+<div class="skill-progress-fill"
+style="width:60%;">
+</div>
+
+</div>
+
+</div>
+
+<div class="progress-item">
+
+<div class="progress-header">
+
+<span>
+Presentation Skills
+</span>
+
+<span>
+45%
+</span>
+
+</div>
+
+<div class="skill-progress">
+
+<div class="skill-progress-fill"
+style="width:45%;">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+.glass-card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.match-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.match-card{
+background:rgba(255,255,255,.04);
+padding:20px;
+border-radius:20px;
+transition:.4s;
+}
+
+.match-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(124,58,237,.3);
+}
+
+.match-top{
+display:flex;
+gap:15px;
+align-items:center;
+margin-bottom:20px;
+}
+
+.match-avatar{
+width:55px;
+height:55px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+.skill-box{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-bottom:20px;
+color:#c7c7c7;
+}
+
+.match-footer{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.match-score{
+color:#00e5ff;
+font-weight:600;
+}
+
+.connect-btn{
+padding:10px 18px;
+border:none;
+border-radius:25px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+}
+
+.action-btn{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+color:white;
+cursor:pointer;
+transition:.4s;
+}
+
+.action-btn:hover{
+background:rgba(124,58,237,.25);
+}
+
+.skills-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.skill-card{
+padding:20px;
+text-align:center;
+border-radius:18px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+}
+
+.skill-card:hover{
+transform:translateY(-8px);
+background:rgba(124,58,237,.2);
+}
+
+.progress-item{
+margin-bottom:25px;
+}
+
+.progress-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.skill-progress{
+height:12px;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+overflow:hidden;
+}
+
+.skill-progress-fill{
+height:100%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+@media(max-width:991px){
+
+.match-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+
+<!-- ========================= -->
+<!-- MESSAGES + SESSIONS -->
+<!-- ========================= -->
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:30px;
+margin-bottom:30px;">
+
+<!-- Messages -->
+
+<div class="glass-card">
+
+<h2 style="
+margin-bottom:25px;">
+💬 Recent Messages
+</h2>
+
+<div class="message-item">
+
+<div class="message-avatar">
+RS
+</div>
+
+<div class="message-content">
+
+<h4>
+Rahul Sharma
+</h4>
+
+<p>
+Let's schedule our SQL session tomorrow.
+</p>
+
+</div>
+
+<span class="message-time">
+2m
+</span>
+
+</div>
+
+<div class="message-item">
+
+<div class="message-avatar">
+PS
+</div>
+
+<div class="message-content">
+
+<h4>
+Priya Singh
+</h4>
+
+<p>
+Thanks for today's Power BI session.
+</p>
+
+</div>
+
+<span class="message-time">
+10m
+</span>
+
+</div>
+
+<div class="message-item">
+
+<div class="message-avatar">
+AJ
+</div>
+
+<div class="message-content">
+
+<h4>
+Alex Johnson
+</h4>
+
+<p>
+Can we exchange UI Design skills next week?
+</p>
+
+</div>
+
+<span class="message-time">
+1h
+</span>
+
+</div>
+
+<button class="view-btn">
+View All Messages
+</button>
+
+</div>
+
+<!-- Upcoming Sessions -->
+
+<div class="glass-card">
+
+<h2 style="
+margin-bottom:25px;">
+📅 Upcoming Sessions
+</h2>
+
+<div class="session-card">
+
+<div>
+
+<h4>
+SQL ↔ Spoken English
+</h4>
+
+<p>
+Rahul Sharma
+</p>
+
+</div>
+
+<div class="session-time">
+Today 7 PM
+</div>
+
+</div>
+
+<div class="session-card">
+
+<div>
+
+<h4>
+Power BI ↔ Communication
+</h4>
+
+<p>
+Priya Singh
+</p>
+
+</div>
+
+<div class="session-time">
+Tomorrow
+</div>
+
+</div>
+
+<div class="session-card">
+
+<div>
+
+<h4>
+Azure ↔ Python
+</h4>
+
+<p>
+John David
+</p>
+
+</div>
+
+<div class="session-time">
+Saturday
+</div>
+
+</div>
+
+<button class="view-btn">
+View Calendar
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- NOTIFICATIONS -->
+<!-- ========================= -->
+
+<div class="glass-card"
+style="margin-bottom:30px;">
+
+<h2 style="
+margin-bottom:25px;">
+🔔 Notifications
+</h2>
+
+<div class="notification-item">
+
+<span class="notification-dot">
+●
+</span>
+
+New AI Match Found:
+Rahul Sharma (98% Compatibility)
+
+</div>
+
+<div class="notification-item">
+
+<span class="notification-dot">
+●
+</span>
+
+Your session starts in 2 hours.
+
+</div>
+
+<div class="notification-item">
+
+<span class="notification-dot">
+●
+</span>
+
+Priya left a 5-star review on your profile.
+
+</div>
+
+<div class="notification-item">
+
+<span class="notification-dot">
+●
+</span>
+
+3 new community discussions are available.
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- COMMUNITY FEED -->
+<!-- ========================= -->
+
+<div class="glass-card">
+
+<h2 style="
+margin-bottom:25px;">
+🌍 Community Feed
+</h2>
+
+<div class="feed-card">
+
+<div class="feed-header">
+
+<div class="message-avatar">
+RK
+</div>
+
+<div>
+
+<h4>
+Ravi Kumar
+</h4>
+
+<p>
+2 hours ago
+</p>
+
+</div>
+
+</div>
+
+<p class="feed-text">
+
+Completed my first SQL ↔ English skill exchange today.
+Amazing experience!
+
+</p>
+
+</div>
+
+<div class="feed-card">
+
+<div class="feed-header">
+
+<div class="message-avatar">
+AS
+</div>
+
+<div>
+
+<h4>
+Anjali Sharma
+</h4>
+
+<p>
+5 hours ago
+</p>
+
+</div>
+
+</div>
+
+<p class="feed-text">
+
+Looking for someone who can teach Azure in exchange
+for Power BI.
+
+</p>
+
+</div>
+
+<div class="feed-card">
+
+<div class="feed-header">
+
+<div class="message-avatar">
+JD
+</div>
+
+<div>
+
+<h4>
+John David
+</h4>
+
+<p>
+1 day ago
+</p>
+
+</div>
+
+</div>
+
+<p class="feed-text">
+
+Successfully completed 100 learning sessions on
+SkillSwap 🎉
+
+</p>
+
+</div>
+
+</div>
+
+<style>
+
+.message-item{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.message-avatar{
+width:50px;
+height:50px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:600;
+}
+
+.message-content{
+flex:1;
+}
+
+.message-content h4{
+margin-bottom:5px;
+}
+
+.message-content p{
+color:#c7c7c7;
+font-size:14px;
+}
+
+.message-time{
+color:#00e5ff;
+font-size:13px;
+}
+
+.view-btn{
+width:100%;
+margin-top:20px;
+padding:14px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+}
+
+.session-card{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px;
+border-radius:15px;
+background:rgba(255,255,255,.04);
+margin-bottom:15px;
+}
+
+.session-card h4{
+margin-bottom:5px;
+}
+
+.session-card p{
+color:#c7c7c7;
+font-size:14px;
+}
+
+.session-time{
+color:#00e5ff;
+font-weight:600;
+}
+
+.notification-item{
+padding:18px;
+border-radius:15px;
+background:rgba(255,255,255,.04);
+margin-bottom:15px;
+}
+
+.notification-dot{
+color:#00e5ff;
+margin-right:10px;
+}
+
+.feed-card{
+padding:20px;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+margin-bottom:20px;
+}
+
+.feed-header{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:15px;
+}
+
+.feed-header p{
+color:#999;
+font-size:13px;
+}
+
+.feed-text{
+line-height:1.8;
+color:#d7d7d7;
+}
+
+@media(max-width:991px){
+
+div[style*="grid-template-columns:1fr 1fr"]{
+grid-template-columns:1fr !important;
+}
+
+}
+
+</style>
+
+<!-- ========================= -->
+<!-- ANALYTICS + REVIEWS -->
+<!-- ========================= -->
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px;
+margin-top:30px;
+margin-bottom:30px;">
+
+<!-- Analytics -->
+
+<div class="glass-card">
+
+<h2 style="margin-bottom:25px;">
+📊 Learning Analytics
+</h2>
+
+<div class="analytics-box">
+
+<div class="analytics-row">
+
+<span>Learning Hours</span>
+
+<strong>120 hrs</strong>
+
+</div>
+
+<div class="chart-bar">
+<div style="width:85%;" class="chart-fill"></div>
+</div>
+
+<div class="analytics-row">
+
+<span>Skills Improved</span>
+
+<strong>8 Skills</strong>
+
+</div>
+
+<div class="chart-bar">
+<div style="width:70%;" class="chart-fill"></div>
+</div>
+
+<div class="analytics-row">
+
+<span>Community Activity</span>
+
+<strong>92%</strong>
+
+</div>
+
+<div class="chart-bar">
+<div style="width:92%;" class="chart-fill"></div>
+</div>
+
+</div>
+
+</div>
+
+<!-- Reviews -->
+
+<div class="glass-card">
+
+<h2 style="margin-bottom:25px;">
+⭐ Recent Reviews
+</h2>
+
+<div class="review-card">
+
+<h4>Priya Singh</h4>
+
+<div style="color:#00e5ff;">
+★★★★★
+</div>
+
+<p>
+Excellent SQL mentor. Very patient and helpful.
+</p>
+
+</div>
+
+<div class="review-card">
+
+<h4>Rahul Sharma</h4>
+
+<div style="color:#00e5ff;">
+★★★★★
+</div>
+
+<p>
+Great communication skills trainer.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ACHIEVEMENTS -->
+<!-- ========================= -->
+
+<div class="glass-card" style="margin-bottom:30px;">
+
+<h2 style="margin-bottom:25px;">
+🏆 Achievements & Badges
+</h2>
+
+<div class="badges-grid">
+
+<div class="badge-card">
+🥇
+<h4>Top Mentor</h4>
+</div>
+
+<div class="badge-card">
+🎯
+<h4>50 Sessions</h4>
+</div>
+
+<div class="badge-card">
+⭐
+<h4>5 Star Rating</h4>
+</div>
+
+<div class="badge-card">
+🚀
+<h4>Fast Learner</h4>
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ACTIVITY TIMELINE -->
+<!-- ========================= -->
+
+<div class="glass-card">
+
+<h2 style="margin-bottom:25px;">
+📈 Recent Activity
+</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<h4>Completed SQL Session</h4>
+
+<p>Today • 10:30 AM</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<h4>Received New Match</h4>
+
+<p>Yesterday • 5:00 PM</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<h4>Earned Top Mentor Badge</h4>
+
+<p>2 Days Ago</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Floating Action Button -->
+
+<button id="fab">
+
++
+
+</button>
+
+<!-- Notification Popup -->
+
+<div id="liveNotification">
+
+🎉 New AI Match Found!
+
+</div>
+
+<!-- Logout Modal -->
+
+<div id="logoutModal">
+
+<div class="logout-box">
+
+<h2>
+Logout
+</h2>
+
+<p>
+Are you sure you want to logout?
+</p>
+
+<div style="
+display:flex;
+gap:15px;
+margin-top:20px;">
+
+<button class="logout-btn">
+Yes
+</button>
+
+<button
+class="cancel-btn"
+onclick="closeLogout()">
+Cancel
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Footer -->
+
+<footer style="
+margin-top:40px;
+padding:30px;
+text-align:center;
+color:#999;">
+
+© 2026 SkillSwap Dashboard
+
+</footer>
+
+<style>
+
+.analytics-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.chart-bar{
+height:10px;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+margin-bottom:20px;
+overflow:hidden;
+}
+
+.chart-fill{
+height:100%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+.review-card{
+padding:15px;
+border-radius:15px;
+background:rgba(255,255,255,.04);
+margin-bottom:15px;
+}
+
+.review-card p{
+margin-top:10px;
+color:#c7c7c7;
+}
+
+.badges-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+gap:20px;
+}
+
+.badge-card{
+padding:25px;
+text-align:center;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+font-size:35px;
+transition:.4s;
+}
+
+.badge-card:hover{
+transform:translateY(-8px);
+}
+
+.badge-card h4{
+font-size:16px;
+margin-top:10px;
+}
+
+.timeline-item{
+display:flex;
+gap:20px;
+align-items:center;
+margin-bottom:25px;
+}
+
+.timeline-dot{
+width:15px;
+height:15px;
+border-radius:50%;
+background:#00e5ff;
+box-shadow:0 0 15px #00e5ff;
+}
+
+.timeline-item p{
+color:#999;
+margin-top:5px;
+}
+
+#fab{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+border:none;
+border-radius:50%;
+font-size:35px;
+cursor:pointer;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+box-shadow:0 0 30px rgba(124,58,237,.6);
+z-index:999;
+}
+
+#liveNotification{
+position:fixed;
+top:30px;
+right:30px;
+padding:15px 25px;
+border-radius:15px;
+background:#00e5ff;
+color:#050816;
+font-weight:600;
+display:none;
+z-index:9999;
+}
+
+#logoutModal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+justify-content:center;
+align-items:center;
+z-index:10000;
+}
+
+.logout-box{
+background:rgba(255,255,255,.08);
+padding:35px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+text-align:center;
+}
+
+.logout-btn,
+.cancel-btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+.logout-btn{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+}
+
+.cancel-btn{
+background:rgba(255,255,255,.08);
+color:white;
+}
+
+</style>
+
+<script>
+
+/* Mobile Sidebar */
+
+function toggleMenu(){
+
+document
+.getElementById("sidebar")
+.classList.toggle("show");
+
+}
+
+/* ========================= */
+/* SESSION CHECKING */
+/* ========================= */
+
+async function checkDashboardSession() {
+  try {
+    const response = await fetch('/api/users/check-session', {
+      credentials: 'include'
+    });
+    
+    const data = await response.json();
+    
+    if (!data.loggedIn) {
+      // Not logged in, redirect to login
+      alert('Please login first');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    // Update UI with user information
+    const user = data.user;
+    
+    // Update avatar with first letter of name
+    const firstLetter = user.name.charAt(0).toUpperCase();
+    document.getElementById('dashboardAvatar').textContent = firstLetter;
+    
+    // Update welcome message
+    document.getElementById('welcomeUserName').textContent = user.name + ' 👋';
+    
+    // Store in sessionStorage
+    sessionStorage.setItem('currentUser', JSON.stringify(user));
+    
+  } catch (error) {
+    console.error('Session check error:', error);
+    // If error, redirect to login
+    window.location.href = 'login.html';
+  }
+}
+
+// Check session on page load
+document.addEventListener('DOMContentLoaded', function() {
+  checkDashboardSession();
+});
+
+/* Notification */
+
+setTimeout(()=>{
+
+document
+.getElementById("liveNotification")
+.style.display="block";
+
+},3000);
+
+setTimeout(()=>{
+
+document
+.getElementById("liveNotification")
+.style.display="none";
+
+},7000);
+
+/* Floating Action */
+
+document
+.getElementById("fab")
+.addEventListener("click",function(){
+
+alert("Quick Actions Coming Soon");
+
+});
+
+/* Logout */
+
+const logoutLink =
+document.querySelectorAll(".menu a")[8];
+
+logoutLink.addEventListener("click",function(e){
+
+e.preventDefault();
+
+document
+.getElementById("logoutModal")
+.style.display="flex";
+
+});
+
+function closeLogout(){
+
+document
+.getElementById("logoutModal")
+.style.display="none";
+
+}
+
+/* Handle Logout Confirmation */
+document.querySelector('.logout-btn')?.addEventListener('click', async function() {
+  try {
+    const response = await fetch('/api/users/logout', {
+      method: 'POST',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      sessionStorage.removeItem('currentUser');
+      window.location.href = 'index.html';
+    }
+  } catch (error) {
+    console.error('Logout error:', error);
+    window.location.href = 'index.html';
+  }
+});
+
+</script>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap Login | Welcome Back</title>
+</head>
+
+<body style="margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;background:#050816;color:white;overflow-x:hidden;min-height:100vh;">
+
+  <!-- ===== ANIMATED BACKGROUND ===== -->
+  <div style="position:fixed;width:100%;height:100%;top:0;left:0;background:radial-gradient(circle at 20% 20%, rgba(124,58,237,.25), transparent 35%), radial-gradient(circle at 80% 30%, rgba(0,229,255,.25), transparent 35%), radial-gradient(circle at 50% 80%, rgba(255,0,255,.15), transparent 40%);z-index:-2;animation:bgmove 12s infinite alternate;"></div>
+  <style>
+    @keyframes bgmove {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.15); }
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" style="position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:15px 30px;border-radius:12px;background:rgba(0,0,0,0.9);color:white;font-size:14px;z-index:10002;display:none;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);max-width:90%;text-align:center;"></div>
+
+  <!-- ===== TOP BAR ===== -->
+  <div style="position:absolute;top:30px;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;">
+    <div style="font-size:34px;font-weight:700;background:linear-gradient(90deg,#7c3aed,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">SkillSwap</div>
+    <div style="font-size:15px;"><a href="register.html" style="color:#00e5ff;text-decoration:none;">Create Account →</a></div>
+  </div>
+
+  <!-- ===== LOGIN SECTION ===== -->
+  <section style="min-height:100vh;display:flex;align-items:center;justify-content:space-between;padding:120px 8% 80px;gap:60px;">
+
+    <!-- LEFT PANEL -->
+    <div style="flex:1;">
+      <div style="display:inline-block;padding:10px 18px;border-radius:30px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.4);color:#00e5ff;margin-bottom:25px;">🚀 Welcome Back</div>
+      <h1 style="font-size:70px;line-height:1.1;margin-bottom:20px;">Continue Your <span style="background:linear-gradient(90deg,#7c3aed,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Learning Journey</span></h1>
+      <p style="font-size:18px;color:#c7c7c7;line-height:1.8;margin-bottom:35px;">Discover new skill matches, connect with mentors, schedule sessions, and continue growing with India's largest skill exchange community.</p>
+      <div style="background:rgba(255,255,255,.05);padding:18px;border-radius:18px;margin-bottom:15px;backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.08);">🤖 New AI Skill Matches Waiting</div>
+      <div style="background:rgba(255,255,255,.05);padding:18px;border-radius:18px;margin-bottom:15px;backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.08);">💬 Messages From Your Learning Partners</div>
+      <div style="background:rgba(255,255,255,.05);padding:18px;border-radius:18px;margin-bottom:15px;backdrop-filter:blur(15px);border:1px solid rgba(255,255,255,.08);">📅 Upcoming Learning Sessions</div>
+    </div>
+
+    <!-- LOGIN CARD -->
+    <div style="width:500px;background:rgba(255,255,255,.05);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);padding:40px;border-radius:30px;box-shadow:0 0 40px rgba(124,58,237,.25);">
+      <h2 style="font-size:38px;margin-bottom:10px;">Login</h2>
+      <p style="color:#bfbfbf;margin-bottom:30px;">Access your SkillSwap account.</p>
+
+      <form id="loginForm" onsubmit="return false;">
+        <div style="margin-bottom:20px;">
+          <label style="display:block;margin-bottom:8px;font-size:14px;">Email Address</label>
+          <input type="email" id="email" placeholder="Enter Email" required style="width:100%;padding:15px;border:none;outline:none;border-radius:15px;background:rgba(255,255,255,.06);color:white;">
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block;margin-bottom:8px;font-size:14px;">Password</label>
+          <input type="password" id="password" placeholder="Enter Password" required style="width:100%;padding:15px;border:none;outline:none;border-radius:15px;background:rgba(255,255,255,.06);color:white;">
+        </div>
+
+        <div style="display:flex;justify-content:space-between;margin-bottom:20px;font-size:14px;">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="rememberMe"> Remember Me
+          </label>
+          <a href="#" id="forgotPasswordBtn" style="color:#00e5ff;text-decoration:none;">Forgot Password?</a>
+        </div>
+
+        <button type="button" id="loginBtn" style="width:100%;padding:16px;border:none;border-radius:40px;background:linear-gradient(90deg,#7c3aed,#00e5ff);color:white;font-size:16px;font-weight:600;cursor:pointer;margin-top:10px;box-shadow:0 0 25px rgba(124,58,237,.4);transition:transform 0.2s;">Login</button>
+
+        <div style="display:flex;align-items:center;gap:15px;margin:30px 0;">
+          <div style="height:1px;flex:1;background:rgba(255,255,255,.1);"></div>
+          <span style="font-size:14px;color:#999;">OR</span>
+          <div style="height:1px;flex:1;background:rgba(255,255,255,.1);"></div>
+        </div>
+
+        <button type="button" style="width:100%;padding:15px;border:none;border-radius:40px;background:white;color:black;font-weight:600;cursor:pointer;margin-bottom:15px;">🔵 Continue with Google</button>
+        <button type="button" style="width:100%;padding:15px;border:none;border-radius:40px;background:#0077B5;color:white;font-weight:600;cursor:pointer;">💼 Continue with LinkedIn</button>
+
+        <div style="text-align:center;margin-top:25px;">
+          Don't have an account? <a href="register.html" style="color:#00e5ff;text-decoration:none;font-weight:600;">Create Account</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FORGOT PASSWORD MODAL ===== -->
+  <div id="forgotModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:9999;justify-content:center;align-items:center;">
+    <div style="width:95%;max-width:500px;padding:40px;border-radius:30px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);text-align:center;">
+      <h2 style="font-size:34px;margin-bottom:15px;background:linear-gradient(90deg,#7c3aed,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Reset Password</h2>
+      <p style="color:#c7c7c7;margin-bottom:25px;">Enter your email to receive OTP.</p>
+      <input type="email" id="forgotEmail" placeholder="Enter Email" style="width:100%;padding:15px;border:none;outline:none;border-radius:15px;background:rgba(255,255,255,.06);color:white;margin-bottom:20px;">
+      <button id="forgotSendOtpBtn" style="width:100%;padding:15px;border:none;border-radius:40px;background:linear-gradient(90deg,#7c3aed,#00e5ff);color:white;font-weight:600;cursor:pointer;transition:transform 0.2s;">Send OTP</button>
+      <button onclick="closeForgotModal()" style="width:100%;padding:15px;border:none;border-radius:40px;background:rgba(255,255,255,.08);color:white;cursor:pointer;margin-top:10px;transition:background 0.2s;">Close</button>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN OTP MODAL ===== -->
+  <div id="otpModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);z-index:9999;justify-content:center;align-items:center;">
+    <div style="width:95%;max-width:500px;padding:40px;border-radius:30px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);text-align:center;">
+      <h2 style="font-size:34px;margin-bottom:15px;background:linear-gradient(90deg,#7c3aed,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Login Verification</h2>
+      <p style="color:#c7c7c7;margin-bottom:25px;">Enter the 6-digit OTP sent to your email.</p>
+      <div style="display:flex;justify-content:center;gap:10px;margin-bottom:25px;">
+        <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:50px;height:55px;text-align:center;font-size:22px;border:none;outline:none;border-radius:12px;background:rgba(255,255,255,.08);color:white;">
+        <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:50px;height:55px;text-align:center;font-size:22px;border:none;outline:none;border-radius:12px;background:rgba(255,255,255,.08);color:white;">
+        <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:50px;height:55px;text-align:center;font-size:22px;border:none;outline:none;border-radius:12px;background:rgba(255,255,255,.08);color:white;">
+        <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:50px;height:55px;text-align:center;font-size:22px;border:none;outline:none;border-radius:12px;background:rgba(255,255,255,.08);color:white;">
+        <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:50px;height:55px;text-align:center;font-size:22px;border:none;outline:none;border-radius:12px;background:rgba(255,255,255,.08);color:white;">
+        <input class="otp-input" maxlength="1" inputmode="numeric" pattern="[0-9]" style="width:50px;height:55px;text-align:center;font-size:22px;border:none;outline:none;border-radius:12px;background:rgba(255,255,255,.08);color:white;">
+      </div>
+      <button id="verifyLoginOtp" style="width:100%;padding:15px;border:none;border-radius:40px;background:linear-gradient(90deg,#7c3aed,#00e5ff);color:white;font-weight:600;cursor:pointer;transition:transform 0.2s;">Verify Login</button>
+      <div style="margin-top:20px;color:#999;">
+        Resend OTP in <span id="otpTimer">60</span> s
+        <button id="resendOtpBtn" style="background:transparent;color:#00e5ff;border:none;cursor:pointer;font-weight:600;margin-left:10px;display:none;">Resend</button>
+      </div>
+      <button onclick="closeOtpModal()" style="width:100%;padding:15px;border:none;border-radius:40px;background:rgba(255,255,255,.08);color:white;cursor:pointer;margin-top:15px;transition:background 0.2s;">Close</button>
+    </div>
+  </div>
+
+  <!-- ===== SUCCESS POPUP ===== -->
+  <div id="successPopup" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);padding:40px;border-radius:25px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.1);text-align:center;z-index:10000;">
+    <div style="font-size:70px;margin-bottom:15px;">✅</div>
+    <h2 style="margin-bottom:10px;">Login Successful</h2>
+    <p style="color:#c7c7c7;">Redirecting to Dashboard...</p>
+  </div>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#050816;z-index:10001;justify-content:center;align-items:center;">
+    <div style="width:80px;height:80px;border:6px solid rgba(255,255,255,.1);border-top:6px solid #00e5ff;border-radius:50%;animation:spin 1s linear infinite;"></div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer style="padding:40px 8%;text-align:center;border-top:1px solid rgba(255,255,255,.08);color:#999;">
+    © 2026 SkillSwap. All Rights Reserved.
+  </footer>
+
+  <style>
+    .otp-input:focus {
+      border: 2px solid #7c3aed !important;
+    }
+    #loginBtn:hover, .modal-btn:hover, #verifyLoginOtp:hover, #forgotSendOtpBtn:hover {
+      transform: scale(1.02);
+    }
+    #loginBtn:disabled, .modal-btn:disabled, #verifyLoginOtp:disabled, #forgotSendOtpBtn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .modal-close-btn:hover {
+      background: rgba(255,255,255,.15);
+    }
+    #resendOtpBtn:hover {
+      text-decoration: underline;
+    }
+    @media(max-width:991px) {
+      section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 150px;
+      }
+      section div:first-child h1 {
+        font-size: 45px;
+      }
+      section div:last-child {
+        width: 100%;
+        max-width: 520px;
+      }
+    }
+  </style>
+
+  <script>
+    // ===== UTILITY FUNCTIONS =====
+    function showToast(message, type = 'error') {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.className = type;
+      toast.style.display = 'block';
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => { toast.style.display = 'none'; }, 5000);
+    }
+
+    function showLoader() {
+      document.getElementById('loader').style.display = 'flex';
+    }
+
+    function hideLoader() {
+      document.getElementById('loader').style.display = 'none';
+    }
+
+    function showSuccessPopup() {
+      document.getElementById('successPopup').style.display = 'block';
+    }
+
+    function closeOtpModal() {
+      document.getElementById('otpModal').style.display = 'none';
+    }
+
+    function closeForgotModal() {
+      document.getElementById('forgotModal').style.display = 'none';
+    }
+
+    // ===== OTP INPUT AUTO-FOCUS =====
+    const otpInputs = document.querySelectorAll('.otp-input');
+    otpInputs.forEach((input, index) => {
+      input.addEventListener('input', () => {
+        if (input.value.length === 1 && index < otpInputs.length - 1) {
+          otpInputs[index + 1].focus();
+        }
+      });
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && index > 0 && !input.value) {
+          otpInputs[index - 1].focus();
+        }
+      });
+      input.addEventListener('keypress', (e) => {
+        if (!/[0-9]/.test(e.key)) e.preventDefault();
+      });
+    });
+
+    // ===== OTP TIMER =====
+    let timerInterval = null;
+    let timeLeft = 60;
+    let pendingLoginEmail = null;
+
+    function startTimer() {
+      timeLeft = 60;
+      const timerEl = document.getElementById('otpTimer');
+      const resendBtn = document.getElementById('resendOtpBtn');
+      resendBtn.style.display = 'none';
+      timerEl.textContent = timeLeft;
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        timerEl.textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          resendBtn.style.display = 'inline';
+        }
+      }, 1000);
+    }
+
+    // ===== SEND LOGIN OTP =====
+    async function sendLoginOTP(email) {
+      try {
+        const response = await fetch('/api/users/send-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `HTTP ${response.status}`);
+        showToast('OTP sent successfully! Check your email.', 'success');
+        return true;
+      } catch (error) {
+        showToast('Error sending OTP: ' + error.message);
+        return false;
+      }
+    }
+
+    // ===== ENSURE LOGGED OUT =====
+    async function ensureLoggedOut() {
+      try {
+        const res = await fetch('/api/users/check-session', { credentials: 'include' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.loggedIn) {
+            await fetch('/api/users/logout', { method: 'POST', credentials: 'include' });
+            try { sessionStorage.removeItem('currentUser'); } catch (e) {}
+          }
+        } else {
+          try { await fetch('/api/users/logout', { method: 'POST', credentials: 'include' }); } catch (e) {}
+          try { sessionStorage.removeItem('currentUser'); } catch (e) {}
+        }
+      } catch (err) {
+        try { await fetch('/api/users/logout', { method: 'POST', credentials: 'include' }); } catch (e) {}
+        try { sessionStorage.removeItem('currentUser'); } catch (e) {}
+      }
+    }
+
+    // ===== LOGIN BUTTON =====
+    document.getElementById('loginBtn').addEventListener('click', async function() {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email) { showToast('Please enter your email'); return; }
+      if (!password) { showToast('Please enter your password'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email address'); return; }
+
+      await ensureLoggedOut();
+
+      try {
+        showLoader();
+        const loginResp = await fetch('/api/users/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password })
+        });
+
+        const loginJson = await loginResp.json().catch(() => ({}));
+
+        if (loginResp.ok) {
+          try { sessionStorage.setItem('currentUser', JSON.stringify({ id: loginJson.user_id, name: loginJson.name, email: loginJson.email })); } catch (e) {}
+          hideLoader();
+          showSuccessPopup();
+
+          const waitForSession = async (tries = 6, delay = 300) => {
+            for (let i = 0; i < tries; i++) {
+              try {
+                const r = await fetch('/api/users/check-session', { credentials: 'include' });
+                if (r.ok) {
+                  const d = await r.json();
+                  if (d && d.loggedIn) return true;
+                }
+              } catch (e) {}
+              await new Promise(res => setTimeout(res, delay));
+            }
+            return false;
+          };
+
+          const ready = await waitForSession(6, 300);
+          setTimeout(() => { window.location.href = 'index.html'; }, ready ? 400 : 800);
+          return;
+        }
+
+        if (loginResp.status === 401) {
+          pendingLoginEmail = email;
+          const otpSent = await sendLoginOTP(email);
+          hideLoader();
+          if (otpSent) {
+            document.getElementById('otpModal').style.display = 'flex';
+            startTimer();
+          }
+          return;
+        }
+
+        hideLoader();
+        showToast(loginJson.error || 'Login error');
+      } catch (err) {
+        hideLoader();
+        showToast('Login error: ' + err.message);
+      }
+    });
+
+    // ===== RESEND OTP =====
+    document.getElementById('resendOtpBtn').addEventListener('click', async () => {
+      if (!pendingLoginEmail) { showToast('No login in progress'); return; }
+      showLoader();
+      const success = await sendLoginOTP(pendingLoginEmail);
+      hideLoader();
+      if (success) startTimer();
+    });
+
+    // ===== VERIFY OTP AND LOGIN =====
+    document.getElementById('verifyLoginOtp').addEventListener('click', async function() {
+      if (!pendingLoginEmail) { showToast('No login in progress'); return; }
+
+      let otp = '';
+      otpInputs.forEach(i => { otp += i.value.trim(); });
+
+      if (otp.length !== 6) { showToast('Please enter the complete 6-digit OTP'); return; }
+
+      const password = document.getElementById('password').value;
+
+      showLoader();
+
+      try {
+        const verifyResponse = await fetch('/api/users/verify-login-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email: pendingLoginEmail,
+            otp: otp,
+            name: 'temp',
+            password: password,
+            skills_teach: '',
+            skills_learn: ''
+          })
+        });
+
+        const verifyData = await verifyResponse.json();
+
+        if (!verifyResponse.ok) throw new Error(verifyData.error || 'OTP verification failed');
+
+        const loginResponse = await fetch('/api/users/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            email: pendingLoginEmail,
+            password: password
+          })
+        });
+
+        const loginData = await loginResponse.json();
+
+        if (!loginResponse.ok) throw new Error(loginData.error || 'Login failed');
+
+        try { sessionStorage.setItem('currentUser', JSON.stringify({ id: loginData.user_id, name: loginData.name, email: loginData.email })); } catch(e){}
+
+        closeOtpModal();
+        hideLoader();
+        showSuccessPopup();
+
+        const waitForSession = async (tries = 6, delay = 300) => {
+          for (let i = 0; i < tries; i++) {
+            try {
+              const r = await fetch('/api/users/check-session', { credentials: 'include' });
+              if (r.ok) {
+                const d = await r.json();
+                if (d && d.loggedIn) return true;
+              }
+            } catch (e) {}
+            await new Promise(res => setTimeout(res, delay));
+          }
+          return false;
+        };
+
+        const ready = await waitForSession(6, 300);
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, ready ? 600 : 1200);
+
+      } catch (error) {
+        hideLoader();
+        showToast('Login failed: ' + error.message);
+      }
+    });
+
+    // ===== FORGOT PASSWORD =====
+    document.getElementById('forgotPasswordBtn').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('forgotModal').style.display = 'flex';
+    });
+
+    document.getElementById('forgotSendOtpBtn').addEventListener('click', async function() {
+      const email = document.getElementById('forgotEmail').value.trim();
+
+      if (!email) { showToast('Please enter your email'); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showToast('Please enter a valid email address'); return; }
+
+      showLoader();
+      const success = await sendLoginOTP(email);
+      hideLoader();
+
+      if (success) {
+        closeForgotModal();
+        pendingLoginEmail = email;
+        document.getElementById('otpModal').style.display = 'flex';
+        startTimer();
+        showToast('OTP sent for password reset', 'success');
+      }
+    });
+
+    // ===== CLOSE MODALS ON CLICK OUTSIDE =====
+    document.getElementById('otpModal').addEventListener('click', function(e) {
+      if (e.target === this) closeOtpModal();
+    });
+
+    document.getElementById('forgotModal').addEventListener('click', function(e) {
+      if (e.target === this) closeForgotModal();
+    });
+
+    // ===== ENTER KEY SUPPORT =====
+    document.getElementById('email').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+
+    document.getElementById('password').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') document.getElementById('loginBtn').click();
+    });
+
+    document.getElementById('forgotEmail').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') document.getElementById('forgotSendOtpBtn').click();
+    });
+
+    // ===== CHECK IF USER IS ALREADY LOGGED IN =====
+    const userData = localStorage.getItem('user');
+    if (userData) {
+      try {
+        const user = JSON.parse(userData);
+        if (user && user.user_id) {
+          window.location.href = 'dashboard.html';
+        }
+      } catch (e) {
+        localStorage.removeItem('user');
+      }
+    }
+
+    console.log('✅ Login page loaded successfully');
+    console.log('ℹ️  Enter your email and password, then click Login');
+    console.log('ℹ️  An OTP will be sent to your email for verification');
+  </script>
+
+</body>
+</html>

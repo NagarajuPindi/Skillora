@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>skillora | Learn Skills Without Paying Money</title>
+
+<meta name="description" content="skillora helps learners exchange skills without spending money. Teach what you know and learn what you need.">
+
+<meta name="keywords" content="skillora, Skill Exchange, Learn Skills, Teach Skills, SkillPair, Learning Platform, Education">
+
+<meta property="og:title" content="skillora">
+<meta property="og:description" content="Teach what you know. Trade what you need.">
+<meta property="og:type" content="website">
+
+<link rel="canonical" href="https://www.skillora.in">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at 20% 30%, rgba(124,58,237,.3), transparent 30%),
+radial-gradient(circle at 80% 20%, rgba(0,229,255,.3), transparent 30%),
+radial-gradient(circle at 50% 80%, rgba(255,0,255,.2), transparent 35%);
+z-index:-1;
+animation:bgmove 10s infinite alternate;
+}
+
+@keyframes bgmove{
+0%{transform:scale(1);}
+100%{transform:scale(1.2);}
+}
+
+/* Navbar */
+
+/* .navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+z-index:999;
+border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+display:flex;
+gap:30px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-size:15px;
+position:relative;
+}
+
+.nav-links a::after{
+content:"";
+position:absolute;
+width:0;
+height:2px;
+left:0;
+bottom:-6px;
+background:#00e5ff;
+transition:.4s;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.auth-buttons{
+display:flex;
+gap:15px;
+}
+
+.login-btn{
+padding:10px 22px;
+border:1px solid #7c3aed;
+border-radius:30px;
+background:transparent;
+color:white;
+cursor:pointer;
+}
+
+.register-btn{
+padding:10px 22px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+box-shadow:0 0 20px #7c3aed;
+} */
+
+/* Hero */
+
+.hero{
+min-height:100vh;
+padding:170px 8% 100px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+position:relative;
+}
+
+.hero-content{
+max-width:650px;
+background:rgba(255,255,255,.05);
+padding:40px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.1);
+box-shadow:0 0 40px rgba(124,58,237,.3);
+}
+
+.hero-content h1{
+font-size:50px;
+line-height:1.1;
+margin-bottom:20px;
+}
+
+.gradient-text{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-content p{
+font-size:18px;
+color:#d6d6d6;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.cta-btn{
+padding:15px 30px;
+border:none;
+border-radius:40px;
+font-size:16px;
+cursor:pointer;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+box-shadow:0 0 30px rgba(124,58,237,.7);
+transition:.4s;
+}
+
+.cta-btn:hover{
+transform:translateY(-5px);
+}
+
+.secondary-btn{
+padding:15px 30px;
+border:1px solid #00e5ff;
+border-radius:40px;
+background:transparent;
+color:white;
+cursor:pointer;
+}
+
+.hero-right{
+width:500px;
+position:relative;
+}
+
+.match-card{
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+margin-bottom:20px;
+border:1px solid rgba(255,255,255,.1);
+animation:float 4s infinite ease-in-out;
+}
+
+.match-card h3{
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.match-card p{
+color:#ddd;
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-20px);}
+100%{transform:translateY(0px);}
+}
+
+/* Stats */
+
+.hero-stats{
+display:flex;
+gap:40px;
+margin-top:35px;
+}
+
+.hero-stat h2{
+color:#00e5ff;
+font-size:35px;
+}
+
+.hero-stat p{
+font-size:14px;
+}
+
+/* Floating circles */
+
+.circle{
+position:absolute;
+border-radius:50%;
+filter:blur(60px);
+}
+
+.circle1{
+width:250px;
+height:250px;
+background:#7c3aed;
+right:10%;
+top:15%;
+opacity:.4;
+}
+
+.circle2{
+width:200px;
+height:200px;
+background:#00e5ff;
+right:25%;
+bottom:15%;
+opacity:.4;
+}
+
+/* Mobile */
+
+.hamburger{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+@media(max-width:991px){
+
+.nav-links{
+display:none;
+}
+
+.auth-buttons{
+display:none;
+}
+
+.hamburger{
+display:block;
+}
+
+.hero{
+flex-direction:column;
+justify-content:center;
+text-align:center;
+height:auto;
+padding-top:180px;
+padding-bottom:100px;
+}
+
+.hero-content{
+max-width:100%;
+}
+
+.hero-content h1{
+font-size:35px;
+}
+
+.hero-right{
+width:100%;
+margin-top:50px;
+}
+
+.hero-stats{
+justify-content:center;
+flex-wrap:wrap;
+}
+.skill-tag{
+padding:10px 18px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(0,229,255,.3);
+border-radius:30px;
+color:#00e5ff;
+animation:float 4s infinite;
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+
+<!-- NAVBAR -->
+
+ <link rel="stylesheet" href="/navbar.css">
+    <script src="/navbar-loader.js"></script>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Learn Skills
+<span class="gradient-text">
+Without Paying Money
+</span>
+</h1>
+
+<p id="typingText">
+</p>
+
+<div class="hero-buttons">
+
+<button class="cta-btn">
+Get Started
+</button>
+
+<button class="secondary-btn">
+See How It Works
+</button>
+
+</div>
+
+
+</div>
+
+<div class="hero-right">
+
+<div class="match-card">
+
+<h2 style="color:#00e5ff;margin-bottom:20px;">
+🤖 AI Match Engine
+</h2>
+
+<div style="
+padding:15px;
+background:rgba(255,255,255,.05);
+border-radius:15px;
+margin-bottom:15px;">
+
+<strong>Rahul</strong>
+
+<p>Teaches: SQL</p>
+
+<p>Wants: Spoken English</p>
+
+</div>
+
+<div style="
+padding:15px;
+background:rgba(124,58,237,.15);
+border-radius:15px;
+margin-bottom:15px;">
+
+<h3>98% Compatibility Match</h3>
+
+</div>
+
+<div style="
+padding:15px;
+background:rgba(255,255,255,.05);
+border-radius:15px;">
+
+<strong>Matched With Priya</strong>
+
+<p>Skill Exchange Ready</p>
+
+</div>
+
+</div>
+
+<div style="
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;">
+
+<span class="skill-tag">Python</span>
+<span class="skill-tag">SQL</span>
+<span class="skill-tag">Azure</span>
+<span class="skill-tag">Java</span>
+<span class="skill-tag">Power BI</span>
+<span class="skill-tag">English</span>
+
+</div>
+
+</div>
+</section>
+
+<script>
+
+/* Typing Effect */
+
+let text="Teach what you know. Trade what you need. skillora connects learners and experts worldwide through a powerful skill exchange ecosystem.";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("typingText").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,35);
+
+}
+
+}
+
+typing();
+
+/* Counter */
+
+function animateCounter(id,target){
+
+let count=0;
+
+let speed=target/150;
+
+let counter=setInterval(()=>{
+
+count+=speed;
+
+document.getElementById(id).innerHTML=Math.floor(count)+"+";
+
+if(count>=target){
+
+document.getElementById(id).innerHTML=target+"+";
+
+clearInterval(counter);
+
+}
+
+},20);
+
+}
+
+
+
+</script>
+
+
+<!---------second part of the page--------->
+
+<!-- ========================= -->
+<!-- TRUSTED COMMUNITY SECTION -->
+<!-- ========================= -->
+
+<section id="community-stats" style="
+padding:100px 8%;
+background:linear-gradient(180deg,#050816,#081024);
+">
+
+<div style="text-align:center;margin-bottom:60px;">
+
+<h2 style="
+font-size:50px;
+margin-bottom:20px;">
+Trusted By A Growing
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Community
+</span>
+</h2>
+
+<p style="
+color:#bfbfbf;
+font-size:18px;
+max-width:700px;
+margin:auto;">
+Thousands of learners exchange skills every day through skillora.
+</p>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;">
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="10000">0</h2>
+
+<p>Active Users</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="2500">0</h2>
+
+<p>Skills Shared</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2 class="counter" data-target="15000">0</h2>
+
+<p>Sessions Completed</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>4.8★</h2>
+
+<p>Average Rating</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- HOW IT WORKS -->
+<!-- ========================= -->
+
+<section id="works" style="padding:120px 8%;">
+
+<div style="text-align:center;margin-bottom:80px;">
+
+<h2 style="
+font-size:50px;
+margin-bottom:20px;">
+
+How
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+skillora Works
+</span>
+
+</h2>
+
+<p style="
+max-width:700px;
+margin:auto;
+color:#c7c7c7;">
+Get matched with people who can teach what you want to learn.
+</p>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;">
+
+<div class="feature-card">
+<h3>01. Create Profile</h3>
+<p>Register and build your learning profile.</p>
+</div>
+
+<div class="feature-card">
+<h3>02. Add Skills</h3>
+<p>Add skills you teach and skills you want to learn.</p>
+</div>
+
+<div class="feature-card">
+<h3>03. Discover Matches</h3>
+<p>AI finds the best skill exchange opportunities.</p>
+</div>
+
+<div class="feature-card">
+<h3>04. Send Request</h3>
+<p>Connect with compatible learners.</p>
+</div>
+
+<div class="feature-card">
+<h3>05. Schedule Session</h3>
+<p>Book sessions at your convenience.</p>
+</div>
+
+<div class="feature-card">
+<h3>06. Start Learning</h3>
+<p>Exchange knowledge and grow together.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- WHY CHOOSE -->
+<!-- ========================= -->
+
+<section id="features" style="
+padding:120px 8%;
+background:#081024;
+">
+
+<div style="text-align:center;margin-bottom:70px;">
+
+<h2 style="
+font-size:50px;
+margin-bottom:20px;">
+Why Choose
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+skillora
+</span>
+</h2>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;">
+
+<div class="feature-card">
+<h3>✅ Verified Profiles</h3>
+<p>Email verification ensures authenticity.</p>
+</div>
+
+<div class="feature-card">
+<h3>🤖 Smart Matching</h3>
+<p>AI recommends compatible skill partners.</p>
+</div>
+
+<div class="feature-card">
+<h3>💬 Secure Messaging</h3>
+<p>Private conversations with your matches.</p>
+</div>
+
+<div class="feature-card">
+<h3>📅 Flexible Scheduling</h3>
+<p>Schedule sessions based on availability.</p>
+</div>
+
+<div class="feature-card">
+<h3>⭐ Ratings & Reviews</h3>
+<p>Build trust through community feedback.</p>
+</div>
+
+<div class="feature-card">
+<h3>🌎 Community Learning</h3>
+<p>Join learners from around the world.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- POPULAR SKILLS -->
+<!-- ========================= -->
+
+<section style="padding:120px 8%;">
+
+<div style="text-align:center;margin-bottom:60px;">
+
+<h2 style="
+font-size:50px;
+margin-bottom:20px;">
+Popular Skills
+</h2>
+
+<p style="
+max-width:700px;
+margin:auto;
+color:#bfbfbf;">
+Discover trending skills people are exchanging right now.
+</p>
+
+</div>
+
+<div style="
+max-width:500px;
+margin:auto;
+margin-bottom:40px;">
+
+<input
+id="skillSearch"
+type="text"
+placeholder="Search skills..."
+style="
+width:100%;
+padding:16px;
+border-radius:15px;
+border:none;
+background:rgba(255,255,255,.08);
+color:white;
+outline:none;">
+
+</div>
+
+<div id="skillContainer" style="
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;">
+
+<span class="skill-pill">Python</span>
+<span class="skill-pill">SQL</span>
+<span class="skill-pill">Azure</span>
+<span class="skill-pill">Java</span>
+<span class="skill-pill">JavaScript</span>
+<span class="skill-pill">Power BI</span>
+<span class="skill-pill">Data Engineering</span>
+<span class="skill-pill">Marketing</span>
+<span class="skill-pill">Sales</span>
+<span class="skill-pill">Project Management</span>
+<span class="skill-pill">Spoken English</span>
+<span class="skill-pill">Public Speaking</span>
+<span class="skill-pill">Graphic Design</span>
+<span class="skill-pill">Photography</span>
+<span class="skill-pill">Video Editing</span>
+
+</div>
+
+</section>
+
+<style>
+
+.stat-card{
+background:rgba(255,255,255,.05);
+padding:40px;
+text-align:center;
+border-radius:25px;
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 30px rgba(124,58,237,.4);
+}
+
+.stat-card h2{
+font-size:48px;
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.feature-card{
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+}
+
+.feature-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(0,229,255,.3);
+}
+
+.feature-card h3{
+margin-bottom:15px;
+color:#00e5ff;
+}
+
+.feature-card p{
+color:#c7c7c7;
+line-height:1.8;
+}
+
+.skill-pill{
+padding:12px 22px;
+border-radius:30px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(0,229,255,.2);
+color:#00e5ff;
+cursor:pointer;
+transition:.4s;
+}
+
+.skill-pill:hover{
+background:#00e5ff;
+color:#050816;
+transform:translateY(-5px);
+}
+
+</style>
+
+<script>
+
+/* Animated Counters */
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+let target=+counter.getAttribute('data-target');
+
+let count=0;
+
+let update=()=>{
+
+count+=target/150;
+
+if(count<target){
+
+counter.innerText=Math.floor(count)+"+";
+
+requestAnimationFrame(update);
+
+}else{
+
+counter.innerText=target+"+";
+
+}
+
+}
+
+update();
+
+});
+
+/* Skill Search */
+
+document.getElementById("skillSearch")
+.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let skills=document.querySelectorAll(".skill-pill");
+
+skills.forEach(skill=>{
+
+if(skill.innerText.toLowerCase().includes(value)){
+
+skill.style.display="inline-block";
+
+}else{
+
+skill.style.display="none";
+
+}
+
+});
+
+});
+
+</script>
+
+<!-----third part of the page---->
+
+<!-- ========================= -->
+<!-- LIVE MATCH EXAMPLES -->
+<!-- ========================= -->
+
+<section id="matches" style="padding:120px 8%; background:#081024;">
+
+<div style="text-align:center;margin-bottom:70px;">
+
+<h2 style="font-size:50px;">
+Live Match
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Examples
+</span>
+</h2>
+
+<p style="
+color:#c7c7c7;
+max-width:700px;
+margin:20px auto;">
+See how skillora connects people through skill exchange.
+</p>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;">
+
+<div class="match-card-premium">
+
+<div class="user-box">
+<h3>Rahul</h3>
+<p>Teaches: SQL</p>
+<p>Wants: Spoken English</p>
+</div>
+
+<div class="match-arrow">
+⚡ 98% Match
+</div>
+
+<div class="user-box">
+<h3>Priya</h3>
+<p>Teaches: Spoken English</p>
+<p>Wants: SQL</p>
+</div>
+
+</div>
+
+<div class="match-card-premium">
+
+<div class="user-box">
+<h3>John</h3>
+<p>Teaches: Python</p>
+<p>Wants: Azure</p>
+</div>
+
+<div class="match-arrow">
+⚡ 96% Match
+</div>
+
+<div class="user-box">
+<h3>David</h3>
+<p>Teaches: Azure</p>
+<p>Wants: Python</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FEATURED MENTORS -->
+<!-- ========================= -->
+
+<section style="padding:120px 8%;">
+
+<div style="text-align:center;margin-bottom:70px;">
+
+<h2 style="font-size:50px;">
+Featured Mentors &
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Top Contributors
+</span>
+</h2>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;">
+
+<div class="mentor-card">
+
+<div class="mentor-avatar">
+👨‍💻
+</div>
+
+<h3>Rahul Sharma</h3>
+
+<p>Data Engineer</p>
+
+<p>SQL • Azure • Python</p>
+
+<div class="mentor-rating">
+⭐⭐⭐⭐⭐ 4.9
+</div>
+
+<button class="mentor-btn">
+Connect
+</button>
+
+</div>
+
+<div class="mentor-card">
+
+<div class="mentor-avatar">
+👩‍💼
+</div>
+
+<h3>Priya Singh</h3>
+
+<p>Communication Coach</p>
+
+<p>English • Public Speaking</p>
+
+<div class="mentor-rating">
+⭐⭐⭐⭐⭐ 4.8
+</div>
+
+<button class="mentor-btn">
+Connect
+</button>
+
+</div>
+
+<div class="mentor-card">
+
+<div class="mentor-avatar">
+👨‍🎨
+</div>
+
+<h3>Alex Johnson</h3>
+
+<p>Designer</p>
+
+<p>UI/UX • Photoshop</p>
+
+<div class="mentor-rating">
+⭐⭐⭐⭐⭐ 4.9
+</div>
+
+<button class="mentor-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SUCCESS STORIES -->
+<!-- ========================= -->
+
+<section id="stories" style="
+padding:120px 8%;
+background:#081024;">
+
+<div style="text-align:center;margin-bottom:60px;">
+
+<h2 style="font-size:50px;">
+Success
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Stories
+</span>
+</h2>
+
+</div>
+
+<div class="testimonial-slider">
+
+<div class="testimonial active">
+
+<p>
+"I learned Power BI by teaching Excel. skillora helped me improve my career without spending money."
+</p>
+
+<h4>
+⭐⭐⭐⭐⭐
+</h4>
+
+<h3>
+Ankit Kumar
+</h3>
+
+</div>
+
+<div class="testimonial">
+
+<p>
+"I improved my Spoken English by teaching SQL. Amazing platform."
+</p>
+
+<h4>
+⭐⭐⭐⭐⭐
+</h4>
+
+<h3>
+Rahul Sharma
+</h3>
+
+</div>
+
+<div class="testimonial">
+
+<p>
+"I exchanged graphic design skills for marketing knowledge and got freelance clients."
+</p>
+
+<h4>
+⭐⭐⭐⭐⭐
+</h4>
+
+<h3>
+Sarah Lee
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- COMMUNITY HUB -->
+<!-- ========================= -->
+
+<section id="community" style="padding:120px 8%;">
+
+<div style="text-align:center;margin-bottom:70px;">
+
+<h2 style="font-size:50px;">
+Community
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Learning Hub
+</span>
+</h2>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;">
+
+<div class="community-card">
+🎯
+<h3>Discussion Groups</h3>
+<p>Collaborate and learn together.</p>
+</div>
+
+<div class="community-card">
+🎤
+<h3>Webinars</h3>
+<p>Attend expert sessions.</p>
+</div>
+
+<div class="community-card">
+🚀
+<h3>Workshops</h3>
+<p>Hands-on practical learning.</p>
+</div>
+
+<div class="community-card">
+🌍
+<h3>Events</h3>
+<p>Meet learners worldwide.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SKILL CATEGORIES -->
+<!-- ========================= -->
+
+<section style="
+padding:120px 8%;
+background:#081024;">
+
+<div style="text-align:center;margin-bottom:70px;">
+
+<h2 style="font-size:50px;">
+Skill
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Categories
+</span>
+</h2>
+
+</div>
+
+<div class="categories-grid">
+
+<div class="category-card">💻 Technology</div>
+<div class="category-card">📈 Business</div>
+<div class="category-card">🗣 Languages</div>
+<div class="category-card">💰 Finance</div>
+<div class="category-card">🎨 Design</div>
+<div class="category-card">📣 Marketing</div>
+<div class="category-card">📚 Education</div>
+<div class="category-card">🏋 Health & Fitness</div>
+
+</div>
+
+</section>
+
+<style>
+
+.match-card-premium{
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+}
+
+.match-card-premium:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(124,58,237,.4);
+}
+
+.user-box{
+padding:15px;
+background:rgba(255,255,255,.04);
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.match-arrow{
+text-align:center;
+font-size:20px;
+font-weight:700;
+color:#00e5ff;
+margin:15px 0;
+}
+
+.mentor-card{
+background:rgba(255,255,255,.05);
+padding:35px;
+text-align:center;
+border-radius:25px;
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+}
+
+.mentor-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(0,229,255,.3);
+}
+
+.mentor-avatar{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.mentor-rating{
+margin:15px 0;
+color:#00e5ff;
+}
+
+.mentor-btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+}
+
+.testimonial{
+display:none;
+text-align:center;
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,.05);
+padding:40px;
+border-radius:25px;
+}
+
+.testimonial.active{
+display:block;
+}
+
+.community-card{
+background:rgba(255,255,255,.05);
+padding:35px;
+text-align:center;
+border-radius:25px;
+font-size:25px;
+transition:.4s;
+}
+
+.community-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 35px rgba(124,58,237,.3);
+}
+
+.community-card h3{
+font-size:22px;
+margin:15px 0;
+color:#00e5ff;
+}
+
+.community-card p{
+font-size:16px;
+color:#c7c7c7;
+}
+
+.categories-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+}
+
+.category-card{
+padding:30px;
+text-align:center;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+font-size:20px;
+cursor:pointer;
+transition:.4s;
+}
+
+.category-card:hover{
+background:#00e5ff;
+color:#050816;
+transform:translateY(-10px);
+}
+
+</style>
+
+<script>
+
+/* Testimonials Auto Slider */
+
+let slideIndex=0;
+
+const slides=document.querySelectorAll(".testimonial");
+
+function rotateTestimonials(){
+
+slides.forEach(slide=>{
+slide.classList.remove("active");
+});
+
+slideIndex++;
+
+if(slideIndex > slides.length){
+slideIndex=1;
+}
+
+slides[slideIndex-1].classList.add("active");
+
+}
+
+setInterval(rotateTestimonials,4000);
+
+</script>
+
+
+<!----final part-->
+
+
+
+
+
+<!-- ========================= -->
+<!-- PLATFORM STATISTICS -->
+<!-- ========================= -->
+
+<section id="statistics" style="padding:120px 8%;background:#081024;">
+
+<div style="text-align:center;margin-bottom:70px;">
+
+<h2 style="font-size:52px;font-weight:700;">
+Platform
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Statistics
+</span>
+</h2>
+
+<p style="color:#bdbdbd;margin-top:15px;">
+Real-time growth of the skillora community.
+</p>
+
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;">
+
+<div class="stats-box">
+<h2>10K+</h2>
+<p>Active Learners</p>
+</div>
+
+<div class="stats-box">
+<h2>2.5K+</h2>
+<p>Skills Shared</p>
+</div>
+
+<div class="stats-box">
+<h2>15K+</h2>
+<p>Exchanges Completed</p>
+</div>
+
+<div class="stats-box">
+<h2>4.8★</h2>
+<p>User Rating</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FAQ -->
+<!-- ========================= -->
+
+<section id="faq" style="padding:120px 8%;">
+
+<div style="text-align:center;margin-bottom:70px;">
+<h2 style="font-size:52px;">
+Frequently Asked
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Questions
+</span>
+</h2>
+</div>
+
+<div class="faq-container">
+
+<div class="faq-item">
+<button class="faq-question">Is skillora Free? +</button>
+<div class="faq-answer">
+<p>Yes. Users exchange skills without spending money.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">How Are Matches Found? +</button>
+<div class="faq-answer">
+<p>Matches are based on skills you teach and want to learn.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">Can I Teach Multiple Skills? +</button>
+<div class="faq-answer">
+<p>Yes. You can add unlimited teaching and learning skills.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">How Do Reviews Work? +</button>
+<div class="faq-answer">
+<p>After each session both users can rate each other.</p>
+</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">Are Profiles Verified? +</button>
+<div class="faq-answer">
+<p>Yes, through email verification and profile validation.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- CONTACT SECTION -->
+<!-- ========================= -->
+
+<section id="contact" style="padding:120px 8%;background:#081024;">
+
+<div style="text-align:center;margin-bottom:70px;">
+<h2 style="font-size:52px;">
+Contact
+<span style="
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;">
+Us
+</span>
+</h2>
+</div>
+
+<div style="
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;">
+
+<div class="glass-box">
+
+<h3>Let's Connect</h3>
+
+<p>Email: support@skillora.com</p>
+<p>Phone: +91 9876543210</p>
+<p>Location: Hyderabad, India</p>
+
+</div>
+
+<div class="glass-box">
+
+<form id="contactForm">
+
+<input
+type="text"
+name="name"
+id="name"
+placeholder="Your Name"
+required
+class="input-box">
+
+<input
+type="email"
+name="email"
+id="email"
+placeholder="Your Email"
+required
+class="input-box">
+
+<textarea
+name="message"
+id="message"
+placeholder="Message"
+class="input-box"
+rows="5"
+required></textarea>
+
+<button type="submit" class="submit-btn">
+Send Message
+</button>
+
+</form>
+
+
+<script>
+
+document
+.getElementById("contactForm")
+.addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const name =
+document.getElementById("name").value;
+
+const email =
+document.getElementById("email").value;
+
+const message =
+document.getElementById("message").value;
+
+try{
+
+const response = await fetch(
+"http://127.0.0.1:3000/api/contact/send-message",
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+name,
+email,
+message
+})
+}
+);
+
+const data = await response.json();
+
+if(response.ok){
+
+alert(data.message);
+
+document
+.getElementById("contactForm")
+.reset();
+
+}else{
+
+alert(data.error);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+alert("Failed to send message");
+
+}
+
+});
+
+</script>
+
+
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- NEWSLETTER -->
+<!-- ========================= -->
+
+<section style="padding:100px 8%;">
+
+<div class="newsletter-box">
+
+<h2>Subscribe To Newsletter</h2>
+
+<p>Get updates about new skills and learning opportunities.</p>
+
+<div style="
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:25px;">
+
+<input type="email"
+placeholder="Enter Email"
+class="newsletter-input">
+
+<button class="submit-btn">
+Subscribe
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FINAL CTA -->
+<!-- ========================= -->
+
+<section style="padding:100px 8%;">
+
+<div class="cta-banner">
+
+<h2>
+Ready To Learn Without Paying?
+</h2>
+
+<p>
+Join thousands of learners exchanging knowledge every day.
+</p>
+
+<div style="margin-top:25px;">
+
+<button class="submit-btn">
+Create Free Account
+</button>
+
+<button class="secondary-btn">
+Find Skill Matches
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer style="
+padding:80px 8%;
+background:#050816;
+border-top:1px solid rgba(255,255,255,.1);
+">
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:40px;">
+
+<div>
+
+<h3>skillora</h3>
+
+<p style="margin-top:15px;color:#bdbdbd;">
+Exchange skills. Grow together.
+</p>
+
+</div>
+
+<div>
+
+<h4>Company</h4>
+
+<p>About Us</p>
+<p>Careers</p>
+<p>Contact Us</p>
+
+</div>
+
+<div>
+
+<h4>Resources</h4>
+
+<p>Blog</p>
+<p>Help Center</p>
+<p>FAQs</p>
+
+</div>
+
+<div>
+
+<h4>Legal</h4>
+
+<p>Privacy Policy</p>
+<p>Terms & Conditions</p>
+<p>Cookie Policy</p>
+
+</div>
+
+<div>
+
+<h4>Follow Us</h4>
+
+<p>LinkedIn</p>
+<p>Instagram</p>
+<p>Facebook</p>
+<p>Twitter</p>
+
+</div>
+
+</div>
+
+<hr style="
+margin:40px 0;
+border-color:rgba(255,255,255,.1);">
+
+<p style="text-align:center;color:#999;">
+© 2026 skillora. All Rights Reserved.
+</p>
+
+</footer>
+
+<!-- ========================= -->
+<!-- WHATSAPP BUTTON -->
+<!-- ========================= -->
+
+<a href="https://wa.me/919876543210"
+target="_blank"
+class="whatsapp-btn">
+
+💬
+
+</a>
+
+<!-- ========================= -->
+<!-- SCROLL TOP -->
+<!-- ========================= -->
+
+<button id="scrollTopBtn">
+
+↑
+
+</button>
+
+<!-- ========================= -->
+<!-- NOTIFICATION -->
+<!-- ========================= -->
+
+<div id="notification">
+
+🎉 Welcome to skillora!
+
+</div>
+
+<style>
+
+.stats-box{
+background:rgba(255,255,255,.05);
+padding:35px;
+text-align:center;
+border-radius:25px;
+backdrop-filter:blur(15px);
+}
+
+.stats-box h2{
+font-size:48px;
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.faq-item{
+margin-bottom:20px;
+}
+
+.faq-question{
+width:100%;
+padding:20px;
+border:none;
+cursor:pointer;
+text-align:left;
+font-size:18px;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+color:white;
+}
+
+.faq-answer{
+display:none;
+padding:20px;
+}
+
+.glass-box{
+background:rgba(255,255,255,.05);
+padding:30px;
+border-radius:25px;
+backdrop-filter:blur(15px);
+}
+
+.input-box{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+background:rgba(255,255,255,.05);
+border:none;
+border-radius:15px;
+color:white;
+}
+
+.submit-btn{
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+}
+
+.newsletter-box{
+text-align:center;
+background:rgba(255,255,255,.05);
+padding:60px;
+border-radius:30px;
+}
+
+.newsletter-input{
+padding:15px;
+width:350px;
+max-width:100%;
+border:none;
+border-radius:30px;
+}
+
+.cta-banner{
+padding:80px;
+text-align:center;
+background:linear-gradient(135deg,#7c3aed,#00e5ff);
+border-radius:30px;
+}
+
+.whatsapp-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+background:#25D366;
+border-radius:50%;
+text-decoration:none;
+z-index:999;
+}
+
+#scrollTopBtn{
+position:fixed;
+bottom:95px;
+right:20px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:#7c3aed;
+color:white;
+font-size:22px;
+cursor:pointer;
+display:none;
+z-index:999;
+}
+
+#notification{
+position:fixed;
+top:100px;
+right:20px;
+background:#00e5ff;
+color:#050816;
+padding:15px 25px;
+border-radius:15px;
+font-weight:600;
+display:none;
+z-index:999;
+}
+
+@media(max-width:768px){
+
+#contact div{
+grid-template-columns:1fr !important;
+}
+
+.cta-banner{
+padding:50px 25px;
+}
+
+.newsletter-box{
+padding:40px 20px;
+}
+
+}
+
+</style>
+
+<script>
+
+/* FAQ */
+
+document.querySelectorAll(".faq-question").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const answer=btn.nextElementSibling;
+
+answer.style.display=
+answer.style.display==="block"
+?"none":"block";
+
+});
+
+});
+
+/* Scroll Top */
+
+let scrollBtn=document.getElementById("scrollTopBtn");
+
+window.onscroll=function(){
+
+if(document.documentElement.scrollTop>400){
+
+scrollBtn.style.display="block";
+
+}else{
+
+scrollBtn.style.display="none";
+
+}
+
+};
+
+scrollBtn.onclick=function(){
+
+window.scrollTo({
+top:0,
+behavior:'smooth'
+});
+
+};
+
+/* Notification */
+
+setTimeout(()=>{
+
+document.getElementById("notification").style.display="block";
+
+},1500);
+
+setTimeout(()=>{
+
+document.getElementById("notification").style.display="none";
+
+},6000);
+
+/* Contact Form */
+
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+alert("Message Sent Successfully!");
+
+});
+
+</script>
+
+</body>
+</html>

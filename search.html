@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | Community Search</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 15% 15%, rgba(124,58,237,.25), transparent 40%),
+    radial-gradient(circle at 85% 85%, rgba(0,229,255,.2), transparent 40%);
+  z-index: -2;
+}
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 270px;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 30px;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 10;
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  transition: .4s;
+  background: rgba(255, 255, 255, .03);
+}
+.menu a:hover {
+  background: rgba(124, 58, 237, .25);
+  transform: translateX(5px);
+}
+.active-menu {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff) !important;
+}
+.main-content {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 40px;
+}
+.search-card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 35px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+.search-card h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.search-inputs {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 15px;
+  margin-top: 25px;
+}
+.search-box {
+  width: 100%;
+  padding: 15px 20px;
+  border: 1px solid rgba(255,255,255,.08);
+  outline: none;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .05);
+  color: white;
+  font-size: 15px;
+}
+.search-box::placeholder {
+  color: #888;
+}
+.search-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 15px;
+  transition: .3s;
+}
+.search-btn:hover {
+  opacity: 0.9;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+}
+.user-card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 25px;
+  border-radius: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 300px;
+  transition: .3s;
+}
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(0, 229, 255, .15);
+  border-color: rgba(0, 229, 255, .25);
+}
+.user-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #00e5ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+.user-info h3 {
+  font-size: 18px;
+}
+.user-info p {
+  color: #ffb703;
+  font-size: 13px;
+}
+.bio-text {
+  font-size: 14px;
+  color: #c7c7c7;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.skills-box {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.skills-box p {
+  margin-bottom: 6px;
+}
+.card-buttons {
+  display: flex;
+  gap: 10px;
+}
+.card-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+  text-align: center;
+}
+.profile-btn {
+  background: rgba(255, 255, 255, .08);
+  color: white;
+}
+.profile-btn:hover {
+  background: rgba(255, 255, 255, .15);
+}
+.connect-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+}
+.connect-btn:hover {
+  opacity: 0.9;
+}
+/* Modal Details */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .85);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #0b0e1a;
+  border: 1px solid rgba(255, 255, 255, .1);
+  padding: 40px;
+  border-radius: 30px;
+  width: 480px;
+  max-width: 90%;
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.4);
+}
+.modal-content h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.modal-content textarea {
+  width: 100%;
+  height: 120px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  resize: none;
+  margin-bottom: 20px;
+}
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+.gradient {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+</style>
+<script src="/navbar-loader.js"></script>
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Skillora</div>
+    <div class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="ai-matches.html">🤖 AI Matches</a>
+      <a href="search.html" class="active-menu">🌍 Community Search</a>
+      <a href="messages.html">💬 Messages</a>
+      <a href="sessions.html">📅 Sessions</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙ Settings</a>
+      <a href="#" onclick="openLogoutModal()">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="search-card">
+      <h1>🌍 Skillora <span class="gradient">Community</span></h1>
+      <p style="color:#c7c7c7;">Discover, connect, and learn from thousands of skill exchangers across the platform.</p>
+      
+      <div class="search-inputs">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search by name, skills, bio...">
+        <input type="text" id="teachFilter" class="search-box" placeholder="Skills teaching (e.g. SQL)">
+        <button class="search-btn" onclick="executeSearch()">Search</button>
+      </div>
+    </div>
+
+    <div class="grid" id="usersContainer">
+      <!-- Search result cards -->
+    </div>
+  </div>
+</div>
+
+<!-- Connect Modal -->
+<div class="modal" id="connectModal">
+  <div class="modal-content">
+    <h3>Connect with <span class="gradient" id="modalPartnerName">Mentor</span></h3>
+    <p style="color:#c7c7c7; margin-bottom:15px; font-size:14px;">Add a brief message stating what you'd like to learn and teach them in exchange.</p>
+    <textarea id="connectMessage" placeholder="Hi, I noticed you teach Python and want to learn SQL. I'd love to exchange skills!"></textarea>
+    <div class="modal-buttons">
+      <button class="card-btn profile-btn" onclick="closeModal()">Cancel</button>
+      <button class="card-btn connect-btn" onclick="sendConnectRequest()">Send Request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUserId = null;
+let selectedPartnerId = null;
+
+async function checkAuthAndLoad() {
+  try {
+    const sessionRes = await fetch('/api/users/check-session', { credentials: 'include' });
+    const sessionData = await sessionRes.json();
+    if (sessionData.loggedIn) {
+      currentUserId = sessionData.user.id;
+    }
+    executeSearch();
+  } catch (err) {
+    console.error('Session check error:', err);
+    executeSearch();
+  }
+}
+
+async function executeSearch() {
+  const q = document.getElementById('searchInput').value;
+  const teach = document.getElementById('teachFilter').value;
+  
+  let url = '/api/search?';
+  if (q) url += `q=${encodeURIComponent(q)}&`;
+  if (teach) url += `teach=${encodeURIComponent(teach)}&`;
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!res.ok) return;
+
+    renderUsers(data.users);
+  } catch (err) {
+    console.error('Search error:', err);
+  }
+}
+
+function renderUsers(users) {
+  const container = document.getElementById('usersContainer');
+  if (!users || users.length === 0) {
+    container.innerHTML = `<p style="color:#888; text-align:center; padding:50px 0; grid-column:1/-1;">No members found matching your search. Try adjusting the filters!</p>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  users.forEach(user => {
+    // Skip if it's the current logged in user
+    if (currentUserId && user.id === currentUserId) return;
+
+    const initials = user.name ? user.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'U';
+    const stars = '★'.repeat(Math.round(user.rating || 0)) + '☆'.repeat(5 - Math.round(user.rating || 0));
+
+    container.innerHTML += `
+      <div class="user-card">
+        <div>
+          <div class="user-header">
+            <div class="avatar">${initials}</div>
+            <div class="user-info">
+              <h3>${user.name}</h3>
+              <p>${stars} (${parseFloat(user.rating || 0).toFixed(1)})</p>
+            </div>
+          </div>
+          <p class="bio-text">${user.bio || 'No bio written yet.'}</p>
+          <div class="skills-box">
+            <p><b>Teaches:</b> ${user.skills_teach || 'None'}</p>
+            <p><b>Wants:</b> ${user.skills_learn || 'None'}</p>
+          </div>
+        </div>
+        <div class="card-buttons">
+          <button class="card-btn profile-btn" onclick="viewProfile(${user.id})">View Profile</button>
+          <button class="card-btn connect-btn" onclick="openConnectModal(${user.id}, '${user.name.replace(/'/g, "\\'")}')">Connect</button>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function viewProfile(userId) {
+  window.location.href = `mentor-profile.html?id=${userId}`;
+}
+
+function openConnectModal(partnerId, name) {
+  if (!currentUserId) {
+    alert('Please register or login first to connect with other members.');
+    window.location.href = 'login.html';
+    return;
+  }
+  selectedPartnerId = partnerId;
+  document.getElementById('modalPartnerName').textContent = name;
+  document.getElementById('connectMessage').value = '';
+  document.getElementById('connectModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('connectModal').style.display = 'none';
+}
+
+async function sendConnectRequest() {
+  const message = document.getElementById('connectMessage').value;
+  try {
+    const res = await fetch('/api/matches/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to_user_id: selectedPartnerId, message }),
+      credentials: 'include'
+    });
+    
+    const result = await res.json();
+    closeModal();
+    if (res.ok) {
+      alert(result.message || 'Connection request sent successfully!');
+    } else {
+      alert(result.message || result.error || 'Failed to send connection request.');
+    }
+  } catch (err) {
+    console.error('Send connect request error:', err);
+    alert('Failed to send request.');
+  }
+}
+
+function openLogoutModal() {
+  if (confirm('Are you sure you want to logout?')) {
+    fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          sessionStorage.removeItem('currentUser');
+          window.location.href = 'index.html';
+        }
+      });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', checkAuthAndLoad);
+</script>
+</body>
+</html>

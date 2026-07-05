@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | Sessions</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124,58,237,.2), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(0,229,255,.2), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(255,0,255,.12), transparent 40%);
+  z-index: -2;
+}
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 270px;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 30px;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 10;
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  transition: .4s;
+  background: rgba(255, 255, 255, .03);
+}
+.menu a:hover {
+  background: rgba(124, 58, 237, .25);
+  transform: translateX(5px);
+}
+.active-menu {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff) !important;
+}
+.main-content {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 40px;
+}
+.hero {
+  padding: 40px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  margin-bottom: 40px;
+}
+.hero h1 {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+.gradient {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero p {
+  color: #c7c7c7;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.section-title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  margin-top: 30px;
+}
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+.session-card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  padding: 25px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, .06);
+  transition: .4s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+}
+.session-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(124, 58, 237, .25);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+.session-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.status-pending {
+  background: rgba(255, 183, 3, 0.2);
+  color: #ffb703;
+  border: 1px solid #ffb703;
+}
+.status-accepted {
+  background: rgba(0, 229, 255, 0.2);
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+}
+.status-completed {
+  background: rgba(76, 201, 240, 0.2);
+  color: #4cc9f0;
+  border: 1px solid #4cc9f0;
+}
+.status-cancelled {
+  background: rgba(247, 37, 133, 0.2);
+  color: #f72585;
+  border: 1px solid #f72585;
+}
+.topic-title {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.meta-info {
+  font-size: 14px;
+  color: #c7c7c7;
+  margin-bottom: 20px;
+}
+.meta-info p {
+  margin-bottom: 5px;
+}
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+.card-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+  text-align: center;
+  text-decoration: none;
+}
+.join-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+}
+.join-btn:hover {
+  opacity: 0.9;
+}
+.cancel-btn {
+  background: rgba(247, 37, 133, 0.15);
+  color: #f72585;
+  border: 1px solid #f72585;
+}
+.cancel-btn:hover {
+  background: rgba(247, 37, 133, 0.3);
+}
+.approve-btn {
+  background: rgba(0, 229, 255, 0.15);
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+}
+.approve-btn:hover {
+  background: rgba(0, 229, 255, 0.3);
+}
+.decline-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: #aaa;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.decline-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.floating-btn {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  border: none;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(124,58,237,.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: .3s;
+}
+.floating-btn:hover {
+  transform: scale(1.1) rotate(90deg);
+}
+/* Modal details */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .8);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #0b0e1a;
+  border: 1px solid rgba(255, 255, 255, .1);
+  padding: 40px;
+  border-radius: 30px;
+  width: 480px;
+  max-width: 90%;
+  box-shadow: 0 0 40px rgba(124, 58, 237, .4);
+}
+.modal-content h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.modal-content select, .modal-content input {
+  width: 100%;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  margin-bottom: 15px;
+}
+.modal-content label {
+  display: block;
+  font-size: 13px;
+  color: #888;
+  margin-bottom: 5px;
+}
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+</style>
+<script src="/navbar-loader.js"></script>
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Skillora</div>
+    <div class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="ai-matches.html">🤖 AI Matches</a>
+      <a href="search.html">🌍 Community Search</a>
+      <a href="messages.html">💬 Messages</a>
+      <a href="sessions.html" class="active-menu">📅 Sessions</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙ Settings</a>
+      <a href="#" onclick="openLogoutModal()">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="hero">
+      <h1>📅 Skill Exchange <span class="gradient">Sessions</span></h1>
+      <p>Schedule, accept, and launch collaborative learning meetings. Click the button in the corner to schedule a new learning session.</p>
+    </div>
+
+    <h2 class="section-title">Pending Requests</h2>
+    <div class="session-grid" id="pendingContainer">
+      <p style="color:#888; grid-column:1/-1;">No pending sessions requests.</p>
+    </div>
+
+    <h2 class="section-title">Upcoming Sessions</h2>
+    <div class="session-grid" id="upcomingContainer">
+      <p style="color:#888; grid-column:1/-1;">No upcoming active sessions scheduled.</p>
+    </div>
+
+    <h2 class="section-title">Completed & History Logs</h2>
+    <div class="session-grid" id="historyContainer">
+      <p style="color:#888; grid-column:1/-1;">No past session logs found.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Floating Action Button to Book -->
+<button class="floating-btn" onclick="openBookingModal()">+</button>
+
+<!-- Booking Modal -->
+<div class="modal" id="bookingModal">
+  <div class="modal-content">
+    <h3>Schedule a Session</h3>
+    <label>Choose Connections</label>
+    <select id="bookingPartnerId">
+      <option value="">No accepted connections found</option>
+    </select>
+    
+    <label>Session Topic</label>
+    <input type="text" id="sessionTopic" placeholder="e.g. JavaScript Async/Await vs Promises">
+    
+    <label>Date</label>
+    <input type="date" id="sessionDate">
+    
+    <label>Time</label>
+    <input type="time" id="sessionTime">
+    
+    <div class="modal-buttons">
+      <button class="card-btn decline-btn" onclick="closeBookingModal()">Cancel</button>
+      <button class="card-btn join-btn" onclick="bookSession()">Schedule</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUserId = null;
+
+async function checkAuthAndLoad() {
+  try {
+    const sessionRes = await fetch('/api/users/check-session', { credentials: 'include' });
+    const sessionData = await sessionRes.json();
+    if (!sessionData.loggedIn) {
+      window.location.href = 'login.html';
+      return;
+    }
+    currentUserId = sessionData.user.id;
+    loadSessions();
+    loadActiveConnections();
+  } catch (err) {
+    console.error('Session error:', err);
+    window.location.href = 'login.html';
+  }
+}
+
+async function loadSessions() {
+  try {
+    const res = await fetch('/api/sessions/user/' + currentUserId, { credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) return;
+
+    renderSessions(data.sessions);
+  } catch (err) {
+    console.error('Load sessions error:', err);
+  }
+}
+
+function renderSessions(sessions) {
+  const pendingContainer = document.getElementById('pendingContainer');
+  const upcomingContainer = document.getElementById('upcomingContainer');
+  const historyContainer = document.getElementById('historyContainer');
+
+  pendingContainer.innerHTML = '';
+  upcomingContainer.innerHTML = '';
+  historyContainer.innerHTML = '';
+
+  let hasPending = false, hasUpcoming = false, hasHistory = false;
+
+  sessions.forEach(s => {
+    const dateFormatted = new Date(s.session_date).toLocaleDateString();
+    
+    const card = document.createElement('div');
+    card.className = 'session-card';
+    
+    let actions = '';
+    
+    if (s.status === 'pending') {
+      hasPending = true;
+      if (!s.isHost) {
+        // Invite recipient: can approve/decline
+        actions = `
+          <div class="card-actions">
+            <button class="card-btn approve-btn" onclick="updateStatus(${s.id}, 'accepted')">Accept</button>
+            <button class="card-btn decline-btn" onclick="updateStatus(${s.id}, 'rejected')">Decline</button>
+          </div>
+        `;
+      } else {
+        // Host: waiting for approval
+        actions = `<p style="color:#ffb703; font-style:italic; font-size:14px; text-align:center;">Awaiting partner response...</p>`;
+      }
+      
+      card.innerHTML = `
+        <div>
+          <div class="session-header">
+            <span class="status status-pending">Pending</span>
+          </div>
+          <h3 class="topic-title">${s.topic}</h3>
+          <div class="meta-info">
+            <p><b>Partner:</b> ${s.partner_name}</p>
+            <p><b>Date:</b> ${dateFormatted}</p>
+            <p><b>Time:</b> ${s.session_time}</p>
+          </div>
+        </div>
+        ${actions}
+      `;
+      pendingContainer.appendChild(card);
+
+    } else if (s.status === 'accepted') {
+      hasUpcoming = true;
+      card.innerHTML = `
+        <div>
+          <div class="session-header">
+            <span class="status status-accepted">Upcoming</span>
+          </div>
+          <h3 class="topic-title">${s.topic}</h3>
+          <div class="meta-info">
+            <p><b>Partner:</b> ${s.partner_name}</p>
+            <p><b>Date:</b> ${dateFormatted}</p>
+            <p><b>Time:</b> ${s.session_time}</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a href="session-room.html?id=${s.id}" class="card-btn join-btn">Join Room</a>
+          <button class="card-btn cancel-btn" onclick="updateStatus(${s.id}, 'cancelled')">Cancel</button>
+        </div>
+      `;
+      upcomingContainer.appendChild(card);
+
+    } else {
+      // Completed or Cancelled
+      hasHistory = true;
+      const statusClass = s.status === 'completed' ? 'status-completed' : 'status-cancelled';
+      card.innerHTML = `
+        <div>
+          <div class="session-header">
+            <span class="status ${statusClass}">${s.status}</span>
+          </div>
+          <h3 class="topic-title">${s.topic}</h3>
+          <div class="meta-info">
+            <p><b>Partner:</b> ${s.partner_name}</p>
+            <p><b>Date:</b> ${dateFormatted}</p>
+            <p><b>Time:</b> ${s.session_time}</p>
+          </div>
+        </div>
+      `;
+      historyContainer.appendChild(card);
+    }
+  });
+
+  if (!hasPending) pendingContainer.innerHTML = '<p style="color:#888; grid-column:1/-1;">No pending sessions requests.</p>';
+  if (!hasUpcoming) upcomingContainer.innerHTML = '<p style="color:#888; grid-column:1/-1;">No upcoming active sessions scheduled.</p>';
+  if (!hasHistory) historyContainer.innerHTML = '<p style="color:#888; grid-column:1/-1;">No past session logs found.</p>';
+}
+
+async function updateStatus(sessionId, status) {
+  try {
+    const res = await fetch(`/api/sessions/${sessionId}/status`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status }),
+      credentials: 'include'
+    });
+    const data = await res.json();
+    if (res.ok) {
+      alert(data.message || 'Status updated successfully!');
+      loadSessions();
+    } else {
+      alert(data.error || 'Failed to update session status.');
+    }
+  } catch (err) {
+    console.error('Update status error:', err);
+  }
+}
+
+async function loadActiveConnections() {
+  try {
+    const res = await fetch('/api/matches/requests/list', { credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) return;
+
+    const select = document.getElementById('bookingPartnerId');
+    select.innerHTML = '<option value="">-- Select Connection --</option>';
+    
+    if (data.connections && data.connections.length > 0) {
+      data.connections.forEach(conn => {
+        select.innerHTML += `<option value="${conn.partner_id}">${conn.partner_name} (${conn.skills_teach})</option>`;
+      });
+    } else {
+      select.innerHTML = '<option value="">No accepted connections found</option>';
+    }
+  } catch (err) {
+    console.error('Load connections error:', err);
+  }
+}
+
+function openBookingModal() {
+  document.getElementById('bookingModal').style.display = 'flex';
+}
+
+function closeBookingModal() {
+  document.getElementById('bookingModal').style.display = 'none';
+}
+
+async function bookSession() {
+  const partner_id = document.getElementById('bookingPartnerId').value;
+  const topic = document.getElementById('sessionTopic').value;
+  const session_date = document.getElementById('sessionDate').value;
+  const session_time = document.getElementById('sessionTime').value;
+
+  if (!partner_id || !topic || !session_date || !session_time) {
+    alert('All session parameters are required.');
+    return;
+  }
+
+  try {
+    const response = await fetch('/api/sessions/book', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ partner_id, session_date, session_time, topic }),
+      credentials: 'include'
+    });
+
+    const data = await response.json();
+    closeBookingModal();
+    if (response.ok) {
+      alert('Session scheduled successfully!');
+      loadSessions();
+    } else {
+      alert(data.message || data.error || 'Failed to schedule session.');
+    }
+  } catch (err) {
+    console.error('Booking error:', err);
+  }
+}
+
+function openLogoutModal() {
+  if (confirm('Are you sure you want to logout?')) {
+    fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          sessionStorage.removeItem('currentUser');
+          window.location.href = 'index.html';
+        }
+      });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', checkAuthAndLoad);
+</script>
+</body>
+</html>

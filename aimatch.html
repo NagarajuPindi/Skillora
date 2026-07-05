@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillSwap AI Matches</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Background */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%,rgba(124,58,237,.25),transparent 35%),
+radial-gradient(circle at 80% 30%,rgba(0,229,255,.25),transparent 35%),
+radial-gradient(circle at 50% 80%,rgba(255,0,255,.15),transparent 40%);
+z-index:-2;
+}
+
+/* Layout */
+
+.main-content{
+padding:30px;
+max-width:1400px;
+margin:auto;
+}
+
+/* Hero */
+
+.hero-section{
+padding:50px;
+border-radius:35px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:30px;
+position:relative;
+overflow:hidden;
+}
+
+.hero-section::before{
+content:"";
+position:absolute;
+width:250px;
+height:250px;
+background:#00e5ff;
+filter:blur(120px);
+right:-50px;
+top:-50px;
+opacity:.25;
+}
+
+.hero-section h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.gradient{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero-section p{
+font-size:18px;
+color:#c7c7c7;
+max-width:800px;
+line-height:1.8;
+}
+
+/* Search */
+
+.search-filter{
+display:grid;
+grid-template-columns:2fr 1fr 1fr 1fr;
+gap:20px;
+margin-top:30px;
+}
+
+.search-box,
+.filter-select{
+
+padding:16px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.06);
+color:white;
+
+}
+
+.filter-select option{
+background:#050816;
+}
+
+/* AI Card */
+
+.ai-card{
+margin-top:35px;
+padding:30px;
+border-radius:25px;
+background:rgba(124,58,237,.12);
+border:1px solid rgba(124,58,237,.25);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:30px;
+flex-wrap:wrap;
+}
+
+.ai-left h2{
+margin-bottom:15px;
+}
+
+.ai-left p{
+color:#d7d7d7;
+line-height:1.8;
+}
+
+.match-score{
+font-size:60px;
+font-weight:bold;
+color:#00e5ff;
+}
+
+/* Stats */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-top:30px;
+}
+
+.stat-card{
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+text-align:center;
+transition:.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(124,58,237,.25);
+}
+
+.stat-card h2{
+font-size:38px;
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.stat-card p{
+color:#c7c7c7;
+}
+
+/* Mobile */
+
+@media(max-width:991px){
+
+.search-filter{
+grid-template-columns:1fr;
+}
+
+.stats-grid{
+grid-template-columns:1fr 1fr;
+}
+
+.hero-section{
+padding:30px;
+}
+
+.hero-section h1{
+font-size:38px;
+}
+
+.ai-card{
+flex-direction:column;
+text-align:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-content">
+
+<!-- HERO -->
+
+<section class="hero-section">
+
+<h1>
+
+🤖 AI Powered
+
+<span class="gradient">
+Skill Matches
+</span>
+
+</h1>
+
+<p>
+
+Our AI analyzes your teaching skills, learning goals, experience level, and interests to find the perfect skill exchange partners across India.
+
+</p>
+
+<!-- Search -->
+
+<div class="search-filter">
+
+<input
+type="text"
+class="search-box"
+placeholder="Search Skill (SQL, Python, Azure, English...)">
+
+<select class="filter-select">
+
+<option>
+All Categories
+</option>
+
+<option>
+Technology
+</option>
+
+<option>
+Business
+</option>
+
+<option>
+Languages
+</option>
+
+<option>
+Design
+</option>
+
+<option>
+Marketing
+</option>
+
+</select>
+
+<select class="filter-select">
+
+<option>
+Experience Level
+</option>
+
+<option>
+Beginner
+</option>
+
+<option>
+Intermediate
+</option>
+
+<option>
+Advanced
+</option>
+
+</select>
+
+<select class="filter-select">
+
+<option>
+Availability
+</option>
+
+<option>
+Weekdays
+</option>
+
+<option>
+Weekends
+</option>
+
+<option>
+Anytime
+</option>
+
+</select>
+
+</div>
+
+<!-- AI Recommendation -->
+
+<div class="ai-card">
+
+<div class="ai-left">
+
+<h2>
+🎯 AI Recommendation
+</h2>
+
+<p>
+
+Based on your profile:
+
+<br><br>
+
+<b>Teach:</b> SQL, Python, Azure
+
+<br>
+
+<b>Want to Learn:</b> Spoken English
+
+<br><br>
+
+Recommended Match:
+
+<b style="color:#00e5ff;">
+Priya Singh
+</b>
+
+</p>
+
+</div>
+
+<div class="match-score">
+
+98%
+
+</div>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h2>
+1,250+
+</h2>
+
+<p>
+Active Matches
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+95%
+</h2>
+
+<p>
+AI Accuracy
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+15K+
+</h2>
+
+<p>
+Successful Exchanges
+</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>
+4.8★
+</h2>
+
+<p>
+User Rating
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ========================= -->
+<!-- RECOMMENDED MATCHES -->
+<!-- ========================= -->
+
+<section style="margin-top:30px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+flex-wrap:wrap;
+gap:15px;">
+
+<h2 style="font-size:35px;">
+🔥 Recommended Matches
+</h2>
+
+<button style="
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;">
+View All Matches
+</button>
+
+</div>
+
+<div class="matches-grid">
+
+<!-- Match 1 -->
+
+<div class="match-card">
+
+<div class="match-header">
+
+<div class="match-avatar">
+PS
+</div>
+
+<div>
+
+<h3>Priya Singh</h3>
+
+<p>Communication Coach</p>
+
+</div>
+
+</div>
+
+<div class="skills-section">
+
+<p><b>Teaches:</b> Spoken English, Public Speaking</p>
+
+<p><b>Wants:</b> SQL, Python</p>
+
+</div>
+
+<div class="compatibility">
+
+<div class="compatibility-header">
+
+<span>Compatibility</span>
+
+<span>98%</span>
+
+</div>
+
+<div class="compatibility-bar">
+
+<div class="compatibility-fill"
+style="width:98%;">
+</div>
+
+</div>
+
+</div>
+
+<div class="card-buttons">
+
+<button class="profile-btn">
+View Profile
+</button>
+
+<button class="connect-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+<!-- Match 2 -->
+
+<div class="match-card">
+
+<div class="match-header">
+
+<div class="match-avatar">
+RK
+</div>
+
+<div>
+
+<h3>Ravi Kumar</h3>
+
+<p>Azure Engineer</p>
+
+</div>
+
+</div>
+
+<div class="skills-section">
+
+<p><b>Teaches:</b> Azure, DevOps</p>
+
+<p><b>Wants:</b> Python</p>
+
+</div>
+
+<div class="compatibility">
+
+<div class="compatibility-header">
+
+<span>Compatibility</span>
+
+<span>95%</span>
+
+</div>
+
+<div class="compatibility-bar">
+
+<div class="compatibility-fill"
+style="width:95%;">
+</div>
+
+</div>
+
+</div>
+
+<div class="card-buttons">
+
+<button class="profile-btn">
+View Profile
+</button>
+
+<button class="connect-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+<!-- Match 3 -->
+
+<div class="match-card">
+
+<div class="match-header">
+
+<div class="match-avatar">
+AJ
+</div>
+
+<div>
+
+<h3>Alex Johnson</h3>
+
+<p>UI/UX Designer</p>
+
+</div>
+
+</div>
+
+<div class="skills-section">
+
+<p><b>Teaches:</b> UI Design, Figma</p>
+
+<p><b>Wants:</b> Marketing</p>
+
+</div>
+
+<div class="compatibility">
+
+<div class="compatibility-header">
+
+<span>Compatibility</span>
+
+<span>92%</span>
+
+</div>
+
+<div class="compatibility-bar">
+
+<div class="compatibility-fill"
+style="width:92%;">
+</div>
+
+</div>
+
+</div>
+
+<div class="card-buttons">
+
+<button class="profile-btn">
+View Profile
+</button>
+
+<button class="connect-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+<!-- Match 4 -->
+
+<div class="match-card">
+
+<div class="match-header">
+
+<div class="match-avatar">
+AS
+</div>
+
+<div>
+
+<h3>Anjali Sharma</h3>
+
+<p>Data Analyst</p>
+
+</div>
+
+</div>
+
+<div class="skills-section">
+
+<p><b>Teaches:</b> Power BI, Excel</p>
+
+<p><b>Wants:</b> Communication Skills</p>
+
+</div>
+
+<div class="compatibility">
+
+<div class="compatibility-header">
+
+<span>Compatibility</span>
+
+<span>90%</span>
+
+</div>
+
+<div class="compatibility-bar">
+
+<div class="compatibility-fill"
+style="width:90%;">
+</div>
+
+</div>
+
+</div>
+
+<div class="card-buttons">
+
+<button class="profile-btn">
+View Profile
+</button>
+
+<button class="connect-btn">
+Connect
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<style>
+
+.matches-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.match-card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+padding:25px;
+border-radius:25px;
+transition:.4s;
+}
+
+.match-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 35px rgba(124,58,237,.35);
+}
+
+.match-header{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+
+.match-avatar{
+width:65px;
+height:65px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+font-size:18px;
+}
+
+.match-header p{
+color:#c7c7c7;
+font-size:14px;
+margin-top:5px;
+}
+
+.skills-section{
+margin-bottom:20px;
+}
+
+.skills-section p{
+margin-bottom:10px;
+color:#d7d7d7;
+}
+
+.compatibility-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+font-size:14px;
+}
+
+.compatibility-bar{
+height:10px;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.compatibility-fill{
+height:100%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+.card-buttons{
+display:flex;
+gap:12px;
+}
+
+.profile-btn{
+flex:1;
+padding:12px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+color:white;
+cursor:pointer;
+}
+
+.connect-btn{
+flex:1;
+padding:12px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.profile-btn:hover,
+.connect-btn:hover{
+transform:scale(1.03);
+}
+
+</style>
+<!-- ========================= -->
+<!-- TOP MENTORS -->
+<!-- ========================= -->
+
+<section style="margin-top:40px;">
+
+<h2 style="
+font-size:35px;
+margin-bottom:25px;">
+🏆 Top Mentors
+</h2>
+
+<div class="mentor-grid">
+
+<div class="mentor-card">
+
+<div class="mentor-avatar">
+👨‍🏫
+</div>
+
+<h3>Rahul Sharma</h3>
+
+<p>Data Engineering Expert</p>
+
+<div class="mentor-rating">
+★★★★★ 4.9
+</div>
+
+<div class="mentor-sessions">
+120 Sessions
+</div>
+
+<button class="mentor-btn">
+View Mentor
+</button>
+
+</div>
+
+<div class="mentor-card">
+
+<div class="mentor-avatar">
+👩‍💼
+</div>
+
+<h3>Priya Singh</h3>
+
+<p>Communication Coach</p>
+
+<div class="mentor-rating">
+★★★★★ 4.8
+</div>
+
+<div class="mentor-sessions">
+95 Sessions
+</div>
+
+<button class="mentor-btn">
+View Mentor
+</button>
+
+</div>
+
+<div class="mentor-card">
+
+<div class="mentor-avatar">
+👨‍💻
+</div>
+
+<h3>John David</h3>
+
+<p>Cloud Architect</p>
+
+<div class="mentor-rating">
+★★★★★ 4.9
+</div>
+
+<div class="mentor-sessions">
+150 Sessions
+</div>
+
+<button class="mentor-btn">
+View Mentor
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- RECENT ACTIVITY -->
+<!-- ========================= -->
+
+<section style="margin-top:40px;">
+
+<div class="glass-card">
+
+<h2 style="margin-bottom:25px;">
+⚡ Recent Match Activity
+</h2>
+
+<div class="activity-item">
+🎯 Rahul matched with Priya (98%)
+</div>
+
+<div class="activity-item">
+🤝 New SQL ↔ English exchange started
+</div>
+
+<div class="activity-item">
+🚀 25 new matches generated today
+</div>
+
+<div class="activity-item">
+⭐ 14 successful sessions completed
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- SUCCESS STORIES -->
+<!-- ========================= -->
+
+<section style="margin-top:40px;">
+
+<h2 style="
+font-size:35px;
+margin-bottom:25px;">
+🌟 Success Stories
+</h2>
+
+<div class="story-grid">
+
+<div class="story-card">
+
+<p>
+
+"I learned Power BI by teaching Excel.
+SkillSwap helped me switch careers."
+
+</p>
+
+<h4>
+- Anjali Sharma
+</h4>
+
+</div>
+
+<div class="story-card">
+
+<p>
+
+"I improved my Spoken English while
+teaching SQL."
+
+</p>
+
+<h4>
+- Rahul Kumar
+</h4>
+
+</div>
+
+<div class="story-card">
+
+<p>
+
+"The AI matching system found the
+perfect learning partner."
+
+</p>
+
+<h4>
+- Priya Singh
+</h4>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ========================= -->
+<!-- MATCH REQUEST MODAL -->
+<!-- ========================= -->
+
+<div id="matchModal" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+justify-content:center;
+align-items:center;
+z-index:9999;">
+
+<div style="
+width:95%;
+max-width:500px;
+padding:35px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+text-align:center;">
+
+<h2>
+Send Match Request
+</h2>
+
+<p style="
+margin:15px 0;
+color:#c7c7c7;">
+
+Connect with this learner and start
+your skill exchange journey.
+
+</p>
+
+<textarea
+placeholder="Write a short introduction..."
+style="
+width:100%;
+height:120px;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.05);
+color:white;
+margin-bottom:20px;"></textarea>
+
+<button
+onclick="sendRequest()"
+style="
+width:100%;
+padding:15px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;">
+
+Send Request
+
+</button>
+
+<button
+onclick="closeModal()"
+style="
+width:100%;
+padding:15px;
+margin-top:10px;
+border:none;
+border-radius:30px;
+background:rgba(255,255,255,.08);
+color:white;
+cursor:pointer;">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer style="
+margin-top:50px;
+padding:40px;
+text-align:center;
+color:#999;
+border-top:1px solid rgba(255,255,255,.08);">
+
+© 2026 SkillSwap AI Matching Platform
+
+</footer>
+
+<style>
+
+.mentor-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.mentor-card{
+padding:30px;
+text-align:center;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+transition:.4s;
+}
+
+.mentor-card:hover{
+transform:translateY(-10px);
+}
+
+.mentor-avatar{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.mentor-rating{
+color:#00e5ff;
+margin:10px 0;
+}
+
+.mentor-sessions{
+color:#c7c7c7;
+margin-bottom:15px;
+}
+
+.mentor-btn{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+}
+
+.activity-item{
+padding:18px;
+border-radius:15px;
+background:rgba(255,255,255,.04);
+margin-bottom:15px;
+}
+
+.story-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.story-card{
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+}
+
+.story-card p{
+line-height:1.8;
+margin-bottom:15px;
+color:#d7d7d7;
+}
+
+.story-card h4{
+color:#00e5ff;
+}
+
+</style>
+
+<script>
+
+/* Connect Buttons */
+
+document.querySelectorAll(".connect-btn")
+.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+document
+.getElementById("matchModal")
+.style.display="flex";
+
+});
+
+});
+
+/* Close Modal */
+
+function closeModal(){
+
+document
+.getElementById("matchModal")
+.style.display="none";
+
+}
+
+/* Send Request */
+
+function sendRequest(){
+
+alert("Match Request Sent Successfully!");
+
+document
+.getElementById("matchModal")
+.style.display="none";
+
+}
+
+/* Search Filter */
+
+document.querySelector(".search-box")
+.addEventListener("keyup",function(){
+
+let value=this.value.toLowerCase();
+
+let cards=
+document.querySelectorAll(".match-card");
+
+cards.forEach(card=>{
+
+if(card.innerText.toLowerCase()
+.includes(value)){
+
+card.style.display="block";
+
+}else{
+
+card.style.display="none";
+
+}
+
+});
+
+});
+
+</script>
+
+</div>
+
+</body>
+</html>

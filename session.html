@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillSwap Sessions</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Background */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(124,58,237,.25),transparent 35%),
+radial-gradient(circle at 80% 30%,rgba(0,229,255,.25),transparent 35%),
+radial-gradient(circle at 50% 80%,rgba(255,0,255,.15),transparent 40%);
+z-index:-2;
+}
+
+/* Main */
+
+.main-content{
+padding:30px;
+max-width:1400px;
+margin:auto;
+}
+
+/* Hero */
+
+.hero{
+padding:40px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:30px;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+.gradient{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+color:#c7c7c7;
+font-size:18px;
+line-height:1.8;
+}
+
+/* Stats */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-top:30px;
+}
+
+.stat-card{
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+text-align:center;
+transition:.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(124,58,237,.35);
+}
+
+.stat-card h2{
+font-size:38px;
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+.stat-card p{
+color:#c7c7c7;
+}
+
+/* Section */
+
+.section-title{
+font-size:35px;
+margin-bottom:25px;
+}
+
+.session-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:25px;
+margin-bottom:40px;
+}
+
+.session-card{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:25px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+}
+
+.session-card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 35px rgba(124,58,237,.3);
+}
+
+.session-header{
+display:flex;
+justify-content:space-between;
+margin-bottom:20px;
+}
+
+.status{
+padding:8px 15px;
+border-radius:20px;
+font-size:12px;
+}
+
+.confirmed{
+background:rgba(0,255,136,.15);
+color:#00ff88;
+}
+
+.pending{
+background:rgba(255,193,7,.15);
+color:#ffc107;
+}
+
+.session-card p{
+margin-bottom:12px;
+color:#d7d7d7;
+}
+
+.session-buttons{
+display:flex;
+gap:10px;
+margin-top:20px;
+}
+
+.join-btn{
+flex:1;
+padding:12px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+cursor:pointer;
+font-weight:600;
+}
+
+.secondary-btn{
+flex:1;
+padding:12px;
+border:none;
+border-radius:15px;
+background:rgba(255,255,255,.08);
+color:white;
+cursor:pointer;
+}
+
+/* Mobile */
+
+@media(max-width:991px){
+
+.hero h1{
+font-size:38px;
+}
+
+.stats-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main-content">
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>
+
+📅 Manage Your
+
+<span class="gradient">
+Learning Sessions
+</span>
+
+</h1>
+
+<p>
+
+Schedule, track, and manage all your skill exchange sessions from one place. Connect with mentors, learners, and grow your expertise through structured learning.
+
+</p>
+
+<div class="stats-grid">
+
+<div class="stat-card">
+
+<h2>12</h2>
+
+<p>Upcoming Sessions</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>45</h2>
+
+<p>Completed Sessions</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>4</h2>
+
+<p>Pending Requests</p>
+
+</div>
+
+<div class="stat-card">
+
+<h2>4.8★</h2>
+
+<p>Average Rating</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- UPCOMING SESSIONS -->
+
+<h2 class="section-title">
+
+🚀 Upcoming Sessions
+
+</h2>
+
+<div class="session-grid">
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+SQL ↔ Spoken English
+</h3>
+
+<div class="status confirmed">
+Confirmed
+</div>
+
+</div>
+
+<p>
+👤 Rahul Sharma
+</p>
+
+<p>
+📅 21 June 2026
+</p>
+
+<p>
+🕖 07:00 PM
+</p>
+
+<p>
+🔗 Google Meet Ready
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+Join Session
+</button>
+
+<button class="secondary-btn">
+Reschedule
+</button>
+
+</div>
+
+</div>
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+Python ↔ Azure
+</h3>
+
+<div class="status confirmed">
+Confirmed
+</div>
+
+</div>
+
+<p>
+👤 John David
+</p>
+
+<p>
+📅 22 June 2026
+</p>
+
+<p>
+🕖 08:00 PM
+</p>
+
+<p>
+🔗 Microsoft Teams
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+Join Session
+</button>
+
+<button class="secondary-btn">
+Reschedule
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TODAY'S SESSIONS -->
+
+<h2 class="section-title">
+
+🔥 Today's Sessions
+
+</h2>
+
+<div class="session-grid">
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+Power BI ↔ Communication
+</h3>
+
+<div class="status pending">
+Starts Soon
+</div>
+
+</div>
+
+<p>
+👤 Priya Singh
+</p>
+
+<p>
+🕒 Today • 06:00 PM
+</p>
+
+<p>
+⏳ Session starts in 1 hour
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+Join Now
+</button>
+
+<button class="secondary-btn">
+View Details
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- CALENDAR STARTS IN PART 2 -->
+<!-- ========================= -->
+<!-- CALENDAR SECTION -->
+<!-- ========================= -->
+
+<h2 class="section-title">
+📆 Session Calendar
+</h2>
+
+<div style="
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:40px;">
+
+<div style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;">
+
+<h3>
+June 2026
+</h3>
+
+<div style="
+display:flex;
+gap:10px;">
+
+<button class="secondary-btn">
+◀
+</button>
+
+<button class="secondary-btn">
+▶
+</button>
+
+</div>
+
+</div>
+
+<div class="calendar-grid">
+
+<div class="calendar-head">Sun</div>
+<div class="calendar-head">Mon</div>
+<div class="calendar-head">Tue</div>
+<div class="calendar-head">Wed</div>
+<div class="calendar-head">Thu</div>
+<div class="calendar-head">Fri</div>
+<div class="calendar-head">Sat</div>
+
+<div class="calendar-day">1</div>
+<div class="calendar-day">2</div>
+<div class="calendar-day">3</div>
+<div class="calendar-day">4</div>
+<div class="calendar-day">5</div>
+<div class="calendar-day">6</div>
+<div class="calendar-day">7</div>
+
+<div class="calendar-day">8</div>
+<div class="calendar-day">9</div>
+<div class="calendar-day">10</div>
+<div class="calendar-day">11</div>
+<div class="calendar-day">12</div>
+<div class="calendar-day active-day">13</div>
+<div class="calendar-day">14</div>
+
+<div class="calendar-day">15</div>
+<div class="calendar-day">16</div>
+<div class="calendar-day session-day">17</div>
+<div class="calendar-day">18</div>
+<div class="calendar-day">19</div>
+<div class="calendar-day session-day">20</div>
+<div class="calendar-day">21</div>
+
+<div class="calendar-day">22</div>
+<div class="calendar-day">23</div>
+<div class="calendar-day">24</div>
+<div class="calendar-day">25</div>
+<div class="calendar-day">26</div>
+<div class="calendar-day session-day">27</div>
+<div class="calendar-day">28</div>
+
+<div class="calendar-day">29</div>
+<div class="calendar-day">30</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- PENDING REQUESTS -->
+<!-- ========================= -->
+
+<h2 class="section-title">
+⏳ Pending Session Requests
+</h2>
+
+<div class="session-grid">
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+Java ↔ Public Speaking
+</h3>
+
+<div class="status pending">
+Pending
+</div>
+
+</div>
+
+<p>
+👤 Alex Johnson
+</p>
+
+<p>
+📅 Requested for 24 June
+</p>
+
+<p>
+🕒 07:00 PM
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+Accept
+</button>
+
+<button class="secondary-btn">
+Decline
+</button>
+
+</div>
+
+</div>
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+Power BI ↔ Marketing
+</h3>
+
+<div class="status pending">
+Pending
+</div>
+
+</div>
+
+<p>
+👤 Anjali Sharma
+</p>
+
+<p>
+📅 Requested for 26 June
+</p>
+
+<p>
+🕒 08:00 PM
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+Accept
+</button>
+
+<button class="secondary-btn">
+Decline
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- COMPLETED SESSIONS -->
+<!-- ========================= -->
+
+<h2 class="section-title">
+✅ Completed Sessions
+</h2>
+
+<div class="session-grid">
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+SQL ↔ English
+</h3>
+
+<div class="status confirmed">
+Completed
+</div>
+
+</div>
+
+<p>
+👤 Rahul Sharma
+</p>
+
+<p>
+⭐ Rating: 5.0
+</p>
+
+<p>
+📅 12 June 2026
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+View Feedback
+</button>
+
+<button class="secondary-btn">
+Certificate
+</button>
+
+</div>
+
+</div>
+
+<div class="session-card">
+
+<div class="session-header">
+
+<h3>
+Azure ↔ Python
+</h3>
+
+<div class="status confirmed">
+Completed
+</div>
+
+</div>
+
+<p>
+👤 John David
+</p>
+
+<p>
+⭐ Rating: 4.8
+</p>
+
+<p>
+📅 08 June 2026
+</p>
+
+<div class="session-buttons">
+
+<button class="join-btn">
+View Feedback
+</button>
+
+<button class="secondary-btn">
+Certificate
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- ACTIVITY TIMELINE -->
+<!-- ========================= -->
+
+<h2 class="section-title">
+📈 Session Timeline
+</h2>
+
+<div style="
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+padding:30px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:40px;">
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<h4>
+Session Scheduled
+</h4>
+
+<p>
+SQL ↔ English • Tomorrow 7 PM
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<h4>
+Session Completed
+</h4>
+
+<p>
+Power BI ↔ Communication
+</p>
+
+</div>
+
+</div>
+
+<div class="timeline-item">
+
+<div class="timeline-dot"></div>
+
+<div>
+
+<h4>
+New Session Request
+</h4>
+
+<p>
+Alex Johnson requested a session
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<style>
+
+.calendar-grid{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:10px;
+}
+
+.calendar-head{
+text-align:center;
+padding:12px;
+font-weight:600;
+color:#00e5ff;
+}
+
+.calendar-day{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(255,255,255,.04);
+border-radius:15px;
+cursor:pointer;
+transition:.3s;
+}
+
+.calendar-day:hover{
+background:rgba(124,58,237,.2);
+}
+
+.active-day{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+.session-day{
+border:2px solid #00e5ff;
+}
+
+.timeline-item{
+display:flex;
+gap:20px;
+align-items:center;
+margin-bottom:25px;
+}
+
+.timeline-dot{
+width:15px;
+height:15px;
+border-radius:50%;
+background:#00e5ff;
+box-shadow:0 0 15px #00e5ff;
+}
+
+.timeline-item p{
+color:#bdbdbd;
+margin-top:5px;
+}
+
+@media(max-width:768px){
+
+.calendar-grid{
+grid-template-columns:repeat(7,1fr);
+font-size:12px;
+}
+
+.calendar-day{
+height:50px;
+}
+
+}
+
+</style>
+
+<!-- BOOKING MODAL STARTS IN PART 3 -->
+
+<!-- ========================= -->
+<!-- AI RECOMMENDED SCHEDULE -->
+<!-- ========================= -->
+
+<h2 class="section-title">
+🤖 AI Recommended Time Slots
+</h2>
+
+<div style="
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-bottom:40px;">
+
+<div class="ai-slot">
+
+<h3>
+Saturday
+</h3>
+
+<p>
+06:00 PM - 08:00 PM
+</p>
+
+<span>
+98% Availability Match
+</span>
+
+</div>
+
+<div class="ai-slot">
+
+<h3>
+Sunday
+</h3>
+
+<p>
+10:00 AM - 12:00 PM
+</p>
+
+<span>
+95% Availability Match
+</span>
+
+</div>
+
+<div class="ai-slot">
+
+<h3>
+Monday
+</h3>
+
+<p>
+07:00 PM - 09:00 PM
+</p>
+
+<span>
+92% Availability Match
+</span>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- BOOK SESSION MODAL -->
+<!-- ========================= -->
+
+<div id="bookingModal" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.85);
+justify-content:center;
+align-items:center;
+z-index:9999;">
+
+<div style="
+width:95%;
+max-width:550px;
+padding:35px;
+border-radius:25px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.1);">
+
+<h2 style="margin-bottom:20px;">
+📅 Schedule New Session
+</h2>
+
+<input
+type="text"
+placeholder="Skill Name"
+style="
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.06);
+color:white;">
+
+<input
+type="date"
+style="
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.06);
+color:white;">
+
+<input
+type="time"
+style="
+width:100%;
+padding:15px;
+margin-bottom:20px;
+border:none;
+outline:none;
+border-radius:15px;
+background:rgba(255,255,255,.06);
+color:white;">
+
+<button
+onclick="scheduleSession()"
+class="join-btn">
+
+Schedule Session
+
+</button>
+
+<button
+onclick="closeBookingModal()"
+class="secondary-btn"
+style="width:100%;margin-top:10px;">
+
+Close
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- SUCCESS POPUP -->
+<!-- ========================= -->
+
+<div id="successPopup" style="
+display:none;
+position:fixed;
+top:30px;
+right:30px;
+padding:15px 25px;
+border-radius:15px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+font-weight:600;
+z-index:99999;">
+
+✅ Session Scheduled Successfully
+
+</div>
+
+<!-- ========================= -->
+<!-- FLOATING BUTTON -->
+<!-- ========================= -->
+
+<button id="floatingBtn">
+
++
+
+</button>
+
+<!-- ========================= -->
+<!-- REMINDER CARD -->
+<!-- ========================= -->
+
+<div style="
+background:rgba(255,255,255,.05);
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+margin-bottom:40px;">
+
+<h2 style="margin-bottom:15px;">
+🔔 Session Reminder
+</h2>
+
+<p style="color:#c7c7c7;">
+
+Your SQL ↔ Spoken English session with Rahul Sharma starts tomorrow at 7:00 PM.
+
+</p>
+
+</div>
+
+<!-- ========================= -->
+<!-- FOOTER -->
+<!-- ========================= -->
+
+<footer style="
+padding:40px;
+text-align:center;
+color:#999;
+border-top:1px solid rgba(255,255,255,.08);">
+
+© 2026 SkillSwap Sessions Platform
+
+</footer>
+
+<style>
+
+.ai-slot{
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+text-align:center;
+transition:.4s;
+}
+
+.ai-slot:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(124,58,237,.3);
+}
+
+.ai-slot h3{
+margin-bottom:10px;
+color:#00e5ff;
+}
+
+.ai-slot p{
+margin-bottom:10px;
+}
+
+.ai-slot span{
+font-size:13px;
+color:#bdbdbd;
+}
+
+#floatingBtn{
+position:fixed;
+bottom:25px;
+right:25px;
+width:65px;
+height:65px;
+border:none;
+border-radius:50%;
+font-size:35px;
+cursor:pointer;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+box-shadow:0 0 25px rgba(124,58,237,.5);
+z-index:999;
+}
+
+</style>
+
+<script>
+
+/* Open Modal */
+
+document
+.getElementById("floatingBtn")
+.addEventListener("click",function(){
+
+document
+.getElementById("bookingModal")
+.style.display="flex";
+
+});
+
+/* Close Modal */
+
+function closeBookingModal(){
+
+document
+.getElementById("bookingModal")
+.style.display="none";
+
+}
+
+/* Schedule */
+
+function scheduleSession(){
+
+document
+.getElementById("bookingModal")
+.style.display="none";
+
+let popup =
+document.getElementById("successPopup");
+
+popup.style.display="block";
+
+setTimeout(()=>{
+
+popup.style.display="none";
+
+},3000);
+
+}
+
+/* Join Buttons */
+
+document
+.querySelectorAll(".join-btn")
+.forEach(btn=>{
+
+btn.addEventListener("click",function(){
+
+if(this.innerText==="Join Session" ||
+this.innerText==="Join Now"){
+
+alert("Joining Meeting...");
+
+}
+
+});
+
+});
+
+</script>
+
+</div>
+
+</body>
+
+</html>

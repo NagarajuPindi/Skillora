@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | Session Room</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  background: rgba(10, 15, 35, 0.8);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.session-info {
+  text-align: center;
+}
+.session-info h2 {
+  font-size: 18px;
+}
+.session-info p {
+  color: #00e5ff;
+  font-size: 13px;
+  margin-top: 3px;
+}
+.header-right {
+  display: flex;
+  gap: 15px;
+}
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+}
+.complete-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+  box-shadow: 0 0 15px rgba(124,58,237,.3);
+}
+.complete-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(124,58,237,.5);
+}
+.exit-btn {
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+.exit-btn:hover {
+  background: rgba(255,255,255,0.15);
+}
+.workspace {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  padding: 20px;
+  gap: 20px;
+  height: calc(100vh - 75px);
+}
+.video-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.video-grid {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  flex: 1;
+}
+.video-card {
+  background: rgba(255,255,255,.02);
+  border: 1px solid rgba(255,255,255,.05);
+  border-radius: 25px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.video-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #00e5ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: bold;
+}
+.user-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  padding: 6px 15px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 20px;
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+}
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 10px 0;
+}
+.control-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.1);
+  color: white;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: .3s;
+}
+.control-circle:hover {
+  background: rgba(255,255,255,.15);
+}
+.control-active {
+  background: #f72585 !important;
+  border-color: #f72585 !important;
+}
+.collaboration-section {
+  display: grid;
+  grid-template-rows: 1.5fr 1fr;
+  gap: 20px;
+}
+.collab-card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  border-radius: 25px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+.card-header {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  padding-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.notepad {
+  width: 100%;
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  resize: none;
+  line-height: 1.6;
+}
+.checklist {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+}
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+}
+.check-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #00e5ff;
+  cursor: pointer;
+}
+.check-text {
+  font-size: 14px;
+}
+.completed-task {
+  text-decoration: line-through;
+  color: #888;
+}
+.add-task-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+.task-input {
+  flex: 1;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 10px;
+  padding: 10px 15px;
+  color: white;
+  outline: none;
+}
+.add-task-btn {
+  padding: 10px 20px;
+  border: none;
+  background: rgba(0, 229, 255, 0.15);
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+/* Modal Details */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .85);
+  backdrop-filter: blur(12px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #0b0e1a;
+  border: 1px solid rgba(255, 255, 255, .1);
+  padding: 40px;
+  border-radius: 30px;
+  width: 500px;
+  max-width: 90%;
+  box-shadow: 0 0 50px rgba(124, 58, 237, 0.4);
+}
+.modal-content h3 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+.rating-stars-input {
+  display: flex;
+  gap: 15px;
+  font-size: 35px;
+  margin: 20px 0;
+  cursor: pointer;
+}
+.star-input {
+  color: rgba(255,255,255,0.15);
+  transition: .2s;
+}
+.star-input.active {
+  color: #ffb703;
+}
+.modal-content textarea {
+  width: 100%;
+  height: 120px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  resize: none;
+  margin-bottom: 20px;
+}
+.sync-badge {
+  font-size: 11px;
+  color: #c7c7c7;
+  background: rgba(255,255,255,0.06);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo">Skillora</div>
+  <div class="session-info">
+    <h2 id="sessionTopic">Loading Collaborative Room...</h2>
+    <p id="sessionPartner">Partner: --</p>
+  </div>
+  <div class="header-right">
+    <button class="btn exit-btn" onclick="exitRoom()">Leave Room</button>
+    <button class="btn complete-btn" onclick="openReviewModal()">End & Review</button>
+  </div>
+</div>
+
+<div class="workspace">
+  <!-- Left Side: Videos Feeds -->
+  <div class="video-section">
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-avatar" id="myAvatar">--</div>
+        <div class="user-label" id="myNameLabel">You (Host)</div>
+      </div>
+      <div class="video-card">
+        <div class="video-avatar" id="partnerAvatar">?</div>
+        <div class="user-label" id="partnerNameLabel">Partner</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="control-circle" id="micBtn" onclick="toggleMic()">🎤</button>
+      <button class="control-circle" id="videoBtn" onclick="toggleVideo()">📹</button>
+      <button class="control-circle" id="shareBtn" onclick="toggleScreenShare()">🖥️</button>
+    </div>
+  </div>
+
+  <!-- Right Side: Shared Notepad & Checklist -->
+  <div class="collaboration-section">
+    <!-- Shared Notes -->
+    <div class="collab-card">
+      <div class="card-header">
+        <span>Shared Notepad</span>
+        <span class="sync-badge" id="syncStatus">Synced 🟢</span>
+      </div>
+      <textarea class="notepad" id="sharedNotes" placeholder="Write session notes here... Both users can view and write in real-time." oninput="sendNotesUpdate()"></textarea>
+    </div>
+
+    <!-- Checklist -->
+    <div class="collab-card">
+      <div class="card-header">
+        <span>Cooperative Checklist</span>
+      </div>
+      <ul class="checklist" id="taskListContainer">
+        <!-- Render tasks checklist items -->
+      </ul>
+      <div class="add-task-row">
+        <input type="text" id="newTaskInput" class="task-input" placeholder="Add cooperative task...">
+        <button class="add-task-btn" onclick="addTask()">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Review Modal -->
+<div class="modal" id="reviewModal">
+  <div class="modal-content">
+    <h3>End Session & Rate Partner</h3>
+    <p style="color:#c7c7c7; font-size:14px;">Submit a review score. Your feedback recalibrates their AI matching profile ranking.</p>
+    
+    <div class="rating-stars-input" id="starsInputContainer">
+      <span class="star-input" onclick="setRating(1)">★</span>
+      <span class="star-input" onclick="setRating(2)">★</span>
+      <span class="star-input" onclick="setRating(3)">★</span>
+      <span class="star-input" onclick="setRating(4)">★</span>
+      <span class="star-input" onclick="setRating(5)">★</span>
+    </div>
+
+    <textarea id="reviewText" placeholder="Write a short feedback review about the session exchange..."></textarea>
+    
+    <div class="modal-buttons">
+      <button class="btn exit-btn" onclick="closeReviewModal()">Cancel</button>
+      <button class="btn complete-btn" onclick="submitReview()">Submit Feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- Socket.io client script -->
+<script src="/socket.io/socket.io.js"></script>
+<script>
+let sessionId = null;
+let currentUserId = null;
+let sessionDetails = null;
+let socket = null;
+let currentRating = 5;
+let tasksList = [];
+let dbSaveTimeout = null;
+
+async function checkSessionAndConnect() {
+  const urlParams = new URLSearchParams(window.location.search);
+  sessionId = urlParams.get('id');
+  
+  if (!sessionId) {
+    alert('Invalid Room session ID.');
+    window.location.href = 'sessions.html';
+    return;
+  }
+
+  try {
+    const sessionRes = await fetch('/api/users/check-session', { credentials: 'include' });
+    const sessionData = await sessionRes.json();
+    if (!sessionData.loggedIn) {
+      window.location.href = 'login.html';
+      return;
+    }
+    currentUserId = sessionData.user.id;
+    document.getElementById('myAvatar').textContent = sessionData.user.name.charAt(0).toUpperCase();
+    document.getElementById('myNameLabel').textContent = `${sessionData.user.name} (You)`;
+
+    loadRoomDetails();
+    initSockets();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+async function loadRoomDetails() {
+  try {
+    const res = await fetch(`/api/sessions/${sessionId}`, { credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) {
+      alert('Failed to load session details.');
+      window.location.href = 'sessions.html';
+      return;
+    }
+    sessionDetails = data.session;
+    
+    // Topic & details
+    document.getElementById('sessionTopic').textContent = sessionDetails.topic;
+    
+    // Partner details
+    const isHost = sessionDetails.user1_id === currentUserId;
+    const partnerName = isHost ? sessionDetails.invitee_name : sessionDetails.host_name;
+    document.getElementById('sessionPartner').textContent = `Exchange Partner: ${partnerName}`;
+    document.getElementById('partnerAvatar').textContent = partnerName.charAt(0).toUpperCase();
+    document.getElementById('partnerNameLabel').textContent = partnerName;
+
+    // Load collab items
+    document.getElementById('sharedNotes').value = sessionDetails.notes || '';
+    tasksList = sessionDetails.tasks || [];
+    renderTasksList();
+  } catch (err) {
+    console.error('Fetch details error:', err);
+  }
+}
+
+function initSockets() {
+  socket = io();
+  
+  socket.emit('join_session', sessionId);
+
+  // Sockets Listener: note updates
+  socket.on('note_update', (notes) => {
+    document.getElementById('sharedNotes').value = notes;
+    showSyncBadge('Synced 🟢');
+  });
+
+  // Sockets Listener: checklist updates
+  socket.on('tasks_update', (tasks) => {
+    tasksList = tasks;
+    renderTasksList();
+  });
+}
+
+function showSyncBadge(text) {
+  document.getElementById('syncStatus').textContent = text;
+}
+
+// Notepad Sync
+function sendNotesUpdate() {
+  const notes = document.getElementById('sharedNotes').value;
+  showSyncBadge('Saving... 🔴');
+  
+  // Socket emit
+  socket.emit('note_update', { sessionId, notes });
+
+  // Debounced API save
+  clearTimeout(dbSaveTimeout);
+  dbSaveTimeout = setTimeout(() => {
+    saveCollaboration({ notes });
+  }, 1500);
+}
+
+// Checklist Sync
+function renderTasksList() {
+  const container = document.getElementById('taskListContainer');
+  container.innerHTML = '';
+
+  tasksList.forEach(t => {
+    const li = document.createElement('li');
+    li.className = 'check-item';
+    li.innerHTML = `
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${t.id})">
+      <span class="check-text ${t.done ? 'completed-task' : ''}">${t.text}</span>
+    `;
+    container.appendChild(li);
+  });
+}
+
+function toggleTask(id) {
+  const task = tasksList.find(t => t.id === id);
+  if (task) {
+    task.done = !task.done;
+    renderTasksList();
+    
+    // Sockets emit
+    socket.emit('tasks_update', { sessionId, tasks: tasksList });
+    
+    // Save to Database
+    saveCollaboration({ tasks: tasksList });
+  }
+}
+
+function addTask() {
+  const input = document.getElementById('newTaskInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const newTask = {
+    id: Date.now(),
+    text,
+    done: false
+  };
+
+  tasksList.push(newTask);
+  input.value = '';
+  renderTasksList();
+
+  // Sockets emit
+  socket.emit('tasks_update', { sessionId, tasks: tasksList });
+  
+  // Save to Database
+  saveCollaboration({ tasks: tasksList });
+}
+
+async function saveCollaboration(payload) {
+  try {
+    const res = await fetch(`/api/sessions/${sessionId}/collaboration`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'include'
+    });
+    if (res.ok) {
+      showSyncBadge('Synced 🟢');
+    }
+  } catch (err) {
+    console.error('Error saving collaboration data:', err);
+  }
+}
+
+// Video Call buttons mocks
+let micActive = true;
+let videoActive = true;
+let screenActive = false;
+
+function toggleMic() {
+  micActive = !micActive;
+  document.getElementById('micBtn').classList.toggle('control-active', !micActive);
+  document.getElementById('micBtn').textContent = micActive ? '🎤' : '🔇';
+}
+
+function toggleVideo() {
+  videoActive = !videoActive;
+  document.getElementById('videoBtn').classList.toggle('control-active', !videoActive);
+  document.getElementById('videoBtn').textContent = videoActive ? '📹' : '❌📹';
+  document.getElementById('myAvatar').style.display = videoActive ? 'flex' : 'none';
+}
+
+function toggleScreenShare() {
+  screenActive = !screenActive;
+  document.getElementById('shareBtn').classList.toggle('control-active', screenActive);
+  alert(screenActive ? 'Screen sharing initialized...' : 'Screen sharing stopped.');
+}
+
+// Exit Room
+function exitRoom() {
+  if (confirm('Leave session room? Any unsaved notepad modifications will be sync\'d.')) {
+    window.location.href = 'sessions.html';
+  }
+}
+
+// Reviews Submissions
+function openReviewModal() {
+  document.getElementById('reviewModal').style.display = 'flex';
+  setRating(5);
+}
+
+function closeReviewModal() {
+  document.getElementById('reviewModal').style.display = 'none';
+}
+
+function setRating(rating) {
+  currentRating = rating;
+  const stars = document.querySelectorAll('.star-input');
+  stars.forEach((s, idx) => {
+    s.classList.toggle('active', idx < rating);
+  });
+}
+
+async function submitReview() {
+  const review_text = document.getElementById('reviewText').value;
+  if (!review_text) {
+    alert('Please write a brief feedback description.');
+    return;
+  }
+
+  const isHost = sessionDetails.user1_id === currentUserId;
+  const partnerId = isHost ? sessionDetails.user2_id : sessionDetails.user1_id;
+
+  try {
+    // 1. Complete Session Status
+    await fetch(`/api/sessions/${sessionId}/status`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'completed' }),
+      credentials: 'include'
+    });
+
+    // 2. Submit review feedback rating
+    const reviewRes = await fetch('/api/reviews/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to_user_id: partnerId, rating: currentRating, review_text, session_id: sessionId }),
+      credentials: 'include'
+    });
+
+    const data = await reviewRes.json();
+    closeReviewModal();
+    if (reviewRes.ok) {
+      alert('Session completed and review submitted successfully! Recalibrated partner rating.');
+      window.location.href = 'sessions.html';
+    } else {
+      alert(data.error || 'Failed to submit rating score.');
+      window.location.href = 'sessions.html';
+    }
+  } catch (err) {
+    console.error('Review submit error:', err);
+    window.location.href = 'sessions.html';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', checkSessionAndConnect);
+</script>
+</body>
+</html>

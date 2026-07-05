@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | Settings</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 10% 30%, rgba(124,58,237,.25), transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(0,229,255,.2), transparent 45%);
+  z-index: -2;
+}
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 270px;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 30px;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 10;
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  transition: .4s;
+  background: rgba(255, 255, 255, .03);
+}
+.menu a:hover {
+  background: rgba(124, 58, 237, .25);
+  transform: translateX(5px);
+}
+.active-menu {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff) !important;
+}
+.main-content {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 40px;
+  max-width: 900px;
+}
+.card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 35px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+.title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.gradient {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 14px;
+  color: #c7c7c7;
+  margin-bottom: 8px;
+}
+.form-control {
+  width: 100%;
+  padding: 15px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+.form-control:focus {
+  border-color: #00e5ff;
+}
+textarea.form-control {
+  height: 120px;
+  resize: none;
+}
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+}
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.03);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  font-size: 14px;
+}
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: #00e5ff;
+}
+.save-btn {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(124,58,237,.3);
+  transition: .3s;
+}
+.save-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 30px rgba(124,58,237,.5);
+}
+</style>
+<script src="/navbar-loader.js"></script>
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Skillora</div>
+    <div class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="ai-matches.html">🤖 AI Matches</a>
+      <a href="search.html">🌍 Community Search</a>
+      <a href="messages.html">💬 Messages</a>
+      <a href="sessions.html">📅 Sessions</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html" class="active-menu">⚙ Settings</a>
+      <a href="#" onclick="openLogoutModal()">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="card">
+      <h1 class="title">⚙ Profile <span class="gradient">Settings</span></h1>
+      <p style="color:#c7c7c7; margin-bottom:30px; font-size:15px;">Configure your teaching skills, learning interests, and weekly availability schedule.</p>
+
+      <form id="settingsForm" onsubmit="saveSettings(event)">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="settingsName" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+          <label>Biography Description</label>
+          <textarea id="settingsBio" class="form-control" placeholder="Write a short summary about your background, achievements, and topics you exchange..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Skills You Can Teach (Comma-separated)</label>
+          <input type="text" id="settingsTeach" class="form-control" placeholder="e.g. JavaScript, Python, Data Structures">
+        </div>
+
+        <div class="form-group">
+          <label>Skills You Want to Learn (Comma-separated)</label>
+          <input type="text" id="settingsLearn" class="form-control" placeholder="e.g. MySQL, UI Design, Marketing">
+        </div>
+
+        <div class="form-group">
+          <label>Weekly Availability Days</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-label"><input type="checkbox" value="Monday"> Monday</label>
+            <label class="checkbox-label"><input type="checkbox" value="Tuesday"> Tuesday</label>
+            <label class="checkbox-label"><input type="checkbox" value="Wednesday"> Wednesday</label>
+            <label class="checkbox-label"><input type="checkbox" value="Thursday"> Thursday</label>
+            <label class="checkbox-label"><input type="checkbox" value="Friday"> Friday</label>
+            <label class="checkbox-label"><input type="checkbox" value="Saturday"> Saturday</label>
+            <label class="checkbox-label"><input type="checkbox" value="Sunday"> Sunday</label>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:35px;">
+          <button type="submit" class="save-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUserId = null;
+
+async function checkAuthAndLoad() {
+  try {
+    const sessionRes = await fetch('/api/users/check-session', { credentials: 'include' });
+    const sessionData = await sessionRes.json();
+    if (!sessionData.loggedIn) {
+      window.location.href = 'login.html';
+      return;
+    }
+    currentUserId = sessionData.user.id;
+    loadProfileDetails();
+  } catch (err) {
+    console.error('Session error:', err);
+    window.location.href = 'login.html';
+  }
+}
+
+async function loadProfileDetails() {
+  try {
+    const res = await fetch('/api/profile/' + currentUserId);
+    const data = await res.json();
+    if (!res.ok) return;
+
+    const profile = data.profile;
+    document.getElementById('settingsName').value = profile.name;
+    document.getElementById('settingsBio').value = profile.bio || '';
+    document.getElementById('settingsTeach').value = profile.skills_teach || '';
+    document.getElementById('settingsLearn').value = profile.skills_learn || '';
+
+    // Check availability checkboxes
+    if (profile.availability) {
+      const days = Object.keys(profile.availability);
+      const checkboxes = document.querySelectorAll('.checkbox-grid input');
+      checkboxes.forEach(box => {
+        if (days.includes(box.value)) {
+          box.checked = true;
+        }
+      });
+    }
+  } catch (err) {
+    console.error('Load details error:', err);
+  }
+}
+
+async function saveSettings(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('settingsName').value;
+  const bio = document.getElementById('settingsBio').value;
+  const skills_teach = document.getElementById('settingsTeach').value;
+  const skills_learn = document.getElementById('settingsLearn').value;
+
+  // Build availability object
+  const availability = {};
+  const checkboxes = document.querySelectorAll('.checkbox-grid input:checked');
+  checkboxes.forEach(box => {
+    availability[box.value] = ["10:00-18:00"]; // Default times slots
+  });
+
+  const payload = {
+    name,
+    bio,
+    skills_teach,
+    skills_learn,
+    availability,
+    portfolio_url: ''
+  };
+
+  try {
+    const res = await fetch('/api/profile/' + currentUserId, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      credentials: 'include'
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      alert('Profile configuration settings saved successfully!');
+      window.location.href = 'profile.html';
+    } else {
+      alert(data.error || 'Failed to save changes.');
+    }
+  } catch (err) {
+    console.error('Save error:', err);
+  }
+}
+
+function openLogoutModal() {
+  if (confirm('Are you sure you want to logout?')) {
+    fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          sessionStorage.removeItem('currentUser');
+          window.location.href = 'index.html';
+        }
+      });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', checkAuthAndLoad);
+</script>
+</body>
+</html>

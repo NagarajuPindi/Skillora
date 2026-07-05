@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap | Profile</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+color:white;
+overflow-x:hidden;
+}
+
+/* Animated Background */
+
+body::before{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#7c3aed33,transparent 70%);
+top:-200px;
+left:-200px;
+z-index:-2;
+animation:float1 12s infinite alternate;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:700px;
+height:700px;
+background:radial-gradient(circle,#00e5ff22,transparent 70%);
+bottom:-200px;
+right:-200px;
+z-index:-2;
+animation:float2 12s infinite alternate;
+}
+
+@keyframes float1{
+from{transform:translateY(0px);}
+to{transform:translateY(100px);}
+}
+
+@keyframes float2{
+from{transform:translateY(0px);}
+to{transform:translateY(-100px);}
+}
+
+/* Navbar */
+
+
+/* Hero Section */
+
+.profile-hero{
+padding:40px 7%;
+}
+
+.cover-banner{
+height:280px;
+border-radius:30px;
+overflow:hidden;
+position:relative;
+background:
+linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3)),
+url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80');
+background-size:cover;
+background-position:center;
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 0 40px rgba(124,58,237,.3);
+}
+
+.cover-banner::after{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,#7c3aed55,#00e5ff44);
+}
+
+.profile-info{
+position:relative;
+margin-top:-90px;
+display:flex;
+flex-wrap:wrap;
+align-items:flex-end;
+gap:25px;
+padding-left:40px;
+}
+
+.profile-pic{
+width:170px;
+height:170px;
+border-radius:50%;
+background:
+url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80');
+background-size:cover;
+background-position:center;
+border:6px solid #050816;
+box-shadow:0 0 25px #7c3aed;
+}
+
+.profile-pic-overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.6);
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+transition:opacity .3s ease;
+color:#fff;
+font-size:14px;
+font-weight:bold;
+}
+
+.profile-pic:hover .profile-pic-overlay{
+opacity:1;
+}
+
+.profile-content{
+flex:1;
+}
+
+.profile-content h1{
+font-size:42px;
+margin-bottom:8px;
+}
+
+.role{
+color:#00e5ff;
+font-size:18px;
+margin-bottom:10px;
+}
+
+.meta{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+margin-top:15px;
+}
+
+.meta span{
+background:rgba(255,255,255,.05);
+padding:10px 18px;
+border-radius:30px;
+border:1px solid rgba(255,255,255,.08);
+font-size:14px;
+}
+
+.edit-btn{
+padding:14px 30px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+border:none;
+border-radius:50px;
+font-weight:700;
+color:white;
+cursor:pointer;
+transition:.4s;
+}
+
+.edit-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 25px #00e5ff;
+}
+
+/* Section Styling */
+
+.section{
+padding:40px 7%;
+}
+
+.section-title{
+font-size:34px;
+margin-bottom:30px;
+font-weight:800;
+position:relative;
+display:inline-block;
+}
+
+.section-title::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-10px;
+width:70%;
+height:4px;
+border-radius:20px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+}
+
+/* Glass Card */
+
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+padding:30px;
+transition:.4s;
+}
+
+.glass:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(0,229,255,.25);
+}
+
+/* About Section */
+
+.about-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.about-box h3{
+margin-bottom:15px;
+color:#00e5ff;
+}
+
+.about-box p{
+line-height:1.8;
+color:#d7d7d7;
+}
+
+/* Skills Section */
+
+.skills-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.search-skill{
+padding:14px 18px;
+width:320px;
+border:none;
+outline:none;
+border-radius:40px;
+background:rgba(255,255,255,.06);
+color:white;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.skill-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.skill-card{
+padding:25px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+transition:.4s;
+position:relative;
+overflow:hidden;
+}
+
+.skill-card::before{
+content:'';
+position:absolute;
+width:200px;
+height:200px;
+background:radial-gradient(circle,#7c3aed44,transparent 70%);
+top:-70px;
+right:-70px;
+}
+
+.skill-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(124,58,237,.4);
+}
+
+.skill-card h3{
+font-size:22px;
+margin-bottom:10px;
+}
+
+.skill-card p{
+color:#d7d7d7;
+line-height:1.6;
+font-size:14px;
+}
+
+.skill-level{
+margin-top:20px;
+height:8px;
+background:rgba(255,255,255,.08);
+border-radius:20px;
+overflow:hidden;
+}
+
+.skill-level span{
+display:block;
+height:100%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+border-radius:20px;
+}
+
+/* Want To Learn */
+
+.learn-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.learn-card{
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
+transition:.4s;
+}
+
+.learn-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(0,229,255,.25);
+}
+
+.learn-icon{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.learn-card h3{
+margin-bottom:12px;
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.nav-links{
+display:none;
+}
+
+.profile-info{
+padding-left:0;
+justify-content:center;
+text-align:center;
+}
+
+.profile-content{
+width:100%;
+}
+
+.meta{
+justify-content:center;
+}
+
+.profile-content h1{
+font-size:32px;
+}
+
+.cover-banner{
+height:220px;
+}
+
+.search-skill{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+ <link rel="stylesheet" href="/navbar.css">
+    <script src="/navbar-loader.js"></script>
+<!-- PROFILE HERO -->
+
+<section class="profile-hero">
+
+<div class="cover-banner"></div>
+
+<div class="profile-info">
+
+<div class="profile-pic" style="cursor: pointer; position: relative;" onclick="document.getElementById('profilePicUpload').click();" title="Click to change profile picture">
+    <div class="profile-pic-overlay">
+        <span>📷 Edit</span>
+    </div>
+</div>
+<input type="file" id="profilePicUpload" accept="image/*" style="display: none;">
+
+<div class="profile-content">
+<h1>Pindi Nagaraju</h1>
+<div class="role">Data Engineer | Mentor | Skill Exchange Enthusiast</div>
+
+<div class="meta">
+<span>📍 Hyderabad, India</span>
+<span>⭐ 4.9 Rating</span>
+<span>🎯 78 Sessions Completed</span>
+<span>🤝 152 AI Matches</span>
+</div>
+</div>
+
+<button class="edit-btn" onclick="openEditModal()">
+Edit Profile
+</button>
+
+</div>
+
+</section>
+
+<!-- ABOUT ME -->
+
+<section class="section">
+
+<h2 class="section-title">About Me</h2>
+
+<div class="about-grid">
+
+<div class="glass about-box">
+<h3>Professional Bio</h3>
+<p>
+Passionate Data Engineer and Full Stack Developer focused on helping
+professionals grow through knowledge exchange. Experienced in SQL,
+Python, Azure, Data Engineering, and Business Intelligence solutions.
+Dedicated to mentoring learners and collaborating with ambitious
+individuals worldwide.
+</p>
+</div>
+
+<div class="glass about-box">
+<h3>Experience Summary</h3>
+<p>
+Hands-on experience in Data Engineering, ETL Development, SQL
+Optimization, Azure Cloud Technologies, Power BI Reporting and Java
+Development. Actively involved in solving real-world business problems
+through scalable data solutions.
+</p>
+</div>
+
+<div class="glass about-box">
+<h3>Learning Goals</h3>
+<p>
+Currently improving Communication Skills, Public Speaking,
+Leadership Qualities and Spoken English to become a stronger mentor,
+community leader and technology educator.
+</div>
+
+<div class="glass about-box" id="personalDetailsBox">
+<h3>Personal Details</h3>
+<ul style="list-style: none; padding: 0; margin: 10px 0 0 0; line-height: 1.8; color: #d7d7d7;">
+    <li><strong>Age:</strong> <span id="detailAge">Not specified</span></li>
+    <li><strong>Gender:</strong> <span id="detailGender">Not specified</span></li>
+    <li><strong>Occupation:</strong> <span id="detailOccupation">Not specified</span></li>
+    <li><strong>Aadhaar Number:</strong> <span id="detailAadhaar">Not specified</span></li>
+</ul>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS I TEACH -->
+
+<section class="section">
+
+<div class="skills-header">
+<h2 class="section-title">Skills I Teach</h2>
+
+<input
+type="text"
+class="search-skill"
+placeholder="Search Skills..."
+id="skillSearch">
+</div>
+
+<div class="skill-grid" id="teachSkills">
+
+<div class="skill-card">
+<h3>SQL</h3>
+<p>Database Design, Query Optimization, Joins, Stored Procedures and Reporting.</p>
+<div class="skill-level"><span style="width:95%;"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>Python</h3>
+<p>Automation, Data Analysis, Scripting, OOP and Backend Development.</p>
+<div class="skill-level"><span style="width:92%;"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>Azure</h3>
+<p>ADF, Databricks, Synapse, Data Lake and Cloud Engineering.</p>
+<div class="skill-level"><span style="width:90%;"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>Power BI</h3>
+<p>Dashboards, Data Visualization, DAX and Business Reporting.</p>
+<div class="skill-level"><span style="width:89%;"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>Java</h3>
+<p>Core Java, OOP, Collections, JDBC and Enterprise Applications.</p>
+<div class="skill-level"><span style="width:87%;"></span></div>
+</div>
+
+<div class="skill-card">
+<h3>Data Engineering</h3>
+<p>ETL Pipelines, Data Warehousing and Big Data Processing.</p>
+<div class="skill-level"><span style="width:94%;"></span></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS I WANT TO LEARN -->
+
+<section class="section">
+
+<h2 class="section-title">Skills I Want To Learn</h2>
+
+<div class="learn-grid">
+
+<div class="learn-card">
+<div class="learn-icon">🗣️</div>
+<h3>Spoken English</h3>
+<p>Improve fluency and confidence during conversations.</p>
+</div>
+
+<div class="learn-card">
+<div class="learn-icon">💬</div>
+<h3>Communication Skills</h3>
+<p>Become a more effective speaker and listener.</p>
+</div>
+
+<div class="learn-card">
+<div class="learn-icon">🎤</div>
+<h3>Public Speaking</h3>
+<p>Deliver impactful presentations and workshops.</p>
+</div>
+
+<div class="learn-card">
+<div class="learn-icon">🚀</div>
+<h3>Leadership</h3>
+<p>Develop mentoring, team management and leadership abilities.</p>
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const searchInput=document.getElementById("skillSearch");
+if (searchInput) {
+  searchInput.addEventListener("keyup",function(){
+    let value=this.value.toLowerCase();
+    document.querySelectorAll("#teachSkills .skill-card")
+    .forEach(card=>{
+      let text=card.innerText.toLowerCase();
+      card.style.display=text.includes(value) ? "block" : "none";
+    });
+  });
+}
+
+</script>
+
+
+
+<!-- ========================================= -->
+<!-- PROFILE STATISTICS SECTION -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Profile Statistics</h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card glass counter-card">
+            <div class="stat-icon">🤝</div>
+            <h3 class="counter" data-target="152">0</h3>
+            <p>Matches Found</p>
+        </div>
+
+        <div class="stat-card glass counter-card">
+            <div class="stat-icon">🎯</div>
+            <h3 class="counter" data-target="78">0</h3>
+            <p>Sessions Completed</p>
+        </div>
+
+        <div class="stat-card glass counter-card">
+            <div class="stat-icon">⭐</div>
+            <h3 class="counter" data-target="124">0</h3>
+            <p>Reviews Received</p>
+        </div>
+
+        <div class="stat-card glass counter-card">
+            <div class="stat-icon">🌍</div>
+            <h3 class="counter" data-target="340">0</h3>
+            <p>Community Contributions</p>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.stat-card{
+text-align:center;
+padding:35px;
+position:relative;
+overflow:hidden;
+}
+
+.stat-card::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:radial-gradient(circle,#00e5ff22,transparent 70%);
+top:-100px;
+right:-100px;
+}
+
+.stat-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(0,229,255,.3);
+}
+
+.stat-icon{
+font-size:42px;
+margin-bottom:15px;
+}
+
+.stat-card h3{
+font-size:42px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+margin-top:10px;
+color:#d7d7d7;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- RATINGS & REVIEWS -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Ratings & Reviews</h2>
+
+    <div class="reviews-grid">
+
+        <div class="review-card glass">
+            <div class="review-header">
+                <div class="review-avatar">AR</div>
+                <div>
+                    <h4>Arjun Reddy</h4>
+                    <span>⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+
+            <p>
+                Nagaraju helped me understand SQL Joins and Query
+                Optimization in a very practical way. One of the best
+                mentors I've met on SkillSwap.
+            </p>
+        </div>
+
+        <div class="review-card glass">
+            <div class="review-header">
+                <div class="review-avatar">SK</div>
+                <div>
+                    <h4>Sneha Kumar</h4>
+                    <span>⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+
+            <p>
+                Excellent Azure Data Engineering sessions. Very patient,
+                knowledgeable and supportive throughout the learning
+                process.
+            </p>
+        </div>
+
+        <div class="review-card glass">
+            <div class="review-header">
+                <div class="review-avatar">VP</div>
+                <div>
+                    <h4>Vikram Patel</h4>
+                    <span>⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+
+            <p>
+                Highly recommended mentor. Explained Power BI dashboards
+                and DAX concepts with real-world examples.
+            </p>
+        </div>
+
+        <div class="review-card glass">
+            <div class="review-header">
+                <div class="review-avatar">RN</div>
+                <div>
+                    <h4>Riya Nair</h4>
+                    <span>⭐⭐⭐⭐⭐</span>
+                </div>
+            </div>
+
+            <p>
+                Great communication and mentoring skills. Looking forward
+                to more learning sessions in Data Engineering.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.reviews-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.review-card{
+padding:30px;
+transition:.4s;
+}
+
+.review-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(124,58,237,.3);
+}
+
+.review-header{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+
+.review-avatar{
+width:60px;
+height:60px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+font-size:18px;
+}
+
+.review-card p{
+line-height:1.8;
+color:#d7d7d7;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- PORTFOLIO SECTION -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <div class="portfolio-header">
+
+        <h2 class="section-title">Portfolio</h2>
+
+        <div class="portfolio-actions">
+
+            <button class="portfolio-btn">
+                📄 Download Resume
+            </button>
+
+            <button class="portfolio-btn">
+                ⬆ Upload Resume
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="portfolio-grid">
+
+        <div class="portfolio-card glass">
+            <div class="project-tag">
+                Data Engineering
+            </div>
+
+            <h3>Azure ETL Pipeline Framework</h3>
+
+            <p>
+                Designed and implemented scalable ETL pipelines using
+                Azure Data Factory, Databricks and Synapse Analytics.
+            </p>
+
+            <div class="portfolio-links">
+                <a href="#">GitHub</a>
+                <a href="#">Live Demo</a>
+            </div>
+        </div>
+
+        <div class="portfolio-card glass">
+            <div class="project-tag">
+                Analytics
+            </div>
+
+            <h3>Power BI Business Dashboard</h3>
+
+            <p>
+                Interactive dashboard providing business KPIs,
+                forecasting and performance monitoring.
+            </p>
+
+            <div class="portfolio-links">
+                <a href="#">GitHub</a>
+                <a href="#">Live Demo</a>
+            </div>
+        </div>
+
+        <div class="portfolio-card glass">
+            <div class="project-tag">
+                Full Stack
+            </div>
+
+            <h3>SkillSwap Platform</h3>
+
+            <p>
+                AI-powered skill exchange platform with matching,
+                messaging and mentoring ecosystem.
+            </p>
+
+            <div class="portfolio-links">
+                <a href="#">GitHub</a>
+                <a href="#">Live Demo</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="social-profile-links">
+
+        <a href="#">💼 LinkedIn Profile</a>
+        <a href="#">💻 GitHub Profile</a>
+
+    </div>
+
+</section>
+
+<style>
+
+.portfolio-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:30px;
+}
+
+.portfolio-actions{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.portfolio-btn{
+padding:14px 24px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+transition:.4s;
+}
+
+.portfolio-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 25px #00e5ff;
+}
+
+.portfolio-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+}
+
+.portfolio-card{
+padding:30px;
+}
+
+.project-tag{
+display:inline-block;
+padding:8px 16px;
+border-radius:30px;
+background:rgba(0,229,255,.15);
+color:#00e5ff;
+margin-bottom:20px;
+font-size:13px;
+}
+
+.portfolio-card h3{
+margin-bottom:15px;
+}
+
+.portfolio-card p{
+line-height:1.8;
+color:#d7d7d7;
+margin-bottom:20px;
+}
+
+.portfolio-links{
+display:flex;
+gap:20px;
+}
+
+.portfolio-links a{
+text-decoration:none;
+color:#00e5ff;
+font-weight:600;
+}
+
+.social-profile-links{
+margin-top:30px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.social-profile-links a{
+padding:14px 20px;
+background:rgba(255,255,255,.05);
+border-radius:15px;
+border:1px solid rgba(255,255,255,.08);
+text-decoration:none;
+color:white;
+transition:.3s;
+}
+
+.social-profile-links a:hover{
+border-color:#00e5ff;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- CERTIFICATES SECTION -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Certificates & Achievements</h2>
+
+    <div class="certificate-actions">
+        <button class="portfolio-btn">
+            📜 Upload Certificate
+        </button>
+    </div>
+
+    <div class="certificate-grid">
+
+        <div class="certificate-card glass">
+            <div class="certificate-icon">🏆</div>
+
+            <h3>Microsoft Azure Data Engineer Associate</h3>
+
+            <p>
+                Verified Azure Data Engineering certification covering
+                data integration, storage and processing solutions.
+            </p>
+
+            <span class="certificate-year">
+                2025
+            </span>
+        </div>
+
+        <div class="certificate-card glass">
+            <div class="certificate-icon">📊</div>
+
+            <h3>Power BI Data Analyst</h3>
+
+            <p>
+                Professional certification focused on reporting,
+                dashboards, DAX and business analytics.
+            </p>
+
+            <span class="certificate-year">
+                2025
+            </span>
+        </div>
+
+        <div class="certificate-card glass">
+            <div class="certificate-icon">💻</div>
+
+            <h3>Java Full Stack Development</h3>
+
+            <p>
+                Comprehensive training in frontend, backend,
+                databases and application deployment.
+            </p>
+
+            <span class="certificate-year">
+                2024
+            </span>
+        </div>
+
+        <div class="certificate-card glass">
+            <div class="certificate-icon">🐍</div>
+
+            <h3>Python Professional Certification</h3>
+
+            <p>
+                Advanced Python programming, automation and software
+                development practices.
+            </p>
+
+            <span class="certificate-year">
+                2024
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.certificate-actions{
+margin-bottom:25px;
+}
+
+.certificate-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.certificate-card{
+padding:30px;
+position:relative;
+overflow:hidden;
+}
+
+.certificate-card::before{
+content:'';
+position:absolute;
+width:250px;
+height:250px;
+background:radial-gradient(circle,#7c3aed22,transparent 70%);
+top:-120px;
+right:-120px;
+}
+
+.certificate-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(124,58,237,.35);
+}
+
+.certificate-icon{
+font-size:45px;
+margin-bottom:20px;
+}
+
+.certificate-card h3{
+margin-bottom:15px;
+}
+
+.certificate-card p{
+line-height:1.8;
+color:#d7d7d7;
+margin-bottom:20px;
+}
+
+.certificate-year{
+display:inline-block;
+padding:8px 15px;
+border-radius:25px;
+background:rgba(0,229,255,.15);
+color:#00e5ff;
+font-size:13px;
+}
+
+</style>
+
+<script>
+
+/* Animated Counters */
+
+const counters=document.querySelectorAll('.counter');
+
+counters.forEach(counter=>{
+
+const updateCounter=()=>{
+
+const target=+counter.getAttribute('data-target');
+const count=+counter.innerText;
+
+const increment=target/100;
+
+if(count<target){
+counter.innerText=Math.ceil(count+increment);
+setTimeout(updateCounter,20);
+}else{
+counter.innerText=target;
+}
+
+}
+
+updateCounter();
+
+});
+
+</script>
+
+
+<!-- ========================================= -->
+<!-- AVAILABILITY CALENDAR SECTION -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Weekly Availability</h2>
+
+    <div class="availability-wrapper glass">
+
+        <div class="availability-header">
+            <h3>📅 Available Learning & Mentoring Schedule</h3>
+            <span class="availability-status">Online & Accepting Sessions</span>
+        </div>
+
+        <div class="availability-grid" id="availabilityGrid">
+
+            <div class="day-card available">
+                <h4>Monday</h4>
+                <p>6:00 PM - 10:00 PM</p>
+                <span>Available</span>
+            </div>
+
+            <div class="day-card available">
+                <h4>Tuesday</h4>
+                <p>7:00 PM - 10:00 PM</p>
+                <span>Available</span>
+            </div>
+
+            <div class="day-card available">
+                <h4>Wednesday</h4>
+                <p>6:00 PM - 10:00 PM</p>
+                <span>Available</span>
+            </div>
+
+            <div class="day-card available">
+                <h4>Thursday</h4>
+                <p>7:00 PM - 10:00 PM</p>
+                <span>Available</span>
+            </div>
+
+            <div class="day-card available">
+                <h4>Friday</h4>
+                <p>6:00 PM - 11:00 PM</p>
+                <span>Available</span>
+            </div>
+
+            <div class="day-card weekend">
+                <h4>Saturday</h4>
+                <p>10:00 AM - 8:00 PM</p>
+                <span>Highly Available</span>
+            </div>
+
+            <div class="day-card weekend">
+                <h4>Sunday</h4>
+                <p>10:00 AM - 6:00 PM</p>
+                <span>Highly Available</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.availability-wrapper{
+padding:35px;
+}
+
+.availability-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:30px;
+}
+
+.availability-status{
+padding:10px 18px;
+border-radius:30px;
+background:rgba(0,229,255,.15);
+color:#00e5ff;
+font-size:14px;
+}
+
+.availability-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.day-card{
+padding:25px;
+border-radius:20px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+transition:.4s;
+text-align:center;
+}
+
+.day-card:hover{
+transform:translateY(-6px);
+}
+
+.day-card h4{
+margin-bottom:10px;
+}
+
+.day-card p{
+color:#d7d7d7;
+margin-bottom:15px;
+}
+
+.day-card span{
+display:inline-block;
+padding:8px 14px;
+border-radius:20px;
+font-size:13px;
+}
+
+.available span{
+background:rgba(0,255,170,.15);
+color:#00ffae;
+}
+
+.weekend span{
+background:rgba(124,58,237,.15);
+color:#b388ff;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- SOCIAL LINKS SECTION -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Social Links</h2>
+
+    <div class="social-grid">
+
+        <a href="#" class="social-card glass">
+            <div class="social-icon">💼</div>
+            <h3>LinkedIn</h3>
+            <p>Professional Network</p>
+        </a>
+
+        <a href="#" class="social-card glass">
+            <div class="social-icon">💻</div>
+            <h3>GitHub</h3>
+            <p>Code Repositories</p>
+        </a>
+
+        <a href="#" class="social-card glass">
+            <div class="social-icon">🌐</div>
+            <h3>Portfolio</h3>
+            <p>Personal Website</p>
+        </a>
+
+        <a href="#" class="social-card glass">
+            <div class="social-icon">🐦</div>
+            <h3>Twitter</h3>
+            <p>Tech Updates</p>
+        </a>
+
+    </div>
+
+</section>
+
+<style>
+
+.social-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.social-card{
+text-decoration:none;
+color:white;
+text-align:center;
+padding:35px;
+transition:.4s;
+}
+
+.social-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(0,229,255,.25);
+}
+
+.social-icon{
+font-size:45px;
+margin-bottom:15px;
+}
+
+.social-card p{
+color:#d7d7d7;
+margin-top:10px;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- ACHIEVEMENT BADGES -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Achievement Badges</h2>
+
+    <div class="badge-grid">
+
+        <div class="badge-card glass">
+            🏆
+            <h3>Top Mentor</h3>
+            <p>Recognized for outstanding mentoring.</p>
+        </div>
+
+        <div class="badge-card glass">
+            🚀
+            <h3>Fast Learner</h3>
+            <p>Completed multiple learning goals quickly.</p>
+        </div>
+
+        <div class="badge-card glass">
+            🌍
+            <h3>Community Contributor</h3>
+            <p>Active contributor across SkillSwap.</p>
+        </div>
+
+        <div class="badge-card glass">
+            ⭐
+            <h3>5 Star Rating</h3>
+            <p>Maintained exceptional review scores.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.badge-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.badge-card{
+text-align:center;
+font-size:50px;
+padding:35px;
+transition:.4s;
+}
+
+.badge-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(124,58,237,.4);
+}
+
+.badge-card h3{
+font-size:22px;
+margin:20px 0 10px;
+}
+
+.badge-card p{
+font-size:14px;
+color:#d7d7d7;
+line-height:1.7;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- ACTIVITY TIMELINE -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">Activity Timeline</h2>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+                <h3>Joined SkillSwap</h3>
+                <p>Started journey as mentor and learner.</p>
+                <span>January 2025</span>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+                <h3>First Session Completed</h3>
+                <p>Successfully completed first skill exchange session.</p>
+                <span>February 2025</span>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+                <h3>50 Sessions Milestone</h3>
+                <p>Reached a major mentoring milestone.</p>
+                <span>September 2025</span>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content glass">
+                <h3>Top Mentor Badge Earned</h3>
+                <p>Recognized as one of SkillSwap's top mentors.</p>
+                <span>March 2026</span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.timeline{
+position:relative;
+margin-left:20px;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:14px;
+top:0;
+width:3px;
+height:100%;
+background:linear-gradient(#7c3aed,#00e5ff);
+}
+
+.timeline-item{
+position:relative;
+padding-left:55px;
+margin-bottom:35px;
+}
+
+.timeline-dot{
+position:absolute;
+left:0;
+top:20px;
+width:30px;
+height:30px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+box-shadow:0 0 15px #00e5ff;
+}
+
+.timeline-content{
+padding:25px;
+}
+
+.timeline-content h3{
+margin-bottom:10px;
+}
+
+.timeline-content p{
+color:#d7d7d7;
+margin-bottom:10px;
+}
+
+.timeline-content span{
+color:#00e5ff;
+font-size:14px;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- AI PROFILE SCORE -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">AI Profile Score</h2>
+
+    <div class="profile-score glass">
+
+        <div class="score-circle">
+            <div class="score-inner">
+                <span>95%</span>
+            </div>
+        </div>
+
+        <div class="score-content">
+            <h3>Excellent Profile Quality</h3>
+
+            <p>
+                Your profile is optimized for AI matching, visibility,
+                mentoring opportunities and session recommendations.
+            </p>
+
+            <div class="score-tags">
+                <span>Highly Discoverable</span>
+                <span>Strong Mentor Profile</span>
+                <span>Verified Skills</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.profile-score{
+display:flex;
+align-items:center;
+gap:40px;
+flex-wrap:wrap;
+padding:40px;
+}
+
+.score-circle{
+width:180px;
+height:180px;
+border-radius:50%;
+background:conic-gradient(#00e5ff 0 342deg,#1b2036 342deg 360deg);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.score-inner{
+width:135px;
+height:135px;
+background:#050816;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+font-weight:bold;
+color:#00e5ff;
+}
+
+.score-content{
+flex:1;
+}
+
+.score-content p{
+margin:15px 0;
+color:#d7d7d7;
+line-height:1.8;
+}
+
+.score-tags{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.score-tags span{
+padding:10px 16px;
+border-radius:25px;
+background:rgba(0,229,255,.15);
+color:#00e5ff;
+font-size:14px;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- AI SUGGESTIONS -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <h2 class="section-title">AI Suggestions</h2>
+
+    <div class="suggestions-grid">
+
+        <div class="suggestion-card glass">
+            <h3>➕ Add More Skills</h3>
+            <p>
+                Profiles with 10+ skills receive significantly more AI matches.
+            </p>
+        </div>
+
+        <div class="suggestion-card glass">
+            <h3>📜 Upload Certificates</h3>
+            <p>
+                Verified certifications improve credibility and profile ranking.
+            </p>
+        </div>
+
+        <div class="suggestion-card glass">
+            <h3>📅 Update Availability</h3>
+            <p>
+                Regular schedule updates increase session booking rates.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.suggestions-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.suggestion-card{
+padding:30px;
+transition:.4s;
+}
+
+.suggestion-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 25px rgba(0,229,255,.25);
+}
+
+.suggestion-card h3{
+margin-bottom:15px;
+}
+
+.suggestion-card p{
+color:#d7d7d7;
+line-height:1.8;
+}
+
+@media(max-width:768px){
+
+.profile-score{
+justify-content:center;
+text-align:center;
+}
+
+.timeline{
+margin-left:0;
+}
+
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- CTA SECTION -->
+<!-- ========================================= -->
+
+<section class="section">
+
+    <div class="cta-container glass">
+
+        <div class="cta-content">
+
+            <h2>Improve Your Match Score</h2>
+
+            <p>
+                Complete your profile, upload certificates, add more skills,
+                and update your availability to unlock better AI-powered
+                matches and mentoring opportunities.
+            </p>
+
+            <div class="cta-buttons">
+
+                <button class="cta-btn primary-btn"
+                        onclick="openEditModal()">
+                    Complete Profile
+                </button>
+
+                <button class="cta-btn secondary-btn"
+                        onclick="showNotification('AI Match Score Improved Successfully!')">
+                    Boost AI Score
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.cta-container{
+padding:60px 40px;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.cta-container::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle,#7c3aed33,transparent 70%);
+top:-200px;
+right:-150px;
+}
+
+.cta-content h2{
+font-size:42px;
+margin-bottom:20px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.cta-content p{
+max-width:850px;
+margin:auto;
+line-height:1.8;
+color:#d7d7d7;
+margin-bottom:35px;
+}
+
+.cta-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.cta-btn{
+padding:15px 32px;
+border:none;
+border-radius:50px;
+font-size:15px;
+font-weight:700;
+cursor:pointer;
+transition:.4s;
+}
+
+.primary-btn{
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+}
+
+.secondary-btn{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.1);
+color:white;
+}
+
+.cta-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 25px rgba(0,229,255,.4);
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- FOOTER -->
+<!-- ========================================= -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>SkillSwap</h3>
+            <p>
+                AI-powered skill exchange platform helping people learn,
+                teach and grow together without monetary barriers.
+            </p>
+        </div>
+
+        <div>
+            <h4>Platform</h4>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="ai-matches.html">AI Matches</a>
+            <a href="messages.html">Messages</a>
+            <a href="sessions.html">Sessions</a>
+        </div>
+
+        <div>
+            <h4>Resources</h4>
+            <a href="#">Community</a>
+            <a href="#">Mentorship</a>
+            <a href="#">Learning Paths</a>
+            <a href="#">Help Center</a>
+        </div>
+
+        <div>
+            <h4>Connect</h4>
+            <a href="#">LinkedIn</a>
+            <a href="#">GitHub</a>
+            <a href="#">Twitter</a>
+            <a href="#">Portfolio</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 SkillSwap. All Rights Reserved.
+    </div>
+
+</footer>
+
+<style>
+
+.footer{
+padding:70px 7% 25px;
+background:rgba(255,255,255,.02);
+border-top:1px solid rgba(255,255,255,.06);
+margin-top:80px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:40px;
+}
+
+.footer h3{
+font-size:28px;
+margin-bottom:15px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.footer h4{
+margin-bottom:15px;
+}
+
+.footer p{
+line-height:1.8;
+color:#cfcfcf;
+}
+
+.footer a{
+display:block;
+text-decoration:none;
+color:#cfcfcf;
+margin-bottom:12px;
+transition:.3s;
+}
+
+.footer a:hover{
+color:#00e5ff;
+padding-left:6px;
+}
+
+.footer-bottom{
+margin-top:40px;
+padding-top:25px;
+text-align:center;
+border-top:1px solid rgba(255,255,255,.06);
+color:#a8a8a8;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- EDIT PROFILE MODAL -->
+<!-- ========================================= -->
+
+<div id="editModal" class="modal">
+
+    <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+
+        <span class="close-modal"
+              onclick="closeEditModal()">&times;</span>
+
+        <h2>Edit Profile</h2>
+
+        <form id="editProfileForm">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Full Name</label>
+            <input type="text"
+                   id="editName"
+                   placeholder="Full Name"
+                   required>
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">About Me / Bio</label>
+            <textarea id="editBio"
+                      rows="4"
+                      placeholder="Tell us about yourself, your background, and your learning goals..."
+                      required></textarea>
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Skills You Teach (comma-separated)</label>
+            <input type="text"
+                   id="editSkillsTeach"
+                   placeholder="e.g. SQL, Python, Azure"
+                   required>
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Skills You Want to Learn (comma-separated)</label>
+            <input type="text"
+                   id="editSkillsLearn"
+                   placeholder="e.g. Spoken English, Public Speaking"
+                   required>
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Portfolio URL</label>
+            <input type="url"
+                   id="editPortfolio"
+                   placeholder="e.g. https://yourportfolio.com or GitHub link">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">LinkedIn URL</label>
+            <input type="url"
+                   id="editLinkedIn"
+                   placeholder="e.g. https://linkedin.com/in/yourprofile">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">GitHub URL</label>
+            <input type="url"
+                   id="editGitHub"
+                   placeholder="e.g. https://github.com/yourusername">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Twitter URL</label>
+            <input type="url"
+                   id="editTwitter"
+                   placeholder="e.g. https://twitter.com/yourhandle">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Certifications (comma-separated, e.g. Name (Year))</label>
+            <input type="text"
+                   id="editCertifications"
+                   placeholder="e.g. Azure Architect (2025), Java Developer (2024)">
+
+            <!-- Personal Details Section -->
+            <h3 style="color:#00e5ff; margin-top:20px; margin-bottom:15px; font-size:16px; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:5px;">Personal Details</h3>
+            
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Aadhaar Number (12 digits)</label>
+            <input type="text" id="editAadhaar" placeholder="e.g. 123456789012" pattern="\d{12}" title="Aadhaar number must be exactly 12 digits">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Age</label>
+            <input type="number" id="editAge" placeholder="Age" min="1" max="120">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Gender</label>
+            <select id="editGender" style="width: 100%; padding: 15px; margin-bottom: 18px; border: none; outline: none; border-radius: 14px; background: rgba(255,255,255,.05); color: white; box-sizing: border-box;">
+                <option value="" style="background:#0d1228;">Select Gender</option>
+                <option value="Male" style="background:#0d1228;">Male</option>
+                <option value="Female" style="background:#0d1228;">Female</option>
+                <option value="Other" style="background:#0d1228;">Other</option>
+            </select>
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Occupation</label>
+            <select id="editOccupation" style="width: 100%; padding: 15px; margin-bottom: 18px; border: none; outline: none; border-radius: 14px; background: rgba(255,255,255,.05); color: white; box-sizing: border-box;">
+                <option value="" style="background:#0d1228;">Select Occupation</option>
+                <option value="Student" style="background:#0d1228;">Student</option>
+                <option value="Working Professional" style="background:#0d1228;">Working Professional</option>
+                <option value="Unemployed" style="background:#0d1228;">Unemployed</option>
+                <option value="Other" style="background:#0d1228;">Other</option>
+            </select>
+
+            <!-- Weekly Availability Section -->
+            <h3 style="color:#00e5ff; margin-top:20px; margin-bottom:15px; font-size:16px; border-bottom:1px solid rgba(255,255,255,.1); padding-bottom:5px;">Weekly Availability</h3>
+            
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Monday Timings</label>
+            <input type="text" id="editAvailMonday" placeholder="e.g. 6:00 PM - 10:00 PM or Not Available">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Tuesday Timings</label>
+            <input type="text" id="editAvailTuesday" placeholder="e.g. 7:00 PM - 10:00 PM or Not Available">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Wednesday Timings</label>
+            <input type="text" id="editAvailWednesday" placeholder="e.g. 6:00 PM - 10:00 PM or Not Available">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Thursday Timings</label>
+            <input type="text" id="editAvailThursday" placeholder="e.g. 7:00 PM - 10:00 PM or Not Available">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Friday Timings</label>
+            <input type="text" id="editAvailFriday" placeholder="e.g. 6:00 PM - 11:00 PM or Not Available">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Saturday Timings</label>
+            <input type="text" id="editAvailSaturday" placeholder="e.g. 10:00 AM - 8:00 PM or Not Available">
+
+            <label style="display:block; margin-bottom:5px; font-weight:600; color:#00e5ff; font-size: 14px;">Sunday Timings</label>
+            <input type="text" id="editAvailSunday" placeholder="e.g. 10:00 AM - 6:00 PM or Not Available">
+
+            <button type="submit" id="saveProfileBtn">
+                Save Changes
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<style>
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+z-index:9999;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.modal-content{
+width:100%;
+max-width:650px;
+background:#0d1228;
+padding:35px;
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+position:relative;
+}
+
+.modal-content h2{
+margin-bottom:25px;
+}
+
+.modal-content input,
+.modal-content textarea{
+width:100%;
+padding:15px;
+margin-bottom:18px;
+border:none;
+outline:none;
+border-radius:14px;
+background:rgba(255,255,255,.05);
+color:white;
+}
+
+.modal-content button{
+width:100%;
+padding:15px;
+border:none;
+border-radius:50px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.close-modal{
+position:absolute;
+right:20px;
+top:15px;
+font-size:30px;
+cursor:pointer;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- HIDDEN FILE UPLOADS -->
+<!-- ========================================= -->
+
+<input type="file"
+       id="resumeUpload"
+       accept=".pdf,.doc,.docx"
+       style="display:none;">
+
+<input type="file"
+       id="certificateUpload"
+       accept=".pdf,.jpg,.jpeg,.png"
+       style="display:none;">
+
+<!-- ========================================= -->
+<!-- FLOATING ACTION BUTTON -->
+<!-- ========================================= -->
+
+<div class="floating-btn"
+     onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    ↑
+</div>
+
+<style>
+
+.floating-btn{
+position:fixed;
+right:25px;
+bottom:25px;
+width:60px;
+height:60px;
+border-radius:50%;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+font-weight:bold;
+cursor:pointer;
+z-index:999;
+box-shadow:0 0 25px rgba(0,229,255,.4);
+transition:.4s;
+}
+
+.floating-btn:hover{
+transform:translateY(-6px);
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- NOTIFICATION POPUP -->
+<!-- ========================================= -->
+
+<div id="notification"
+     class="notification-popup">
+</div>
+
+<style>
+
+.notification-popup{
+position:fixed;
+top:30px;
+right:-500px;
+background:linear-gradient(90deg,#7c3aed,#00e5ff);
+padding:18px 25px;
+border-radius:15px;
+font-weight:600;
+z-index:9999;
+transition:.5s;
+box-shadow:0 0 25px rgba(0,229,255,.4);
+}
+
+.notification-popup.show{
+right:25px;
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- SCROLL ANIMATION CSS -->
+<!-- ========================================= -->
+
+<style>
+
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+</style>
+
+<!-- ========================================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================================= -->
+
+<script>
+
+/* Modal Functions */
+
+let currentProfileData = null;
+
+function populateEditForm(profile) {
+  if (!profile) return;
+  document.getElementById('editName').value = profile.name || '';
+  document.getElementById('editBio').value = profile.bio || '';
+  document.getElementById('editSkillsTeach').value = profile.skills_teach || '';
+  document.getElementById('editSkillsLearn').value = profile.skills_learn || '';
+  document.getElementById('editPortfolio').value = profile.portfolio_url || '';
+  document.getElementById('editLinkedIn').value = profile.linkedin_url || '';
+  document.getElementById('editGitHub').value = profile.github_url || '';
+  document.getElementById('editTwitter').value = profile.twitter_url || '';
+  document.getElementById('editCertifications').value = profile.certifications || '';
+  
+  // Personal Details
+  document.getElementById('editAadhaar').value = profile.aadhaar_number || '';
+  document.getElementById('editAge').value = profile.age || '';
+  document.getElementById('editGender').value = profile.gender || '';
+  document.getElementById('editOccupation').value = profile.occupation || '';
+
+  // Availability Timings
+  const avail = profile.availability || {};
+  document.getElementById('editAvailMonday').value = avail.Monday || '';
+  document.getElementById('editAvailTuesday').value = avail.Tuesday || '';
+  document.getElementById('editAvailWednesday').value = avail.Wednesday || '';
+  document.getElementById('editAvailThursday').value = avail.Thursday || '';
+  document.getElementById('editAvailFriday').value = avail.Friday || '';
+  document.getElementById('editAvailSaturday').value = avail.Saturday || '';
+  document.getElementById('editAvailSunday').value = avail.Sunday || '';
+}
+
+function openEditModal(){
+  if (currentProfileData) {
+    populateEditForm(currentProfileData);
+  }
+  document.getElementById('editModal').style.display='flex';
+}
+
+function closeEditModal(){
+  document.getElementById('editModal').style.display='none';
+}
+
+window.onclick=function(e){
+  let modal=document.getElementById('editModal');
+  if(e.target===modal){
+    modal.style.display='none';
+  }
+}
+
+/* Notification Popup */
+
+function showNotification(message){
+  const notification=document.getElementById('notification');
+  if (notification) {
+    notification.innerHTML=message;
+    notification.classList.add('show');
+    setTimeout(()=>{
+      notification.classList.remove('show');
+    },3000);
+  }
+}
+
+/* Scroll Reveal Animation */
+
+const reveals=document.querySelectorAll(
+  '.glass,.skill-card,.learn-card,.review-card,.portfolio-card,.certificate-card,.stat-card,.badge-card,.suggestion-card,.day-card'
+);
+
+reveals.forEach(el=>{
+  el.classList.add('reveal');
+});
+
+window.addEventListener('scroll',revealAnimation);
+
+function revealAnimation(){
+  let windowHeight=window.innerHeight;
+  reveals.forEach(item=>{
+    let top=item.getBoundingClientRect().top;
+    if(top < windowHeight - 100){
+      item.classList.add('active');
+    }
+  });
+}
+
+revealAnimation();
+
+/* Welcome Notification */
+
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    showNotification('Welcome to your SkillSwap Profile 🚀');
+  },1000);
+});
+
+// ==================== SESSION AND DATA INTEGRATION ====================
+let loggedInUserId = null;
+
+async function checkProfileSession() {
+  try {
+    const response = await fetch('/api/users/check-session', { credentials: 'include' });
+    const data = await response.json();
+
+    if (!data.loggedIn) {
+      alert('Please login first');
+      window.location.href = 'login.html';
+      return;
+    }
+
+    loggedInUserId = data.user.id;
+    await fetchAndPopulateProfile(loggedInUserId);
+  } catch (error) {
+    console.error('Session verification failed:', error);
+    window.location.href = 'login.html';
+  }
+}
+
+async function fetchAndPopulateProfile(userId) {
+  try {
+    const response = await fetch(`/api/profile/${userId}`, { credentials: 'include' });
+    if (!response.ok) {
+      throw new Error('Failed to fetch profile details');
+    }
+    const data = await response.json();
+    const profile = data.profile;
+    currentProfileData = profile;
+
+    // Populate Hero Section details
+    document.querySelector('.profile-content h1').textContent = profile.name;
+    
+    // Set avatar representation
+    const initial = profile.name ? profile.name.charAt(0).toUpperCase() : '?';
+    const profilePic = document.querySelector('.profile-pic');
+    if (profilePic) {
+      if (profile.profile_pic_url) {
+        profilePic.textContent = ''; // clear text content
+        profilePic.style.display = 'block';
+        profilePic.style.background = `url('${profile.profile_pic_url}')`;
+        profilePic.style.backgroundSize = 'cover';
+        profilePic.style.backgroundPosition = 'center';
+      } else {
+        profilePic.style.display = 'flex';
+        profilePic.style.alignItems = 'center';
+        profilePic.style.justifyContent = 'center';
+        profilePic.style.fontSize = '64px';
+        profilePic.style.fontWeight = 'bold';
+        profilePic.style.color = '#fff';
+        profilePic.style.background = 'linear-gradient(135deg, #7c3aed, #00e5ff)';
+        profilePic.textContent = initial;
+      }
+    }
+
+    // Generate computed subtitle from skills
+    const teachSkillsList = profile.skills_teach ? profile.skills_teach.split(',').map(s => s.trim()) : [];
+    const roleText = teachSkillsList.length > 0 && teachSkillsList[0] !== "" ? teachSkillsList.join(' | ') : 'Skill Exchange Enthusiast';
+    document.querySelector('.role').textContent = roleText;
+
+    // Update Meta Stats in Hero
+    const metaSpans = document.querySelectorAll('.meta span');
+    if (metaSpans.length >= 4) {
+      metaSpans[0].textContent = `📧 ${profile.email}`;
+      metaSpans[1].textContent = `⭐ ${profile.rating ? profile.rating.toFixed(1) : '0.0'} Rating`;
+      metaSpans[2].textContent = `🎯 ${profile.sessions_count || 0} Sessions Completed`;
+      metaSpans[3].textContent = `🤝 ${profile.matches_count || 0} AI Matches`;
+    }
+
+    // Populate About Me section cards
+    const aboutBoxes = document.querySelectorAll('.about-box p');
+    if (aboutBoxes.length >= 3) {
+      aboutBoxes[0].textContent = profile.bio || 'Write a brief description of your background and professional interests by clicking Edit Profile.';
+      aboutBoxes[1].textContent = profile.portfolio_url ? `My portfolio/github is available here: ${profile.portfolio_url}` : 'No portfolio URL added yet. Edit your profile to add one.';
+      aboutBoxes[2].textContent = profile.skills_learn ? `I am currently looking to learn: ${profile.skills_learn}.` : 'No learning goals added yet.';
+    }
+
+    // Populate Personal Details card
+    document.getElementById('detailAge').textContent = profile.age || 'Not specified';
+    document.getElementById('detailGender').textContent = profile.gender || 'Not specified';
+    document.getElementById('detailOccupation').textContent = profile.occupation || 'Not specified';
+    
+    // Mask Aadhaar for security: show only last 4 digits
+    if (profile.aadhaar_number && profile.aadhaar_number.length === 12) {
+      document.getElementById('detailAadhaar').textContent = `XXXX-XXXX-${profile.aadhaar_number.slice(8)}`;
+    } else {
+      document.getElementById('detailAadhaar').textContent = profile.aadhaar_number || 'Not specified';
+    }
+
+    // Populate Weekly Availability schedule grid dynamically
+    const availGrid = document.getElementById('availabilityGrid');
+    if (availGrid) {
+      availGrid.innerHTML = '';
+      const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+      const avail = profile.availability || {};
+      
+      days.forEach(day => {
+        const time = avail[day] || '';
+        const isWeekend = (day === 'Saturday' || day === 'Sunday');
+        const hasTime = (time && time.toLowerCase() !== 'not available' && time.trim() !== '');
+        
+        const card = document.createElement('div');
+        card.className = `day-card ${isWeekend ? 'weekend' : 'available'} ${!hasTime ? 'inactive' : ''}`;
+        if (!hasTime) {
+          card.style.opacity = '0.5';
+        }
+        
+        card.innerHTML = `
+          <h4>${day}</h4>
+          <p>${escapeHtml(hasTime ? time : 'Not Available')}</p>
+          <span>${hasTime ? (isWeekend ? 'Highly Available' : 'Available') : 'Unavailable'}</span>
+        `;
+        availGrid.appendChild(card);
+      });
+    }
+
+    // Populate Skills I Teach Cards
+    const teachGrid = document.getElementById('teachSkills');
+    if (teachGrid) {
+      teachGrid.innerHTML = '';
+      if (teachSkillsList.length > 0 && teachSkillsList[0] !== '') {
+        teachSkillsList.forEach(skill => {
+          const card = document.createElement('div');
+          card.className = 'skill-card reveal active';
+          card.innerHTML = `
+            <h3>${escapeHtml(skill)}</h3>
+            <p>Verified subject matter expert in ${escapeHtml(skill)}.</p>
+            <div class="skill-level"><span style="width: 90%;"></span></div>
+          `;
+          teachGrid.appendChild(card);
+        });
+      } else {
+        teachGrid.innerHTML = '<p style="color:#d7d7d7; grid-column:1/-1; text-align:center; padding:20px;">No skills added yet. Click Edit Profile to add skills you can teach!</p>';
+      }
+    }
+
+    // Populate Skills I Want to Learn Cards
+    const learnGrid = document.querySelector('.learn-grid');
+    if (learnGrid) {
+      learnGrid.innerHTML = '';
+      const learnSkillsList = profile.skills_learn ? profile.skills_learn.split(',').map(s => s.trim()) : [];
+      if (learnSkillsList.length > 0 && learnSkillsList[0] !== '') {
+        const icons = ['🗣️', '💬', '🎤', '🚀', '🧠', '💻', '📈', '🎨'];
+        learnSkillsList.forEach((skill, idx) => {
+          const card = document.createElement('div');
+          card.className = 'learn-card reveal active';
+          const icon = icons[idx % icons.length];
+          card.innerHTML = `
+            <div class="learn-icon">${icon}</div>
+            <h3>${escapeHtml(skill)}</h3>
+            <p>Active learning goal to build skills in ${escapeHtml(skill)}.</p>
+          `;
+          learnGrid.appendChild(card);
+        });
+      } else {
+        learnGrid.innerHTML = '<p style="color:#d7d7d7; grid-column:1/-1; text-align:center; padding:20px;">No learning goals added yet. Click Edit Profile to add skills you want to learn!</p>';
+      }
+    }
+
+    // Update Stats grid counters
+    const statCounters = document.querySelectorAll('.stat-card.counter-card');
+    if (statCounters.length >= 4) {
+      statCounters[0].querySelector('h3').textContent = profile.matches_count || 0;
+      statCounters[1].querySelector('h3').textContent = profile.sessions_count || 0;
+      statCounters[2].querySelector('h3').textContent = profile.reviews_count || 0;
+      statCounters[3].querySelector('h3').textContent = (profile.sessions_count * 2) || 0; // contribution metric
+    }
+
+    // AI Profile Score
+    const aiScoreText = document.querySelector('.score-inner span');
+    if (aiScoreText) {
+      const score = profile.ai_score || 20;
+      aiScoreText.textContent = `${score}%`;
+      const circle = document.querySelector('.score-circle');
+      if (circle) {
+        const deg = (score / 100) * 360;
+        circle.style.background = `conic-gradient(#00e5ff 0 ${deg}deg, #1b2036 ${deg}deg 360deg)`;
+      }
+    }
+
+    // Update Social Links Cards and Profile Links
+    const socialCards = document.querySelectorAll('.social-card');
+    if (socialCards.length >= 4) {
+      socialCards[0].href = profile.linkedin_url || '#';
+      socialCards[1].href = profile.github_url || '#';
+      socialCards[2].href = profile.portfolio_url || '#';
+      socialCards[3].href = profile.twitter_url || '#';
+      
+      // Update paragraph labels
+      socialCards.forEach((card, idx) => {
+        const url = [profile.linkedin_url, profile.github_url, profile.portfolio_url, profile.twitter_url][idx];
+        const statusPara = card.querySelector('p');
+        if (url && url !== '#' && url !== '') {
+          statusPara.textContent = 'Linked & Verified ✅';
+          statusPara.style.color = '#00e5ff';
+        } else {
+          statusPara.textContent = 'Not linked yet';
+          statusPara.style.color = '#999';
+        }
+      });
+    }
+
+    const socialProfileLinks = document.querySelectorAll('.social-profile-links a');
+    if (socialProfileLinks.length >= 2) {
+      socialProfileLinks[0].href = profile.linkedin_url || '#';
+      socialProfileLinks[0].style.display = profile.linkedin_url ? 'inline-block' : 'none';
+      socialProfileLinks[1].href = profile.github_url || '#';
+      socialProfileLinks[1].style.display = profile.github_url ? 'inline-block' : 'none';
+    }
+
+    // Populate Certifications Grid dynamically
+    const certGrid = document.querySelector('.certificate-grid');
+    if (certGrid) {
+      certGrid.innerHTML = '';
+      const certList = profile.certifications ? profile.certifications.split(',').map(c => c.trim()) : [];
+      if (certList.length > 0 && certList[0] !== '') {
+        const icons = ['🏆', '📊', '💻', '🐍', '🚀', '🎓'];
+        certList.forEach((cert, idx) => {
+          const match = cert.match(/(.*)\s*\((\d{4})\)/);
+          const title = match ? match[1].trim() : cert;
+          const year = match ? match[2] : 'Verified';
+          const icon = icons[idx % icons.length];
+          
+          const card = document.createElement('div');
+          card.className = 'certificate-card glass reveal active';
+          card.innerHTML = `
+            <div class="certificate-icon">${icon}</div>
+            <h3>${escapeHtml(title)}</h3>
+            <p>Verified qualification in ${escapeHtml(title)} added to professional records.</p>
+            <span class="certificate-year">${escapeHtml(year)}</span>
+          `;
+          certGrid.appendChild(card);
+        });
+      } else {
+        certGrid.innerHTML = '<p style="color:#d7d7d7; grid-column:1/-1; text-align:center; padding:20px;">No certifications added yet. Click Edit Profile to add your achievements!</p>';
+      }
+    }
+
+    // Populate Badges dynamically
+    const badgeGrid = document.querySelector('.badge-grid');
+    if (badgeGrid) {
+      badgeGrid.innerHTML = '';
+      const badges = [];
+      
+      if (profile.sessions_count >= 10) {
+        badges.push({ icon: '🏆', title: 'Top Mentor', desc: 'Completed 10+ mentoring sessions.' });
+      } else if (profile.sessions_count >= 1) {
+        badges.push({ icon: '🤝', title: 'Verified Mentor', desc: 'Completed first skill exchange session.' });
+      }
+      
+      if (profile.matches_count >= 5) {
+        badges.push({ icon: '🌍', title: 'Community Contributor', desc: 'Connected with 5+ learning partners.' });
+      }
+      
+      if (profile.rating >= 4.8 && profile.reviews_count >= 1) {
+        badges.push({ icon: '⭐', title: '5 Star Rating', desc: 'Maintained exceptional review scores.' });
+      }
+      
+      const learnSkillsCount = profile.skills_learn ? profile.skills_learn.split(',').filter(Boolean).length : 0;
+      if (learnSkillsCount > 0) {
+        badges.push({ icon: '🚀', title: 'Active Learner', desc: 'Pursuing new skill learning goals.' });
+      }
+      
+      if (badges.length > 0) {
+        badges.forEach(b => {
+          const card = document.createElement('div');
+          card.className = 'badge-card glass reveal active';
+          card.innerHTML = `
+            ${b.icon}
+            <h3>${escapeHtml(b.title)}</h3>
+            <p>${escapeHtml(b.desc)}</p>
+          `;
+          badgeGrid.appendChild(card);
+        });
+      } else {
+        badgeGrid.innerHTML = '<p style="color:#d7d7d7; grid-column:1/-1; text-align:center; padding:20px;">No badges earned yet. Complete sessions and connect with partners to earn badges!</p>';
+      }
+    }
+
+    // Populate Edit Modal Inputs with current data
+    populateEditForm(profile);
+
+    // Update buttons in portfolio section
+    updateUploadStatus('resume', profile.resume_url);
+    updateUploadStatus('certificate', profile.certificate_url);
+
+  } catch (error) {
+    console.error('Failed to populate profile:', error);
+    showNotification('Error loading profile information');
+  }
+}
+
+function updateUploadStatus(type, url) {
+  const cards = document.querySelectorAll('.portfolio-header, .certificate-actions');
+  
+  if (type === 'resume') {
+    const downloadBtn = Array.from(document.querySelectorAll('.portfolio-btn')).find(btn => btn.textContent.includes('Download Resume'));
+    if (downloadBtn) {
+      if (url) {
+        downloadBtn.style.display = 'inline-block';
+        downloadBtn.onclick = () => {
+          window.open(url, '_blank');
+        };
+      } else {
+        downloadBtn.style.display = 'none';
+      }
+    }
+  }
+  
+  if (type === 'certificate') {
+    const viewBtn = document.getElementById('viewCertBtn');
+    const container = document.querySelector('.certificate-actions');
+    
+    if (url) {
+      if (!viewBtn) {
+        const btn = document.createElement('button');
+        btn.id = 'viewCertBtn';
+        btn.className = 'portfolio-btn';
+        btn.style.marginLeft = '15px';
+        btn.textContent = '📄 View Certificate';
+        btn.onclick = () => { window.open(url, '_blank'); };
+        container.appendChild(btn);
+      } else {
+        viewBtn.onclick = () => { window.open(url, '_blank'); };
+      }
+    } else if (viewBtn) {
+      viewBtn.remove();
+    }
+  }
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+/* Edit Form Submission */
+document.getElementById('editProfileForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!loggedInUserId) return;
+
+  const payload = {
+    name: document.getElementById('editName').value.trim(),
+    bio: document.getElementById('editBio').value.trim(),
+    skills_teach: document.getElementById('editSkillsTeach').value.trim(),
+    skills_learn: document.getElementById('editSkillsLearn').value.trim(),
+    portfolio_url: document.getElementById('editPortfolio').value.trim(),
+    linkedin_url: document.getElementById('editLinkedIn').value.trim(),
+    github_url: document.getElementById('editGitHub').value.trim(),
+    twitter_url: document.getElementById('editTwitter').value.trim(),
+    certifications: document.getElementById('editCertifications').value.trim(),
+    aadhaar_number: document.getElementById('editAadhaar').value.trim(),
+    age: document.getElementById('editAge').value ? parseInt(document.getElementById('editAge').value) : null,
+    gender: document.getElementById('editGender').value,
+    occupation: document.getElementById('editOccupation').value,
+    availability: {
+      Monday: document.getElementById('editAvailMonday').value.trim(),
+      Tuesday: document.getElementById('editAvailTuesday').value.trim(),
+      Wednesday: document.getElementById('editAvailWednesday').value.trim(),
+      Thursday: document.getElementById('editAvailThursday').value.trim(),
+      Friday: document.getElementById('editAvailFriday').value.trim(),
+      Saturday: document.getElementById('editAvailSaturday').value.trim(),
+      Sunday: document.getElementById('editAvailSunday').value.trim()
+    }
+  };
+
+  try {
+    const response = await fetch(`/api/profile/${loggedInUserId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'Failed to update profile');
+    }
+
+    closeEditModal();
+    showNotification('Profile Updated Successfully! 🚀');
+    await fetchAndPopulateProfile(loggedInUserId);
+  } catch (err) {
+    console.error('Update profile error:', err);
+    showNotification('Failed to update profile: ' + err.message);
+  }
+});
+
+/* Hidden File Upload Inputs */
+async function uploadFile(type, fileInput) {
+  if (fileInput.files.length === 0) return;
+  const file = fileInput.files[0];
+  const formData = new FormData();
+  formData.append(type, file);
+
+  try {
+    const response = await fetch('/api/profile/upload', {
+      method: 'POST',
+      credentials: 'include',
+      body: formData
+    });
+
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || 'File upload failed');
+    }
+
+    showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} uploaded successfully! ✅`);
+    if (loggedInUserId) {
+      await fetchAndPopulateProfile(loggedInUserId);
+    }
+  } catch (err) {
+    console.error('File upload error:', err);
+    showNotification('Upload failed: ' + err.message);
+  }
+}
+
+// Attach upload click event listeners to custom buttons
+document.querySelectorAll('.portfolio-btn').forEach(btn => {
+  if (btn.innerText.includes('Upload Resume')) {
+    btn.onclick = () => { document.getElementById('resumeUpload').click(); };
+  }
+  if (btn.innerText.includes('Upload Certificate')) {
+    btn.onclick = () => { document.getElementById('certificateUpload').click(); };
+  }
+});
+
+document.getElementById('resumeUpload').addEventListener('change', function() {
+  uploadFile('resume', this);
+});
+
+document.getElementById('certificateUpload').addEventListener('change', function() {
+  uploadFile('certificate', this);
+});
+
+document.getElementById('profilePicUpload').addEventListener('change', function() {
+  uploadFile('profile_pic', this);
+});
+
+// Run session check on page load
+checkProfileSession();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | AI Matches</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124,58,237,.2), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(0,229,255,.2), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(255,0,255,.12), transparent 40%);
+  z-index: -2;
+}
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 270px;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 30px;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 10;
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  transition: .4s;
+  background: rgba(255, 255, 255, .03);
+}
+.menu a:hover {
+  background: rgba(124, 58, 237, .25);
+  transform: translateX(5px);
+}
+.active-menu {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff) !important;
+}
+.main-content {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 40px;
+}
+.hero-section {
+  padding: 40px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  margin-bottom: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.hero-section::before {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: #00e5ff;
+  filter: blur(100px);
+  right: -50px;
+  top: -50px;
+  opacity: .15;
+}
+.hero-section h1 {
+  font-size: 45px;
+  margin-bottom: 10px;
+}
+.gradient {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-section p {
+  color: #c7c7c7;
+  max-width: 700px;
+  line-height: 1.6;
+}
+.search-wrapper {
+  margin-bottom: 30px;
+  display: flex;
+  gap: 15px;
+}
+.search-box {
+  flex: 1;
+  padding: 15px 20px;
+  border: 1px solid rgba(255,255,255,.08);
+  outline: none;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, .05);
+  color: white;
+  font-size: 16px;
+}
+.search-box::placeholder {
+  color: #888;
+}
+.matches-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+.match-card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 25px;
+  border-radius: 25px;
+  transition: .4s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.match-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(124, 58, 237, .25);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+.match-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+.match-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #00e5ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 18px;
+}
+.match-header h3 {
+  font-size: 20px;
+}
+.match-header p {
+  color: #00e5ff;
+  font-size: 14px;
+}
+.skills-section {
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.skills-section p {
+  margin-bottom: 8px;
+  color: #d7d7d7;
+}
+.compatibility {
+  margin-bottom: 20px;
+}
+.compatibility-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #c7c7c7;
+}
+.compatibility-bar {
+  height: 8px;
+  background: rgba(255, 255, 255, .08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.compatibility-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+}
+.card-buttons {
+  display: flex;
+  gap: 10px;
+}
+.profile-btn, .connect-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+}
+.profile-btn {
+  background: rgba(255, 255, 255, .08);
+  color: white;
+}
+.profile-btn:hover {
+  background: rgba(255, 255, 255, .15);
+}
+.connect-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+}
+.connect-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+/* Modal styles */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, .8);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modal-content {
+  background: #0b0e1a;
+  border: 1px solid rgba(255, 255, 255, .1);
+  padding: 40px;
+  border-radius: 30px;
+  width: 480px;
+  max-width: 90%;
+  box-shadow: 0 0 40px rgba(124, 58, 237, .4);
+}
+.modal-content h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.modal-content textarea {
+  width: 100%;
+  height: 120px;
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 15px;
+  padding: 15px;
+  color: white;
+  outline: none;
+  resize: none;
+  margin-bottom: 20px;
+}
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: flex-end;
+}
+.modal-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.send-btn {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  color: white;
+}
+.cancel-btn {
+  background: rgba(255,255,255,.08);
+  color: white;
+}
+.loading-indicator {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px;
+  font-size: 18px;
+  color: #00e5ff;
+}
+</style>
+<script src="/navbar-loader.js"></script>
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Skillora</div>
+    <div class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="ai-matches.html" class="active-menu">🤖 AI Matches</a>
+      <a href="search.html">🌍 Community Search</a>
+      <a href="messages.html">💬 Messages</a>
+      <a href="sessions.html">📅 Sessions</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙ Settings</a>
+      <a href="#" onclick="openLogoutModal()">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="hero-section">
+      <h1>🤖 AI <span class="gradient">Smart Matches</span></h1>
+      <p>Our intelligent system matches your skills with other users. Connect to trade what you know for what you want to learn!</p>
+    </div>
+
+    <div class="search-wrapper">
+      <input type="text" id="matchSearch" class="search-box" placeholder="Filter matches by skill name or user...">
+    </div>
+
+    <div class="matches-grid" id="matchesContainer">
+      <div class="loading-indicator">Analyzing skills & calculating compatibility...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Connection Modal -->
+<div class="modal" id="connectModal">
+  <div class="modal-content">
+    <h3>Connect with <span class="gradient" id="modalPartnerName">Mentor</span></h3>
+    <p style="color:#c7c7c7; margin-bottom:15px; font-size:14px;">Add a brief message stating what you'd like to learn and teach them in exchange.</p>
+    <textarea id="connectMessage" placeholder="Hi, I noticed you teach Python and want to learn SQL. I'd love to exchange skills!"></textarea>
+    <div class="modal-buttons">
+      <button class="modal-btn cancel-btn" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn send-btn" onclick="sendConnectRequest()">Send Request</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUserId = null;
+let selectedPartnerId = null;
+let allMatches = [];
+
+async function initializeMatches() {
+  try {
+    const sessionRes = await fetch('/api/users/check-session', { credentials: 'include' });
+    const sessionData = await sessionRes.json();
+    if (!sessionData.loggedIn) {
+      window.location.href = 'login.html';
+      return;
+    }
+    currentUserId = sessionData.user.id;
+    fetchMatches();
+  } catch (err) {
+    console.error('Session error:', err);
+    window.location.href = 'login.html';
+  }
+}
+
+async function fetchMatches() {
+  try {
+    const response = await fetch('/api/matches/' + currentUserId, { credentials: 'include' });
+    const data = await response.json();
+    
+    const container = document.getElementById('matchesContainer');
+    if (!data.matches || data.matches.length === 0) {
+      container.innerHTML = `<div class="loading-indicator" style="color: #999;">No direct matches found. Try adding more skills to teach or learn in your profile!</div>`;
+      return;
+    }
+
+    allMatches = data.matches;
+    renderMatches(allMatches);
+  } catch (err) {
+    console.error('Fetch matches error:', err);
+    document.getElementById('matchesContainer').innerHTML = `<div class="loading-indicator" style="color: red;">Failed to calculate matches. Try again later.</div>`;
+  }
+}
+
+function renderMatches(matches) {
+  const container = document.getElementById('matchesContainer');
+  container.innerHTML = '';
+
+  matches.forEach(match => {
+    const initials = match.name ? match.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() : 'U';
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    card.innerHTML = `
+      <div>
+        <div class="match-header">
+          <div class="match-avatar">${initials}</div>
+          <div>
+            <h3>${match.name}</h3>
+            <p>★ ${match.rating || '0.0'}</p>
+          </div>
+        </div>
+        <div class="skills-section">
+          <p><b>Teaches:</b> ${match.skills_teach || 'None'}</p>
+          <p><b>Wants:</b> ${match.skills_learn || 'None'}</p>
+        </div>
+      </div>
+      <div>
+        <div class="compatibility">
+          <div class="compatibility-header">
+            <span>Match score</span>
+            <span>${match.compatibility}%</span>
+          </div>
+          <div class="compatibility-bar">
+            <div class="compatibility-fill" style="width: ${match.compatibility}%;"></div>
+          </div>
+        </div>
+        <div class="card-buttons">
+          <button class="profile-btn" onclick="viewProfile(${match.user_id})">View Profile</button>
+          <button class="connect-btn" onclick="openConnectModal(${match.user_id}, '${match.name.replace(/'/g, "\\'")}')">Connect</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function viewProfile(partnerId) {
+  window.location.href = `mentor-profile.html?id=${partnerId}`;
+}
+
+function openConnectModal(partnerId, name) {
+  selectedPartnerId = partnerId;
+  document.getElementById('modalPartnerName').textContent = name;
+  document.getElementById('connectMessage').value = '';
+  document.getElementById('connectModal').style.display = 'flex';
+}
+
+function closeModal() {
+  document.getElementById('connectModal').style.display = 'none';
+}
+
+async function sendConnectRequest() {
+  const message = document.getElementById('connectMessage').value;
+  try {
+    const res = await fetch('/api/matches/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to_user_id: selectedPartnerId, message }),
+      credentials: 'include'
+    });
+    
+    const result = await res.json();
+    closeModal();
+    if (res.ok) {
+      alert(result.message || 'Connection request sent successfully!');
+    } else {
+      alert(result.message || result.error || 'Failed to send connection request.');
+    }
+  } catch (err) {
+    console.error('Send connect request error:', err);
+    alert('Failed to send request. Server is unreachable.');
+  }
+}
+
+// Search Filter
+document.getElementById('matchSearch').addEventListener('input', function(e) {
+  const query = e.target.value.toLowerCase();
+  const filtered = allMatches.filter(m => 
+    m.name.toLowerCase().includes(query) || 
+    (m.skills_teach && m.skills_teach.toLowerCase().includes(query)) ||
+    (m.skills_learn && m.skills_learn.toLowerCase().includes(query))
+  );
+  renderMatches(filtered);
+});
+
+// Logout function
+function openLogoutModal() {
+  if (confirm('Are you sure you want to logout?')) {
+    fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          sessionStorage.removeItem('currentUser');
+          window.location.href = 'index.html';
+        }
+      });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initializeMatches);
+</script>
+</body>
+</html>

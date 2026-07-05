@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skillora | Notifications</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+body {
+  background: #050816;
+  color: white;
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124,58,237,.2), transparent 35%),
+    radial-gradient(circle at 80% 30%, rgba(0,229,255,.2), transparent 35%);
+  z-index: -2;
+}
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 270px;
+  background: rgba(255, 255, 255, .04);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+  padding: 30px;
+  position: fixed;
+  height: 100%;
+  overflow: auto;
+  z-index: 10;
+}
+.logo {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background: linear-gradient(90deg, #7c3aed, #00e5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.menu a {
+  text-decoration: none;
+  color: white;
+  padding: 15px;
+  border-radius: 15px;
+  transition: .4s;
+  background: rgba(255, 255, 255, .03);
+}
+.menu a:hover {
+  background: rgba(124, 58, 237, .25);
+  transform: translateX(5px);
+}
+.active-menu {
+  background: linear-gradient(90deg, #7c3aed, #00e5ff) !important;
+}
+.main-content {
+  margin-left: 270px;
+  width: calc(100% - 270px);
+  padding: 40px;
+}
+.card {
+  background: rgba(255, 255, 255, .03);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, .06);
+  padding: 35px;
+  border-radius: 30px;
+  margin-bottom: 30px;
+}
+.notif-title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 25px;
+}
+.notif-item {
+  padding: 20px 25px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: .3s;
+}
+.notif-item:hover {
+  border-color: rgba(255,255,255,0.1);
+}
+.notif-unread {
+  background: rgba(124, 58, 237, 0.05);
+  border-left: 4px solid #7c3aed;
+}
+.notif-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.notif-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+.icon-match {
+  background: rgba(124,58,237,0.2);
+  color: #7c3aed;
+  border: 1px solid #7c3aed;
+}
+.icon-session {
+  background: rgba(0,229,255,0.2);
+  color: #00e5ff;
+  border: 1px solid #00e5ff;
+}
+.icon-general {
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.notif-text p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.notif-text span {
+  font-size: 11px;
+  color: #888;
+  margin-top: 5px;
+  display: block;
+}
+.read-btn {
+  background: rgba(0, 229, 255, 0.15);
+  border: 1px solid #00e5ff;
+  color: #00e5ff;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .3s;
+}
+.read-btn:hover {
+  background: rgba(0, 229, 255, 0.3);
+}
+</style>
+<script src="/navbar-loader.js"></script>
+</head>
+<body>
+<div class="dashboard">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo">Skillora</div>
+    <div class="menu">
+      <a href="dashboard.html">🏠 Dashboard</a>
+      <a href="ai-matches.html">🤖 AI Matches</a>
+      <a href="search.html">🌍 Community Search</a>
+      <a href="messages.html">💬 Messages</a>
+      <a href="sessions.html">📅 Sessions</a>
+      <a href="profile.html">👤 Profile</a>
+      <a href="settings.html">⚙ Settings</a>
+      <a href="#" onclick="openLogoutModal()">🚪 Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="card">
+      <h1 class="notif-title">🔔 Notifications</h1>
+      <p style="color:#c7c7c7; font-size:15px;">Stay up to date with match requests, learning updates, and session notifications.</p>
+      
+      <div class="notif-list" id="notificationsContainer">
+        <div style="text-align:center; padding: 50px 0; color:#00e5ff;">Retrieving alert feeds...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentUserId = null;
+
+async function checkAuthAndLoad() {
+  try {
+    const sessionRes = await fetch('/api/users/check-session', { credentials: 'include' });
+    const sessionData = await sessionRes.json();
+    if (!sessionData.loggedIn) {
+      window.location.href = 'login.html';
+      return;
+    }
+    currentUserId = sessionData.user.id;
+    loadNotifications();
+  } catch (err) {
+    console.error('Session error:', err);
+    window.location.href = 'login.html';
+  }
+}
+
+async function loadNotifications() {
+  try {
+    const res = await fetch('/api/notifications/' + currentUserId, { credentials: 'include' });
+    const data = await res.json();
+    if (!res.ok) return;
+
+    renderNotifications(data.notifications);
+  } catch (err) {
+    console.error('Load notifications error:', err);
+  }
+}
+
+function renderNotifications(notifications) {
+  const container = document.getElementById('notificationsContainer');
+  if (!notifications || notifications.length === 0) {
+    container.innerHTML = `<div style="text-align:center; padding: 40px 0; color:#888;">All caught up! You have no notifications.</div>`;
+    return;
+  }
+
+  container.innerHTML = '';
+  notifications.forEach(n => {
+    const timeFormatted = new Date(n.created_at).toLocaleString();
+    const isUnread = !n.is_read;
+    const type = n.type || 'general';
+    
+    let icon = '🔔';
+    let iconClass = 'icon-general';
+    if (type === 'match') {
+      icon = '🤖';
+      iconClass = 'icon-match';
+    } else if (type === 'session') {
+      icon = '📅';
+      iconClass = 'icon-session';
+    }
+
+    const unreadClass = isUnread ? 'notif-unread' : '';
+    const readAction = isUnread ? `<button class="read-btn" onclick="markRead(${n.id})">Mark as Read</button>` : '';
+
+    container.innerHTML += `
+      <div class="notif-item ${unreadClass}">
+        <div class="notif-content">
+          <div class="notif-icon ${iconClass}">${icon}</div>
+          <div class="notif-text">
+            <p>${n.message}</p>
+            <span>${timeFormatted}</span>
+          </div>
+        </div>
+        ${readAction}
+      </div>
+    `;
+  });
+}
+
+async function markRead(notificationId) {
+  try {
+    const res = await fetch(`/api/notifications/${notificationId}/read`, {
+      method: 'PUT',
+      credentials: 'include'
+    });
+    if (res.ok) {
+      loadNotifications();
+    }
+  } catch (err) {
+    console.error('Error marking notification read:', err);
+  }
+}
+
+function openLogoutModal() {
+  if (confirm('Are you sure you want to logout?')) {
+    fetch('/api/users/logout', { method: 'POST', credentials: 'include' })
+      .then(res => {
+        if (res.ok) {
+          sessionStorage.removeItem('currentUser');
+          window.location.href = 'index.html';
+        }
+      });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', checkAuthAndLoad);
+</script>
+</body>
+</html>
